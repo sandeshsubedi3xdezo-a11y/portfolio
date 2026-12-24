@@ -1,22 +1,9 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import type { ContactMessage, MediaItem } from '@/types/portfolio'
+import { defaultOrderFor, type OrderRule } from './ordering'
 
-export interface OrderRule {
-  column: string
-  ascending?: boolean
-}
-
-const DEFAULT_ORDERS: Record<string, OrderRule[]> = {
-  contact_messages: [{ column: 'created_at', ascending: false }],
-  media: [{ column: 'created_at', ascending: false }],
-  resumes: [{ column: 'created_at', ascending: false }],
-  gallery_categories: [{ column: 'display_order' }, { column: 'created_at' }],
-}
-
-function defaultOrderFor(table: string): OrderRule[] {
-  return DEFAULT_ORDERS[table] ?? [{ column: 'display_order' }, { column: 'created_at' }]
-}
+export type { OrderRule }
 
 export const adminKeys = {
   all: ['admin'] as const,
