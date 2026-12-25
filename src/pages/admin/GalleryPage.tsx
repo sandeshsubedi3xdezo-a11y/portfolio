@@ -112,7 +112,7 @@ function CategoryDialog({
         </Field>
       </div>
 
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
           Cancel
         </Button>
@@ -270,7 +270,7 @@ function ImageDialog({
         />
       </div>
 
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
           Cancel
         </Button>
@@ -379,14 +379,14 @@ function ImageRow({
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-border bg-muted sm:w-24">
+      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-sm border border-border bg-muted sm:w-24">
         <img src={image.image_url} alt="" loading="lazy" className="size-full object-cover" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="truncate text-sm font-semibold text-foreground">{image.title || 'Untitled photo'}</h3>
           {image.is_featured ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#f0b35c]/35 bg-[#f0b35c]/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#a56a16]">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-ink">
               <Star className="size-2.5 fill-current" aria-hidden="true" />
               Featured
             </span>
@@ -397,7 +397,7 @@ function ImageRow({
         ) : null}
         <p className="mt-1 flex flex-wrap items-center gap-2 text-[0.66rem] text-muted-foreground">
           {categoryName ? (
-            <span className="rounded-full border border-border bg-muted/50 px-2 py-0.5 font-medium">{categoryName}</span>
+            <span className="rounded-sm border border-border bg-muted/50 px-2 py-0.5 font-medium">{categoryName}</span>
           ) : (
             <span className="text-muted-foreground/70">Uncategorized</span>
           )}
@@ -482,8 +482,8 @@ export default function GalleryPage() {
             <AdminListSkeleton rows={4} />
           </div>
           <div className="space-y-3 xl:col-span-4">
-            <Skeleton className="h-20 w-full rounded-2xl" />
-            <Skeleton className="h-20 w-full rounded-2xl" />
+            <Skeleton className="h-20 w-full rounded-md" />
+            <Skeleton className="h-20 w-full rounded-md" />
           </div>
         </div>
       ) : failed ? (
@@ -496,10 +496,10 @@ export default function GalleryPage() {
         />
       ) : (
         <div className="grid gap-6 xl:grid-cols-12">
-          <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-8">
+          <section className="rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-8">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+                <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
                   <Images className="size-5 text-primary-ink" aria-hidden="true" />
                   Photos
                 </h2>
@@ -541,10 +541,10 @@ export default function GalleryPage() {
             )}
           </section>
 
-          <section className="h-fit rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-4">
+          <section className="h-fit rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-4">
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+                <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
                   <Layers className="size-5 text-primary-ink" aria-hidden="true" />
                   Categories
                 </h2>
@@ -559,7 +559,7 @@ export default function GalleryPage() {
             </div>
 
             {categories.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-border bg-muted/25 p-4 text-xs leading-relaxed text-muted-foreground">
+              <p className="rounded-sm border border-dashed border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
                 No categories yet. Add options like Travel, Work or Events to help visitors explore your photos.
               </p>
             ) : (
@@ -567,7 +567,7 @@ export default function GalleryPage() {
                 table="gallery_categories"
                 rows={categories}
                 itemLabel={(category) => category.name}
-                itemClassName="bg-background/40"
+                itemClassName="bg-background"
                 renderItem={(category) => (
                   <CategoryRow
                     category={category}

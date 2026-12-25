@@ -195,7 +195,7 @@ function CertificationDialog({
         />
       </div>
 
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
           Cancel
         </Button>
@@ -218,7 +218,7 @@ function CertificationRow({ item, onEdit }: { item: Certification; onEdit: () =>
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <span className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted text-muted-foreground sm:w-28">
+      <span className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted text-muted-foreground sm:w-28">
         {showPreview ? (
           <img src={item.image_url!} alt="" className="size-full object-cover" loading="lazy" onError={() => setPreviewFailed(true)} />
         ) : isPdf ? (
@@ -232,7 +232,7 @@ function CertificationRow({ item, onEdit }: { item: Certification; onEdit: () =>
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
           {item.is_featured ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#f0b35c]/35 bg-[#f0b35c]/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#a56a16]">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-ink">
               <Star className="size-2.5 fill-current" aria-hidden="true" />
               Featured
             </span>

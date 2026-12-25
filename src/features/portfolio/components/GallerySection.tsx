@@ -62,25 +62,25 @@ export function GallerySection({ images, categories, index, label, preview = fal
       index={index}
       label={label}
       description={t('section.gallery')}
-      className="bg-muted/25"
+      className="bg-muted/30"
     >
       {filters.length > 0 ? (
         <Reveal>
-          <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Gallery filters">
+          <div className="-mt-2 mb-9 flex flex-wrap gap-x-6 gap-y-1 border-b border-border" role="tablist" aria-label="Gallery filters">
             <button
               type="button"
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => selectFilter('all')}
               className={cn(
-                'rounded-full border px-4 py-2 text-sm font-semibold transition-all',
+                '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
                 activeFilter === 'all'
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border bg-card/60 text-muted-foreground hover:border-primary/35 hover:text-foreground',
+                  ? 'border-primary text-foreground'
+                  : 'border-transparent text-muted-foreground hover:text-foreground',
               )}
             >
               {t('gallery.all')}
-              <span className="ml-2 font-mono text-[0.68rem] opacity-70">{items.length}</span>
+              <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">{items.length}</span>
             </button>
             {filters.map((category) => {
               const count = items.filter((image) => image.category_id === category.id).length
@@ -92,14 +92,14 @@ export function GallerySection({ images, categories, index, label, preview = fal
                   aria-selected={activeFilter === category.id}
                   onClick={() => selectFilter(category.id)}
                   className={cn(
-                    'rounded-full border px-4 py-2 text-sm font-semibold transition-all',
+                    '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
                     activeFilter === category.id
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-card/60 text-muted-foreground hover:border-primary/35 hover:text-foreground',
+                      ? 'border-primary text-foreground'
+                      : 'border-transparent text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {category.name}
-                  <span className="ml-2 font-mono text-[0.68rem] opacity-70">{count}</span>
+                  <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">{count}</span>
                 </button>
               )
             })}
@@ -111,6 +111,7 @@ export function GallerySection({ images, categories, index, label, preview = fal
         {filtered.map((image, i) => {
           const alt = image.title || image.caption || 'Gallery photo'
           const hiddenInPreview = preview && !image.is_visible
+          const hasCaption = Boolean(image.title || image.caption)
           return (
             <Reveal key={image.id} delay={Math.min(i * 35, 210)} className="mb-4 break-inside-avoid">
               <button
@@ -118,8 +119,8 @@ export function GallerySection({ images, categories, index, label, preview = fal
                 onClick={() => setLightboxIndex(i)}
                 aria-label={`${t('gallery.open')}: ${alt}`}
                 className={cn(
-                  'group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-soft transition-all duration-300 hover:border-primary/35 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
-                  hiddenInPreview && 'border-dashed opacity-70',
+                  'group block w-full overflow-hidden border border-border bg-card text-left transition-colors duration-200 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+                  hiddenInPreview && 'border-dashed opacity-75',
                 )}
               >
                 <img
@@ -127,38 +128,32 @@ export function GallerySection({ images, categories, index, label, preview = fal
                   alt={alt}
                   loading="lazy"
                   decoding="async"
-                  className="block h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="block h-auto w-full object-cover"
                 />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100"
-                />
-
-                <span className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                  {hiddenInPreview ? (
-                    <span className="rounded-full border border-warning/40 bg-black/50 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-warning backdrop-blur">
-                      Hidden
+                {(hasCaption || hiddenInPreview || image.is_featured) ? (
+                  <span className="flex items-start justify-between gap-3 border-t border-border px-3.5 py-3">
+                    <span className="min-w-0">
+                      {image.title ? (
+                        <span className="block truncate font-display text-sm font-bold leading-snug text-foreground">
+                          {image.title}
+                        </span>
+                      ) : null}
+                      {image.caption ? (
+                        <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
+                          {image.caption}
+                        </span>
+                      ) : null}
                     </span>
-                  ) : null}
-                  {image.is_featured ? (
-                    <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur">
-                      <Star className="size-3.5 fill-[#f0b35c] text-[#f0b35c]" aria-hidden="true" />
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      {hiddenInPreview ? (
+                        <span className="border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.1em] text-warning">
+                          Hidden
+                        </span>
+                      ) : null}
+                      {image.is_featured ? (
+                        <Star className="size-3.5 fill-primary text-primary" aria-hidden="true" />
+                      ) : null}
                     </span>
-                  ) : null}
-                </span>
-
-                {image.title || image.caption ? (
-                  <span className="absolute inset-x-0 bottom-0 block p-4 opacity-100 transition-all duration-300 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
-                    {image.title ? (
-                      <span className="block font-display text-lg font-semibold leading-tight text-white drop-shadow">
-                        {image.title}
-                      </span>
-                    ) : null}
-                    {image.caption ? (
-                      <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-white/75">
-                        {image.caption}
-                      </span>
-                    ) : null}
                   </span>
                 ) : null}
               </button>

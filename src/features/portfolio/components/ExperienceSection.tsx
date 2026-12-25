@@ -25,33 +25,33 @@ export function ExperienceSection({ experiences, index, label, preview = false }
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute bottom-2 left-[6px] top-2 w-px bg-gradient-to-b from-primary/60 via-border to-transparent md:left-[12rem]"
+          className="absolute bottom-4 left-[5px] top-3 w-px bg-border md:left-[11.5rem]"
         />
-        <ol className="space-y-7">
+        <ol className="space-y-8">
           {items.map((item, i) => (
-            <li key={item.id} className="relative pl-8 md:grid md:grid-cols-[11rem_1fr] md:gap-8 md:pl-0">
+            <li key={item.id} className="relative pl-8 md:grid md:grid-cols-[11rem_1fr] md:gap-9 md:pl-0">
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-7 size-[13px] rounded-full border-[3px] border-background bg-primary shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_18%,transparent)] md:left-[calc(12rem-6px)]"
+                className="absolute left-0 top-7 size-[11px] border-2 border-background bg-primary md:left-[calc(11.5rem-5px)]"
               />
               <Reveal delay={Math.min(i * 60, 240)} className="md:pt-6 md:text-right">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-foreground">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-foreground">
                   {formatDateRange(item.start_date, item.is_current ? null : item.end_date, locale, t('date.present'))}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-2 md:justify-end">
                   {item.employment_type ? (
-                    <span className="rounded-full border border-border bg-card/60 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <span className="border border-border bg-card px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                       {item.employment_type}
                     </span>
                   ) : null}
                   {item.is_current ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/12 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-primary-ink">
-                      <span className="size-1.5 rounded-full bg-primary-ink" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 border border-primary/30 bg-primary/10 px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-primary-ink">
+                      <span className="size-1.5 bg-primary-ink" aria-hidden="true" />
                       {t('experience.current')}
                     </span>
                   ) : null}
                   {preview && !item.is_published ? (
-                    <span className="rounded-full border border-warning/30 bg-warning/10 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-wider text-warning">
+                    <span className="border border-warning/40 bg-warning/10 px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-warning">
                       Draft
                     </span>
                   ) : null}
@@ -59,9 +59,9 @@ export function ExperienceSection({ experiences, index, label, preview = false }
               </Reveal>
 
               <Reveal delay={Math.min(i * 60 + 40, 280)}>
-                <article className="group rounded-2xl border border-border bg-card/70 p-5 backdrop-blur transition-all duration-300 hover:border-primary/30 hover:bg-card hover:shadow-soft sm:p-7">
+                <article className="border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/30 sm:p-7">
                   <div className="flex items-start gap-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background text-primary-ink">
+                    <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden border border-border bg-background text-primary-ink">
                       {item.company_logo_url ? (
                         <img
                           src={item.company_logo_url}
@@ -75,7 +75,7 @@ export function ExperienceSection({ experiences, index, label, preview = false }
                       )}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground">
+                      <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.015em] text-foreground">
                         {item.position}
                       </h3>
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -97,7 +97,7 @@ export function ExperienceSection({ experiences, index, label, preview = false }
 
                   {item.responsibilities.length > 0 ? (
                     <div className="mt-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         {t('experience.contributions')}
                       </p>
                       <ul className="mt-3 grid gap-2.5">
@@ -112,11 +112,11 @@ export function ExperienceSection({ experiences, index, label, preview = false }
                   ) : null}
 
                   {item.technologies.length > 0 ? (
-                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border/70 pt-5">
+                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border pt-5">
                       {item.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-lg bg-muted px-2.5 py-1 font-mono text-[0.7rem] font-medium text-muted-foreground"
+                          className="border border-border bg-background px-2 py-1 font-mono text-[0.68rem] font-medium text-muted-foreground"
                         >
                           {tech}
                         </span>

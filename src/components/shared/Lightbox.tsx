@@ -40,7 +40,7 @@ function LightButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition-all hover:border-white/40 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:pointer-events-none disabled:opacity-35',
+        'inline-flex size-10 shrink-0 items-center justify-center border border-white/20 bg-black/50 text-white transition-colors hover:border-white/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:pointer-events-none disabled:opacity-35',
         className,
       )}
     >
@@ -81,13 +81,13 @@ function LightboxStage({
           src={image.url}
           alt={alt}
           draggable={false}
-          className="max-h-full max-w-full select-none rounded-lg object-contain shadow-[0_30px_120px_-20px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out"
+          className="max-h-full max-w-full select-none object-contain shadow-[0_30px_120px_-20px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out"
           style={{ transform: `scale(${zoom})` }}
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 bg-gradient-to-b from-black/70 to-transparent p-4 sm:p-5">
-        <span className="pointer-events-auto inline-flex items-center rounded-full border border-white/15 bg-black/40 px-3 py-1.5 font-mono text-xs text-white/85 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 bg-black/60 p-4 sm:p-5">
+        <span className="pointer-events-auto inline-flex items-center border border-white/20 bg-black/50 px-3 py-1.5 font-mono text-xs text-white/85">
           {t('gallery.counter', { current: index + 1, total: count })}
         </span>
         <div className="pointer-events-auto">
@@ -116,17 +116,17 @@ function LightboxStage({
         </>
       ) : null}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 pt-16 sm:p-6 sm:pt-20">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/75 p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="pointer-events-auto min-w-0 max-w-2xl">
             {image.title ? (
-              <p className="font-display text-xl font-semibold leading-snug text-white sm:text-2xl">{image.title}</p>
+              <p className="font-display text-xl font-bold leading-snug text-white sm:text-2xl">{image.title}</p>
             ) : null}
             {image.caption ? (
               <p className="mt-1 text-sm leading-relaxed text-white/70">{image.caption}</p>
             ) : null}
           </div>
-          <div className="pointer-events-auto flex shrink-0 items-center gap-1 self-end rounded-full border border-white/15 bg-black/45 p-1.5 backdrop-blur-md">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1 self-end border border-white/20 bg-black/50 p-1">
             <LightButton
               label={t('gallery.zoomOut')}
               onClick={() => setZoom((z) => clampZoom(z - 0.5))}
@@ -199,7 +199,7 @@ export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProp
     >
       <DialogContent
         showClose={false}
-        className="inset-0 left-0 top-0 grid h-[100dvh] max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-black/95 p-0 text-white shadow-none backdrop-blur-2xl"
+        className="inset-0 left-0 top-0 grid h-[100dvh] max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-black/95 p-0 text-white shadow-none"
       >
         <DialogTitle className="sr-only">{active?.title || active?.caption || 'Image preview'}</DialogTitle>
         <DialogDescription className="sr-only">{active?.caption || active?.title || 'Full screen image viewer'}</DialogDescription>

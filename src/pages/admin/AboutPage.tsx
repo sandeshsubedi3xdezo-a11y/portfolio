@@ -91,7 +91,7 @@ function StatDialog({
           <Input id="stat-label" placeholder="Years of experience" maxLength={80} {...register('label')} />
         </Field>
       </div>
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting || save.isPending}>
           Cancel
         </Button>
@@ -116,7 +116,7 @@ function StatRow({
   return (
     <div className="flex items-center gap-3 py-1">
       <div className="min-w-0 flex-1">
-        <p className="font-display text-2xl font-semibold leading-none tracking-tight text-foreground">{stat.value}</p>
+        <p className="font-display text-2xl font-bold leading-none tracking-tight text-foreground">{stat.value}</p>
         <p className="mt-1 truncate text-xs font-medium text-muted-foreground">{stat.label}</p>
       </div>
       <Button type="button" variant="ghost" size="icon-sm" onClick={onEdit} aria-label={`Edit ${stat.label}`} title="Edit">
@@ -190,9 +190,9 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
   return (
     <div className="grid gap-6 xl:grid-cols-12">
       <form onSubmit={onSubmit} noValidate className="grid content-start gap-6 xl:col-span-7">
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Your story</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Your story</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               A friendly overview of who you are, how you work and what you care about.
             </p>
@@ -240,9 +240,9 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Photo &amp; publishing</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Photo &amp; publishing</h2>
             <p className="mt-1 text-sm text-muted-foreground">A portrait or workspace photo adds warmth to the story.</p>
           </div>
           <div className="grid gap-4">
@@ -277,7 +277,7 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
           </div>
         </section>
 
-        <div className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <div className="rounded-md border border-border bg-card p-5 sm:p-6">
           <FormActions
             pending={pending}
             submitLabel="Save About section"
@@ -287,10 +287,10 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
       </form>
 
       <aside className="grid content-start gap-4 xl:col-span-5">
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5 flex items-start justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
                 <BarChart3 className="size-5 text-primary-ink" aria-hidden="true" />
                 Highlights
               </h2>
@@ -311,7 +311,7 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
           </div>
 
           {!about ? (
-            <p className="rounded-xl border border-dashed border-border bg-muted/25 p-4 text-xs leading-relaxed text-muted-foreground">
+            <p className="rounded-sm border border-dashed border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
               Save the About section once, then add highlights such as years of experience, projects shipped or happy
               clients.
             </p>
@@ -333,18 +333,18 @@ function AboutForm({ about, stats }: { about: About | null; stats: AboutStat[] }
               table="about_stats"
               rows={stats}
               itemLabel={(stat) => stat.label}
-              itemClassName="bg-background/40"
+              itemClassName="bg-background"
               renderItem={(stat) => <StatRow stat={stat} onEdit={() => setDialog({ stat })} />}
             />
           )}
         </section>
 
         {about && about.is_published ? (
-          <p className="rounded-2xl border border-border bg-muted/25 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="rounded-md border border-border bg-muted/50 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
             The About section is live. The first highlight is also reused as a hero stat badge when available.
           </p>
         ) : (
-          <p className="rounded-2xl border border-warning/25 bg-warning/8 px-4 py-3 text-xs leading-relaxed text-warning">
+          <p className="rounded-md border border-warning/25 bg-warning/10 px-4 py-3 text-xs leading-relaxed text-warning">
             The About section is currently a draft and hidden from visitors.
           </p>
         )}
@@ -391,13 +391,13 @@ export default function AboutPage() {
 
       {aboutQuery.isPending || statsQuery.isPending ? (
         <div className="grid gap-6 xl:grid-cols-12">
-          <div className="grid gap-4 rounded-2xl border border-border bg-card/70 p-6 xl:col-span-7">
+          <div className="grid gap-4 rounded-md border border-border bg-card p-6 xl:col-span-7">
             <Skeleton className="h-5 w-36" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-40 w-full" />
             <Skeleton className="h-24 w-full" />
           </div>
-          <Skeleton className="h-64 w-full rounded-2xl xl:col-span-5" />
+          <Skeleton className="h-64 w-full rounded-md xl:col-span-5" />
         </div>
       ) : aboutQuery.isError || statsQuery.isError ? (
         <AdminErrorState

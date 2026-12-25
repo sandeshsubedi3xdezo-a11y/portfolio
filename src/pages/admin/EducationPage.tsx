@@ -147,7 +147,7 @@ function EducationDialog({
         )}
       />
 
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
           Cancel
         </Button>
@@ -168,7 +168,7 @@ function EducationRow({ item, onEdit }: { item: Education; onEdit: () => void })
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background text-primary-ink">
+      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-background text-primary-ink">
         {logo ? (
           <img src={logo} alt="" className="size-full object-contain p-1.5" onError={() => setLogoFailed(true)} />
         ) : (

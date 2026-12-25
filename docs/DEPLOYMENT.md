@@ -2,6 +2,8 @@
 
 The app is a static single-page application (SPA). Cloudflare Pages serves the built files from `dist/` and the browser talks directly to Supabase.
 
+> **Current deployment:** Cloudflare Pages project `portfolio` (Git-connected to `sandeshsubedi3xdezo-a11y/portfolio`, branch `main`), build command `npm run build`, output directory `dist`. Production environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_PUBLIC_SITE_URL=https://sandeshsubedi103.com.np`, `NODE_VERSION=22`. The site is reachable at `https://portfolio-ckh.pages.dev` until the custom domain `sandeshsubedi103.com.np` finishes nameserver activation.
+
 ---
 
 ## Prerequisites

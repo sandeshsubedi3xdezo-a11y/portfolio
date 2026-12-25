@@ -2,7 +2,7 @@
 
 The portfolio backend lives entirely in Supabase: PostgreSQL tables, Row Level Security, `SECURITY DEFINER` RPC functions and six Storage buckets. The frontend never uses a server of its own and never sees a `service_role` key.
 
-- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000007_grants.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)).
+- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000008_classic_defaults.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)). Migration 08 switches the default palette and theme to the classic editorial look (`#7a2e2a`, light) and updates existing installs that still use the old template defaults.
 - **TypeScript mirror:** `src/types/portfolio.ts` and `src/features/admin/schemas.ts`.
 - **Verification:** `tests/database/portfolio.test.ts` runs the real migrations on PGlite and asserts the behaviours documented here.
 
@@ -41,8 +41,8 @@ All content tables use `uuid` primary keys defaulting to `gen_random_uuid()` and
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
-| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#1f6b57`), `default_theme` (`light`/`dark`/`system`, default `dark`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
-| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `is_published` (default false) | Hero content. Public reads require `is_published = true`. |
+| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#7a2e2a`), `default_theme` (`light`/`dark`/`system`, default `light`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
+| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `is_published` (default false) | Hero content. Public reads require `is_published = true`. `typing_titles` are displayed as a static specialties list under the professional title. |
 | `about` | `singleton` (unique), `heading`, `bio`, `background`, `interests text[]`, `image_url`, `is_published` (default false) | One row seeded unpublished. |
 | `about_stats` | `about_id → about(id) ON DELETE CASCADE`, `label` (1–80), `value` (1–40), `display_order` | Indexed on `(about_id, display_order)`. |
 

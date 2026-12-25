@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Calendar, ExternalLink, FolderOpen, Sparkles, Star } from 'lucide-react'
+import { ArrowLeft, Calendar, ExternalLink, FolderOpen, Star } from 'lucide-react'
 import { useI18n } from '@/i18n/I18nProvider'
 import { useSeo } from '@/hooks/useSeo'
 import { env } from '@/lib/env'
@@ -37,7 +37,7 @@ function DetailShell({
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-primary focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
       >
         Skip to content
       </a>
@@ -195,13 +195,7 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
       socials={socials}
     >
       <article>
-        <header className="relative isolate overflow-hidden pb-4 pt-28 sm:pt-32">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="grid-pattern absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,black,transparent)]" />
-            <div className="absolute right-[-12%] top-[-22%] size-[36rem] rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--primary)_30%,transparent),transparent_66%)] blur-3xl" />
-            <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-b from-transparent to-background" />
-          </div>
-
+        <header className="border-b border-border pb-12 pt-28 sm:pb-14 sm:pt-32">
           <div className="container-page">
             <Link
               to={backTo}
@@ -214,24 +208,24 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
             <div className="mt-9 max-w-4xl">
               <div className="flex flex-wrap items-center gap-2">
                 {project.category ? (
-                  <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-primary-ink">
+                  <span className="border border-primary/30 bg-primary/10 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
                     {project.category}
                   </span>
                 ) : null}
                 {project.is_featured ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground backdrop-blur">
-                    <Star className="size-3 fill-[#f0b35c] text-[#f0b35c]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 border border-border bg-card px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                    <Star className="size-3 fill-primary text-primary" aria-hidden="true" />
                     {t('projects.featured')}
                   </span>
                 ) : null}
                 {preview && !project.is_published ? (
-                  <span className="rounded-full border border-warning/35 bg-warning/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-warning">
+                  <span className="border border-warning/40 bg-warning/10 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-warning">
                     Draft — not public
                   </span>
                 ) : null}
               </div>
 
-              <h1 className="mt-5 font-display text-[clamp(2.6rem,6.6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-foreground">
+              <h1 className="mt-5 font-display text-[clamp(2.5rem,6.2vw,4.6rem)] font-bold leading-[1.0] tracking-[-0.03em] text-foreground">
                 {project.title}
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -262,25 +256,25 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
           </div>
 
           <div className="container-page mt-10 sm:mt-12">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.75rem] border border-border bg-muted shadow-lift sm:rounded-[2rem]">
-              {showCover ? (
-                <img
-                  src={project.cover_image_url!}
-                  alt={`${project.title} cover`}
-                  className="size-full object-cover"
-                  decoding="async"
-                  onError={() => setFailedCoverUrl(project.cover_image_url)}
-                />
-              ) : (
-                <div className="relative flex size-full items-center justify-center bg-[radial-gradient(circle_at_22%_18%,color-mix(in_oklab,var(--primary)_46%,#101511),#0c110e_76%)] text-white">
-                  <div className="dot-pattern absolute inset-0 opacity-20" aria-hidden="true" />
-                  <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-                    <FolderOpen className="size-10 text-white/75" aria-hidden="true" />
-                    <span className="font-display text-3xl font-medium sm:text-4xl">{project.title}</span>
+            <div className="border border-border bg-card p-2.5">
+              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-muted">
+                {showCover ? (
+                  <img
+                    src={project.cover_image_url!}
+                    alt={`${project.title} cover`}
+                    className="size-full object-cover"
+                    decoding="async"
+                    onError={() => setFailedCoverUrl(project.cover_image_url)}
+                  />
+                ) : (
+                  <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center">
+                    <FolderOpen className="size-10 text-primary-ink/70" aria-hidden="true" />
+                    <span className="font-display text-3xl font-bold text-foreground/80 sm:text-4xl">
+                      {project.title}
+                    </span>
                   </div>
-                </div>
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                )}
+              </div>
             </div>
           </div>
         </header>
@@ -325,21 +319,17 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
                           type="button"
                           onClick={() => setLightboxIndex(index)}
                           aria-label={`${t('gallery.open')}: ${image.caption || project.title}`}
-                          className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-muted text-left shadow-soft transition-all duration-300 hover:border-primary/35 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                          className="group block w-full overflow-hidden border border-border bg-card text-left transition-colors duration-200 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                         >
                           <img
                             src={image.image_url}
                             alt={image.caption || `${project.title} screenshot ${index + 1}`}
                             loading="lazy"
                             decoding="async"
-                            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                          />
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            className="aspect-[16/10] w-full object-cover"
                           />
                           {image.caption ? (
-                            <span className="absolute inset-x-0 bottom-0 translate-y-1 p-4 text-sm font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                            <span className="block border-t border-border px-3.5 py-2.5 text-sm font-medium text-muted-foreground">
                               {image.caption}
                             </span>
                           ) : null}
@@ -352,18 +342,18 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="glass-strong sticky top-24 rounded-[1.75rem] border border-border p-6 shadow-soft">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-primary-ink" aria-hidden="true" />
-                  <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">
-                    {project.category || t('projects.overview')}
-                  </h2>
-                </div>
+              <div className="sticky top-24 border border-border bg-card p-6">
+                <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-primary-ink">
+                  {t('projects.overview')}
+                </p>
+                <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-foreground">
+                  {project.category || t('projects.overview')}
+                </h2>
 
                 <dl className="mt-5 grid gap-5 text-sm">
                   {completion ? (
                     <div>
-                      <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         {t('projects.completed')}
                       </dt>
                       <dd className="mt-1.5 inline-flex items-center gap-2 font-medium text-foreground">
@@ -375,14 +365,14 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
 
                   {project.technologies.length > 0 ? (
                     <div>
-                      <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                         {t('projects.tech')}
                       </dt>
                       <dd className="mt-2.5 flex flex-wrap gap-1.5">
                         {project.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-lg border border-border bg-background/50 px-2.5 py-1 font-mono text-[0.7rem] font-medium text-muted-foreground"
+                            className="border border-border bg-background px-2 py-1 font-mono text-[0.68rem] font-medium text-muted-foreground"
                           >
                             {tech}
                           </span>
@@ -393,7 +383,7 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
                 </dl>
 
                 {hasGithub || hasLive ? (
-                  <div className="mt-6 grid gap-2 border-t border-border/70 pt-5">
+                  <div className="mt-6 grid gap-2 border-t border-border pt-5">
                     {hasLive ? (
                       <Button asChild>
                         <a href={project.live_url} target="_blank" rel="noopener noreferrer">
@@ -413,7 +403,7 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
                   </div>
                 ) : null}
 
-                <div className="mt-5 border-t border-border/70 pt-5">
+                <div className="mt-5 border-t border-border pt-5">
                   <Link
                     to={backTo}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary-ink transition-colors hover:text-foreground"

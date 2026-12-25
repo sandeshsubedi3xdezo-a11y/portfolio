@@ -22,24 +22,23 @@ export function SectionShell({
   containerClassName,
 }: SectionShellProps) {
   return (
-    <section id={id} className={cn('section-pad relative scroll-mt-20', className)}>
+    <section id={id} className={cn('section-pad relative scroll-mt-20 border-b border-border', className)}>
       <div className={cn('container-page', containerClassName)}>
         <Reveal>
-          <div className="mb-11 grid gap-5 md:mb-16 md:grid-cols-12 md:items-end md:gap-8">
+          <div className="mb-10 grid gap-5 border-b border-border pb-8 md:mb-14 md:grid-cols-12 md:items-end md:gap-8">
             <div className="md:col-span-8">
-              <div className="mb-5 flex items-center gap-3">
-                <span className="font-mono text-xs font-medium tracking-[0.2em] text-primary-ink">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-primary-ink">
                   {String(index).padStart(2, '0')}
                 </span>
-                <span className="h-px w-10 bg-primary/45" aria-hidden="true" />
-                <span className="h-1 w-1 rounded-full bg-primary/60" aria-hidden="true" />
+                <span className="h-px w-12 bg-primary/45" aria-hidden="true" />
               </div>
-              <h2 className="font-display text-4xl font-semibold leading-[0.98] tracking-[-0.035em] sm:text-5xl lg:text-[3.8rem]">
+              <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
                 {label}
               </h2>
             </div>
             {description ? (
-              <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:col-span-4 md:justify-self-end md:pb-1.5">
+              <p className="max-w-md text-[0.95rem] leading-relaxed text-muted-foreground md:col-span-4 md:justify-self-end md:pb-1">
                 {description}
               </p>
             ) : null}

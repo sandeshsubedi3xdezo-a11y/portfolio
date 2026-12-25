@@ -1,7 +1,7 @@
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link } from 'react-router-dom'
-import { Eye, Sparkles, TriangleAlert } from 'lucide-react'
+import { Eye, IdCard, TriangleAlert } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAdminRows, useSaveRow } from '@/features/admin/api'
 import { profileSchema, type ProfileFormValues } from '@/features/admin/schemas'
@@ -79,9 +79,9 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6 xl:grid-cols-12">
       <div className="grid gap-6 xl:col-span-8">
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Introduction</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Introduction</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               The first thing visitors read. Keep it confident, specific and human.
             </p>
@@ -118,11 +118,11 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Availability &amp; typing effect</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Availability &amp; specialties</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Show whether you are open to work, and optionally rotate through a few specialties under your name.
+              Show whether you are open to work, and optionally list a few specialties that appear under your name.
             </p>
           </div>
 
@@ -152,10 +152,10 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
               />
             </Field>
             <Field
-              label="Typing titles"
+              label="Specialties"
               htmlFor="profile-typing"
               error={errors.typing_titles?.message}
-              hint="One per line · optional"
+              hint="One per line · optional · shown as a short list under your title"
             >
               <Textarea
                 id="profile-typing"
@@ -167,9 +167,9 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Portrait &amp; publishing</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Portrait &amp; publishing</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Upload a profile photo and decide when the hero becomes visible to the public.
             </p>
@@ -211,7 +211,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <div className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+        <div className="rounded-md border border-border bg-card p-5 sm:p-6">
           <FormActions
             pending={pending}
             submitLabel="Save hero profile"
@@ -227,41 +227,41 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
       </div>
 
       <aside className="grid content-start gap-4 xl:col-span-4">
-        <div className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur">
+        <div className="rounded-md border border-border bg-card p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Sparkles className="size-4 text-primary-ink" aria-hidden="true" />
+            <IdCard className="size-4 text-primary-ink" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-foreground">Live summary</h2>
           </div>
-          <div className="rounded-2xl bg-[#0b0f0c] p-5 text-[#f3f0e7]">
+          <div className="rounded-md bg-surface-ink p-5 text-surface-ink-foreground">
             {watched.profile_image_url ? (
               <img
                 src={watched.profile_image_url}
                 alt=""
-                className="size-16 rounded-2xl border border-white/10 object-cover"
+                className="size-16 rounded-sm border border-surface-ink-foreground/15 object-cover"
               />
             ) : (
-              <span className="flex size-16 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/5 text-xs text-white/40">
+              <span className="flex size-16 items-center justify-center rounded-sm border border-dashed border-surface-ink-foreground/20 bg-white/5 text-xs text-surface-ink-muted">
                 Photo
               </span>
             )}
-            <p className="mt-4 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#f0b35c]">
+            <p className="mt-4 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-accent">
               {watched.availability_status ? watched.availability_label || 'Available' : 'Currently unavailable'}
             </p>
-            <p className="mt-2 font-display text-2xl font-semibold leading-tight tracking-[-0.02em]">
+            <p className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-0.02em]">
               {watched.full_name || 'Your name'}
             </p>
-            <p className="mt-1 text-sm text-white/60">{watched.professional_title || 'Your professional title'}</p>
-            <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-white/55">
+            <p className="mt-1 text-sm text-surface-ink-muted">{watched.professional_title || 'Your professional title'}</p>
+            <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-surface-ink-muted">
               {watched.short_intro || 'Your short introduction will appear here.'}
             </p>
             {watched.location ? (
-              <p className="mt-3 text-[0.68rem] text-white/40">Based in {watched.location}</p>
+              <p className="mt-3 text-[0.68rem] text-surface-ink-muted/80">Based in {watched.location}</p>
             ) : null}
           </div>
         </div>
 
         {profile && !profile.is_published ? (
-          <div className="flex items-start gap-2.5 rounded-2xl border border-warning/30 bg-warning/8 p-4 text-xs leading-relaxed text-warning">
+          <div className="flex items-start gap-2.5 rounded-md border border-warning/30 bg-warning/10 p-4 text-xs leading-relaxed text-warning">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>Your hero is still a draft. Public visitors see the “Coming soon” screen until you publish it.</span>
           </div>
@@ -298,13 +298,13 @@ export default function HeroPage() {
 
       {query.isPending ? (
         <div className="grid gap-6 xl:grid-cols-12">
-          <div className="grid gap-4 rounded-2xl border border-border bg-card/70 p-6 xl:col-span-8">
+          <div className="grid gap-4 rounded-md border border-border bg-card p-6 xl:col-span-8">
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-28 w-full" />
           </div>
-          <Skeleton className="h-72 w-full rounded-2xl xl:col-span-4" />
+          <Skeleton className="h-72 w-full rounded-md xl:col-span-4" />
         </div>
       ) : query.isError ? (
         <AdminErrorState

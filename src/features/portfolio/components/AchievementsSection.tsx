@@ -68,12 +68,12 @@ export function AchievementsSection({ achievements, index, label, preview = fals
             <Reveal key={item.id} delay={Math.min(i * 70, 280)} className="h-full">
               <article
                 className={cn(
-                  'group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card/75 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-soft',
+                  'flex h-full flex-col overflow-hidden border border-border bg-card transition-colors duration-200 hover:border-foreground/30',
                   preview && !item.is_published && 'border-dashed',
                 )}
               >
                 {item.image_url ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/70 bg-muted">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted">
                     <img
                       src={item.image_url}
                       alt=""
@@ -82,32 +82,32 @@ export function AchievementsSection({ achievements, index, label, preview = fals
                       onError={(event) => {
                         event.currentTarget.style.display = 'none'
                       }}
-                      className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="size-full object-cover"
                     />
                   </div>
                 ) : null}
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
+                    <span className="inline-flex items-center gap-2 border border-primary/25 bg-primary/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-primary-ink">
                       <CategoryIcon className="size-3.5" aria-hidden="true" />
                       {categoryLabel}
                     </span>
                     <div className="flex items-center gap-2">
                       {preview && !item.is_published ? (
-                        <span className="rounded-full border border-warning/30 bg-warning/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-wider text-warning">
+                        <span className="border border-warning/40 bg-warning/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-warning">
                           Draft
                         </span>
                       ) : null}
                       {item.date ? (
-                        <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
+                        <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted-foreground">
                           {formatDate(item.date, locale, { year: 'numeric', month: 'short' })}
                         </span>
                       ) : null}
                     </div>
                   </div>
 
-                  <h3 className="mt-4 font-display text-[1.55rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground">
+                  <h3 className="mt-4 font-display text-[1.5rem] font-bold leading-[1.12] tracking-[-0.015em] text-foreground">
                     {item.title}
                   </h3>
                   {item.organization ? (

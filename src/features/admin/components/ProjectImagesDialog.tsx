@@ -49,7 +49,7 @@ function ImageCaptionRow({ image }: { image: ProjectImageRow }) {
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-border/70 bg-muted sm:w-28">
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-sm border border-border bg-muted sm:w-28">
         <img src={image.image_url} alt="" loading="lazy" className="size-full object-cover" />
       </div>
       <div className="min-w-0 flex-1">
@@ -215,9 +215,9 @@ function ProjectImagesManager({
       </DialogHeader>
 
       <div className="grid gap-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-border bg-muted/25 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-md border border-dashed border-border bg-muted/50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary-ink">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-primary/12 text-primary-ink">
               <ImagePlus className="size-5" aria-hidden="true" />
             </span>
             <div>
@@ -262,15 +262,15 @@ function ProjectImagesManager({
             {uploads.map((item) => (
               <li
                 key={item.key}
-                className="flex items-center gap-3 rounded-xl border border-border bg-background/50 px-3 py-2"
+                className="flex items-center gap-3 rounded-sm border border-border bg-background px-3 py-2"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-medium text-foreground">{item.name}</p>
                   {item.status === 'uploading' ? (
                     <div className="mt-1.5 flex items-center gap-2">
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-sm bg-muted">
                         <span
-                          className="block h-full rounded-full bg-primary transition-[width] duration-200"
+                          className="block h-full rounded-sm bg-primary transition-[width] duration-200"
                           style={{ width: `${item.progress}%` }}
                         />
                       </span>
@@ -296,7 +296,7 @@ function ProjectImagesManager({
             table="project_images"
             rows={images}
             itemLabel={(image) => image.caption || 'screenshot'}
-            itemClassName="bg-background/40"
+            itemClassName="bg-background"
             renderItem={(image) => <ImageCaptionRow image={image} />}
           />
         ) : (
@@ -308,7 +308,7 @@ function ProjectImagesManager({
         )}
       </div>
 
-      <div className="flex justify-end border-t border-border/70 pt-4">
+      <div className="flex justify-end border-t border-border pt-4">
         <Button type="button" variant="secondary" onClick={onClose} disabled={uploading}>
           Done
         </Button>

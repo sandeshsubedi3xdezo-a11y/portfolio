@@ -28,11 +28,11 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
-        <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
-          <div className="mx-auto mb-5 flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+        <div className="w-full max-w-md rounded-md border border-border bg-card p-8 text-center">
+          <div className="mx-auto mb-5 flex size-12 items-center justify-center rounded-md bg-destructive/10 text-destructive">
             <AlertTriangle className="size-5" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-2xl font-semibold">Something went wrong</h1>
+          <h1 className="font-display text-2xl font-bold">Something went wrong</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             An unexpected error interrupted this page. Reloading usually fixes it.
           </p>

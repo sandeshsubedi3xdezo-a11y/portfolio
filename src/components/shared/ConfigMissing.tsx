@@ -26,19 +26,14 @@ export function ConfigMissing() {
   ].filter(Boolean)
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-5 py-16 text-foreground">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="grid-pattern absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]" />
-        <div className="absolute left-1/2 top-[-12rem] size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--primary)_34%,transparent),transparent_66%)] blur-3xl" />
-      </div>
-
+    <div className="flex min-h-screen items-center justify-center bg-background px-5 py-16 text-foreground">
       <div className="w-full max-w-2xl">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-warning/30 bg-warning/10 px-3.5 py-1.5 text-xs font-semibold text-warning">
+        <div className="mb-6 inline-flex items-center gap-2 border border-warning/40 bg-warning/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-warning">
           <TriangleAlert className="size-3.5" aria-hidden="true" />
           Setup required
         </div>
 
-        <h1 className="font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
           Connect your portfolio to Supabase.
         </h1>
         <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -47,13 +42,13 @@ export function ConfigMissing() {
         </p>
 
         {missing.length > 0 ? (
-          <div className="mt-7 rounded-2xl border border-border bg-card/70 p-4 backdrop-blur">
+          <div className="mt-7 border border-border bg-card p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Missing variables</p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {missing.map((name) => (
                 <code
                   key={name}
-                  className="rounded-lg border border-destructive/25 bg-destructive/10 px-2.5 py-1 font-mono text-xs font-medium text-destructive"
+                  className="border border-destructive/25 bg-destructive/10 px-2.5 py-1 font-mono text-xs font-medium text-destructive"
                 >
                   {name}
                 </code>
@@ -66,9 +61,9 @@ export function ConfigMissing() {
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="flex gap-4 rounded-2xl border border-border bg-card/65 p-4 backdrop-blur sm:p-5"
+              className="flex gap-4 border border-border bg-card p-4 sm:p-5"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary-ink">
+              <span className="flex size-10 shrink-0 items-center justify-center border border-border bg-background text-primary-ink">
                 <step.icon className="size-[1.1rem]" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -82,7 +77,7 @@ export function ConfigMissing() {
           ))}
         </ol>
 
-        <div className="mt-8 flex items-start gap-2.5 rounded-2xl border border-border/70 bg-muted/40 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-8 flex items-start gap-2.5 border border-border bg-card px-4 py-3 text-xs leading-relaxed text-muted-foreground">
           <Check className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
           <span>
             Restart the dev server after saving <code className="font-mono text-foreground">.env.local</code>. For a

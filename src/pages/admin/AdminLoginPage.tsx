@@ -7,7 +7,6 @@ import {
   LoaderCircle,
   Lock,
   ShieldCheck,
-  Sparkles,
   TriangleAlert,
 } from 'lucide-react'
 import { useAuth } from '@/features/auth/AuthProvider'
@@ -68,40 +67,34 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-10 text-foreground sm:px-6">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="grid-pattern absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,black,transparent)]" />
-        <div className="absolute left-1/2 top-[-16rem] size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--primary)_32%,transparent),transparent_66%)] blur-3xl" />
-      </div>
-
-      <div className="w-full max-w-4xl overflow-hidden rounded-[2rem] border border-border bg-card/80 shadow-lift backdrop-blur-xl">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground sm:px-6">
+      <div className="w-full max-w-4xl overflow-hidden rounded-md border border-border bg-card shadow-lift">
         <div className="grid lg:grid-cols-[1.05fr_1fr]">
           <div className="admin-sidebar relative hidden flex-col justify-between overflow-hidden p-8 lg:flex">
-            <div aria-hidden="true" className="dot-pattern pointer-events-none absolute inset-0 opacity-[0.07]" />
-            <div className="relative">
+            <div>
               <BrandMark
                 name="Portfolio Studio"
-                textClassName="text-[#f3f0e7] text-xl"
-                markClassName="size-10"
+                textClassName="text-surface-ink-foreground text-xl"
+                markClassName="size-10 border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
               />
-              <p className="mt-10 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-[#f0b35c]">
+              <p className="mt-10 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.22em] text-surface-ink-accent">
                 Private dashboard
               </p>
-              <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-[#f3f0e7]">
+              <h1 className="mt-3 font-display text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-surface-ink-foreground">
                 Shape your portfolio, one section at a time.
               </h1>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-surface-ink-muted">
                 Publish projects, upload media, tune branding and read every message — all without touching code.
               </p>
             </div>
 
-            <ul className="relative mt-10 grid gap-3 text-sm text-white/65">
+            <ul className="mt-10 grid gap-3 border-t border-surface-ink-foreground/15 pt-6 text-sm text-surface-ink-muted">
               <li className="flex items-center gap-2.5">
-                <Sparkles className="size-4 shrink-0 text-[#f0b35c]" aria-hidden="true" />
+                <Eye className="size-4 shrink-0 text-surface-ink-accent" aria-hidden="true" />
                 Live preview before anything goes public
               </li>
               <li className="flex items-center gap-2.5">
-                <ShieldCheck className="size-4 shrink-0 text-[#f0b35c]" aria-hidden="true" />
+                <ShieldCheck className="size-4 shrink-0 text-surface-ink-accent" aria-hidden="true" />
                 Row-level security protects every record
               </li>
             </ul>
@@ -109,11 +102,11 @@ export default function AdminLoginPage() {
 
           <div className="p-7 sm:p-9">
             <div className="mb-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 border border-border bg-background px-2.5 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 <Lock className="size-3" aria-hidden="true" />
                 Admin access
               </span>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground">
+              <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-foreground">
                 Welcome back
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -156,7 +149,7 @@ export default function AdminLoginPage() {
                     onClick={() => setShowPassword((value) => !value)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     title={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   >
                     {showPassword ? (
                       <EyeOff className="size-4" aria-hidden="true" />
@@ -170,7 +163,7 @@ export default function AdminLoginPage() {
               {error ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/8 px-3.5 py-3 text-sm font-medium leading-snug text-destructive"
+                  className="flex items-start gap-2.5 border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm font-medium leading-snug text-destructive"
                 >
                   <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                   <span>{error}</span>
@@ -183,7 +176,7 @@ export default function AdminLoginPage() {
               </Button>
             </form>
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-5 text-xs text-muted-foreground">
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
               <Link to="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
                 Back to site

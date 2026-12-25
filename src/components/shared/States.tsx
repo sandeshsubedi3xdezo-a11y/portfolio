@@ -11,9 +11,8 @@ export function Spinner({ className }: { className?: string }) {
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center" role="status" aria-live="polite">
-      <div className="relative flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-glow">
-        <span className="font-display text-xl font-semibold">P</span>
-        <span className="absolute -inset-2 -z-10 rounded-3xl bg-primary/20 blur-xl" />
+      <div className="flex size-12 items-center justify-center border border-border bg-card">
+        <span className="font-display text-lg font-bold text-primary-ink">P</span>
       </div>
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner />
@@ -40,14 +39,14 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'mx-auto flex max-w-md flex-col items-center rounded-3xl border border-border bg-card/70 px-6 py-10 text-center shadow-soft backdrop-blur',
+        'mx-auto flex max-w-md flex-col items-center rounded-md border border-border bg-card px-6 py-10 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+      <div className="mb-4 flex size-11 items-center justify-center border border-destructive/25 text-destructive">
         <AlertTriangle className="size-5" />
       </div>
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
+      <h2 className="font-display text-2xl font-bold">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
       {onRetry ? (
         <Button variant="secondary" className="mt-6" onClick={onRetry}>
@@ -75,11 +74,11 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/25 px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-card/60 px-6 py-12 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground shadow-xs">
+      <div className="mb-4 flex size-11 items-center justify-center border border-border bg-card text-muted-foreground">
         <Icon className="size-5" />
       </div>
       <h3 className="text-base font-semibold text-foreground">{title}</h3>
@@ -122,15 +121,14 @@ export function BrandMark({
         <span
           aria-hidden="true"
           className={cn(
-            'relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-[0_8px_24px_-10px_color-mix(in_oklab,var(--primary)_80%,transparent)]',
+            'flex size-9 shrink-0 items-center justify-center border border-primary bg-primary font-display text-xs font-bold tracking-wide text-primary-foreground',
             markClassName,
           )}
         >
           {getInitials(name)}
-          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border-2 border-background bg-[#f0b35c]" />
         </span>
       )}
-      <span className={cn('truncate font-display text-lg font-semibold tracking-tight', textClassName)}>
+      <span className={cn('truncate font-display text-[1.05rem] font-bold tracking-[-0.01em]', textClassName)}>
         {name}
       </span>
     </span>

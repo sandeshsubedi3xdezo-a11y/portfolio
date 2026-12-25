@@ -44,34 +44,29 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 transition-all duration-300',
-        scrolled
-          ? 'border-b border-border/70 bg-background/80 shadow-[0_12px_40px_-30px_rgba(0,0,0,0.6)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
+        'fixed inset-x-0 top-0 z-40 border-b transition-shadow duration-200',
+        scrolled ? 'border-border bg-background shadow-[0_6px_18px_-18px_rgba(0,0,0,0.55)]' : 'border-border/70 bg-background',
       )}
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
         {onHome ? (
-          <a href="#home" className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
+          <a href="#home" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
             {brand}
           </a>
         ) : (
-          <Link to="/" className="shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
+          <Link to="/" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
             {brand}
           </Link>
         )}
 
         {nav.length > 0 ? (
-          <nav
-            aria-label="Primary"
-            className="hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/45 p-1.5 backdrop-blur-xl lg:flex"
-          >
+          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
             {nav.map((item) => (
               <NavTarget
                 key={item.id}
                 href={item.href}
                 onHome={onHome}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/80 hover:text-foreground"
+                className="border-b border-transparent py-1 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
               >
                 {item.label}
               </NavTarget>
@@ -87,7 +82,7 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
             onClick={toggleLanguage}
             aria-label={t('nav.switchLanguage')}
             title={t('nav.switchLanguage')}
-            className="h-9 gap-1.5 rounded-full px-2.5"
+            className="h-9 gap-1.5 px-2.5"
           >
             <Languages className="size-4" aria-hidden="true" />
             <span className="font-mono text-[0.7rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
@@ -99,7 +94,7 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
             onClick={toggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="size-9 rounded-full"
+            className="size-9"
           >
             {theme === 'dark' ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
           </Button>
@@ -118,7 +113,7 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
               type="button"
               variant="ghost"
               size="icon"
-              className="size-9 rounded-full lg:hidden"
+              className="size-9 lg:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label={t('nav.openMenu')}
             >
@@ -130,8 +125,8 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
 
       <Sheet open={showMenu && menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="right" className="flex flex-col gap-0 p-0">
-          <div className="border-b border-border/70 px-6 pb-5 pt-6">
-            <SheetTitle className="font-display text-xl font-semibold tracking-tight">{siteName}</SheetTitle>
+          <div className="border-b border-border px-6 pb-5 pt-6">
+            <SheetTitle className="font-display text-xl font-bold tracking-tight">{siteName}</SheetTitle>
             <SheetDescription className="mt-1 text-xs text-muted-foreground">{t('nav.menu')}</SheetDescription>
           </div>
 
@@ -144,7 +139,7 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
                     href={item.href}
                     onHome={onHome}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-border/60 py-3.5 font-display text-2xl font-medium tracking-tight text-foreground transition-colors hover:text-primary-ink"
+                    className="flex items-center justify-between border-b border-border py-3.5 font-display text-xl font-bold tracking-tight text-foreground transition-colors hover:text-primary-ink"
                   >
                     {item.label}
                     <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -154,7 +149,7 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
             ) : null}
           </div>
 
-          <div className="grid gap-3 border-t border-border/70 p-6">
+          <div className="grid gap-3 border-t border-border p-6">
             {hasContact ? (
               <NavTarget
                 href="#contact"

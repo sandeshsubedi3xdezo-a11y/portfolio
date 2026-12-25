@@ -5,7 +5,7 @@ export function Skeleton({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       aria-hidden="true"
-      className={cn('skeleton-shimmer rounded-xl', className)}
+      className={cn('skeleton-shimmer rounded-sm', className)}
       {...props}
     />
   )

@@ -28,35 +28,34 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
   const email = settings?.contact_email?.trim() || ''
 
   return (
-    <footer className="relative overflow-hidden bg-[#090d0a] text-[#f3f0e7]">
-      <div aria-hidden="true" className="dot-pattern pointer-events-none absolute inset-0 opacity-[0.06]" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 h-[26rem] w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--primary)_55%,transparent),transparent_70%)] opacity-60 blur-3xl"
-      />
-
-      <div className="container-page relative">
+    <footer className="admin-sidebar border-t border-border">
+      <div className="container-page">
         <div className="grid gap-10 border-b border-white/10 py-14 md:grid-cols-12 md:gap-8 lg:py-16">
           <div className="md:col-span-5">
             <Link
               to="/"
-              className="inline-flex rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               aria-label={siteName}
             >
-              <BrandMark name={siteName} logoUrl={settings?.site_logo_url} textClassName="text-[#f3f0e7]" />
+              <BrandMark
+                name={siteName}
+                logoUrl={settings?.site_logo_url}
+                textClassName="text-surface-ink-foreground"
+                markClassName="border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
+              />
             </Link>
-            <p className="mt-5 max-w-sm font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#f3f0e7]">
+            <p className="mt-5 max-w-sm font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-surface-ink-foreground">
               {heading}
             </p>
             {description ? (
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#f3f0e7]/55">{description}</p>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-surface-ink-muted">{description}</p>
             ) : null}
             {email ? (
               <a
                 href={`mailto:${email}`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#f3f0e7]/80 transition-colors hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-surface-ink-foreground/85 transition-colors hover:text-white"
               >
-                <Mail className="size-4 text-[#f0b35c]" aria-hidden="true" />
+                <Mail className="size-4" aria-hidden="true" />
                 {email}
               </a>
             ) : null}
@@ -64,7 +63,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
 
           {nav.length > 0 ? (
             <div className="md:col-span-3 md:col-start-7">
-              <p className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#f3f0e7]/40">
+              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-muted">
                 {t('footer.explore')}
               </p>
               <ul className="mt-4 grid gap-2.5">
@@ -73,7 +72,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
                     <NavTarget
                       href={item.href}
                       onHome={onHome}
-                      className="text-sm text-[#f3f0e7]/65 transition-colors hover:text-white"
+                      className="text-sm text-surface-ink-foreground/70 transition-colors hover:text-white"
                     >
                       {item.label}
                     </NavTarget>
@@ -84,23 +83,23 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
           ) : null}
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[#f3f0e7]/40">
+            <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-muted">
               {t('footer.connect')}
             </p>
             {visibleSocials.length > 0 ? (
               <SocialLinks links={socials} inverted size="sm" className="mt-4" />
             ) : (
-              <p className="mt-4 text-sm text-[#f3f0e7]/45">{t('contact.socials')}</p>
+              <p className="mt-4 text-sm text-surface-ink-muted">{t('contact.socials')}</p>
             )}
             {email ? (
-              <p className="mt-4 text-xs leading-relaxed text-[#f3f0e7]/45">
+              <p className="mt-4 break-all text-xs leading-relaxed text-surface-ink-muted">
                 {t('contact.email')} · {email}
               </p>
             ) : null}
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-6 text-xs text-[#f3f0e7]/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 py-6 text-xs text-surface-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteName}. {t('footer.rights')}
           </p>

@@ -53,15 +53,15 @@ function ResumeCard({
 
   return (
     <li
-      className={`flex flex-col gap-4 rounded-2xl border bg-card/75 p-4 shadow-soft backdrop-blur sm:flex-row sm:items-center sm:p-5 ${
+      className={`flex flex-col gap-4 rounded-md border bg-card p-4  sm:flex-row sm:items-center sm:p-5 ${
         resume.is_active ? 'border-success/35 ring-1 ring-success/15' : 'border-border'
       }`}
     >
       <span
-        className={`flex size-12 shrink-0 items-center justify-center rounded-2xl border ${
+        className={`flex size-12 shrink-0 items-center justify-center rounded-md border ${
           resume.is_active
             ? 'border-success/25 bg-success/10 text-success'
-            : 'border-border bg-background/60 text-muted-foreground'
+            : 'border-border bg-background text-muted-foreground'
         }`}
       >
         <FileText className="size-6" aria-hidden="true" />
@@ -263,20 +263,20 @@ export default function ResumePage() {
       />
 
       <div className="grid gap-6 xl:grid-cols-12">
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-4">
-          <h2 className="font-display text-xl font-semibold tracking-tight">Upload a PDF</h2>
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-4">
+          <h2 className="font-display text-xl font-bold tracking-tight">Upload a PDF</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Only the active résumé is shown publicly. Activating a new one automatically deactivates the previous file.
           </p>
 
           <label
-            className={`mt-5 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-colors ${
+            className={`mt-5 flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed px-5 py-8 text-center transition-colors ${
               uploading
                 ? 'cursor-wait border-primary/40 bg-primary/5'
-                : 'cursor-pointer border-border bg-muted/25 hover:border-primary/50 hover:bg-muted/40'
+                : 'cursor-pointer border-border bg-muted/50 hover:border-primary/50 hover:bg-muted/50'
             }`}
           >
-            <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/12 text-primary-ink">
+            <span className="flex size-12 items-center justify-center rounded-md bg-primary/12 text-primary-ink">
               {uploading ? (
                 <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
               ) : (
@@ -290,9 +290,9 @@ export default function ResumePage() {
               {uploading ? upload.fileName : `PDF only · up to ${formatBytes(rule.maxBytes)}`}
             </span>
             {uploading ? (
-              <span className="mt-1 h-1.5 w-full max-w-56 overflow-hidden rounded-full bg-muted">
+              <span className="mt-1 h-1.5 w-full max-w-56 overflow-hidden rounded-sm bg-muted">
                 <span
-                  className="block h-full rounded-full bg-primary transition-[width] duration-200"
+                  className="block h-full rounded-sm bg-primary transition-[width] duration-200"
                   style={{ width: `${upload.progress}%` }}
                 />
               </span>
@@ -315,7 +315,7 @@ export default function ResumePage() {
             />
           </label>
 
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-border/70 bg-muted/30 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+          <div className="mt-5 flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
             <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
             <span>
               The résumé bucket is public-read so visitors can open your PDF. Never upload confidential documents such as
@@ -324,9 +324,9 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-8">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-8">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-semibold tracking-tight">Uploaded résumés</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Uploaded résumés</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {resumes.length} file{resumes.length === 1 ? '' : 's'}
               {hasActive ? ' · one is currently live' : ' · nothing is live yet'}

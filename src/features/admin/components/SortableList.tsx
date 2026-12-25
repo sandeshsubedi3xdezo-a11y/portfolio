@@ -100,7 +100,7 @@ export function SortableList<T extends { id: string }>({
               if (dragged) moveTo(dragged, index)
             }}
             className={cn(
-              'flex items-stretch gap-2 rounded-2xl border border-border bg-card/75 shadow-soft transition-all sm:gap-3',
+              'flex items-stretch gap-2 rounded-md border border-border bg-card  transition-all sm:gap-3',
               isDragging && 'opacity-45',
               isOver && 'border-primary/60 ring-2 ring-primary/20',
               itemClassName,
@@ -130,7 +130,7 @@ export function SortableList<T extends { id: string }>({
 
             <div className="min-w-0 flex-1 py-2.5 pr-2 sm:py-3">{renderItem(row, index)}</div>
 
-            <div className="flex shrink-0 flex-col items-center justify-center gap-0.5 border-l border-border/60 px-1 sm:px-1.5">
+            <div className="flex shrink-0 flex-col items-center justify-center gap-0.5 border-l border-border px-1 sm:px-1.5">
               <button
                 type="button"
                 onClick={() => moveTo(row.id, index - 1)}

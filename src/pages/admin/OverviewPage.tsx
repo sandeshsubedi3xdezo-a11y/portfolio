@@ -9,9 +9,9 @@ import {
   FolderOpen,
   Image,
   Inbox,
+  ListChecks,
   Mail,
   RefreshCw,
-  Sparkles,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -37,14 +37,14 @@ function StatTile({ card, loading }: { card: StatCard; loading: boolean }) {
   return (
     <Link
       to={card.to}
-      className="group relative overflow-hidden rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lift"
+      className="group relative overflow-hidden rounded-md border border-border bg-card p-5 transition-colors duration-200 hover:border-primary/35"
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary-ink">
+        <span className="flex size-10 items-center justify-center rounded-sm bg-primary/12 text-primary-ink">
           <card.icon className="size-5" aria-hidden="true" />
         </span>
         <ArrowUpRight
-          className="size-4 text-muted-foreground/40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-ink"
+          className="size-4 text-muted-foreground/50 transition-colors group-hover:text-primary-ink"
           aria-hidden="true"
         />
       </div>
@@ -52,7 +52,7 @@ function StatTile({ card, loading }: { card: StatCard; loading: boolean }) {
         {loading ? (
           <Skeleton className="h-8 w-16" />
         ) : (
-          <p className="font-display text-3xl font-semibold leading-none tracking-[-0.03em] text-foreground">
+          <p className="font-display text-3xl font-bold leading-none tracking-[-0.03em] text-foreground">
             {card.value}
           </p>
         )}
@@ -77,9 +77,9 @@ function ChecklistRow({
   loading?: boolean
 }) {
   return (
-    <li className="flex items-center gap-3 border-b border-border/60 py-3 last:border-0 last:pb-0">
+    <li className="flex items-center gap-3 border-b border-border py-3 last:border-0 last:pb-0">
       {loading ? (
-        <Skeleton className="size-5 shrink-0 rounded-full" />
+        <Skeleton className="size-5 shrink-0 rounded-sm" />
       ) : done ? (
         <CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden="true" />
       ) : (
@@ -101,9 +101,9 @@ function ChecklistRow({
 
 function RecentMessage({ message }: { message: ContactMessage }) {
   return (
-    <li className="flex items-start gap-3 border-b border-border/60 py-3.5 last:border-0 last:pb-0">
+    <li className="flex items-start gap-3 border-b border-border py-3.5 last:border-0 last:pb-0">
       <span
-        className={`mt-1.5 size-2 shrink-0 rounded-full ${message.is_read ? 'bg-border' : 'bg-[#f0b35c]'}`}
+        className={`mt-1.5 size-2 shrink-0 rounded-sm ${message.is_read ? 'bg-border' : 'bg-primary'}`}
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1">
@@ -229,13 +229,13 @@ export default function OverviewPage() {
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-12">
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-5">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-5">
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">Launch checklist</h2>
+              <h2 className="font-display text-xl font-bold tracking-tight text-foreground">Launch checklist</h2>
               <p className="mt-1 text-sm text-muted-foreground">Everything a visitor needs before the site feels complete.</p>
             </div>
-            <Sparkles className="size-5 shrink-0 text-primary-ink" aria-hidden="true" />
+            <ListChecks className="size-5 shrink-0 text-primary-ink" aria-hidden="true" />
           </div>
           <ul>
             <ChecklistRow
@@ -283,10 +283,10 @@ export default function OverviewPage() {
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6 xl:col-span-7">
+        <section className="rounded-md border border-border bg-card p-5 sm:p-6 xl:col-span-7">
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">Recent messages</h2>
+              <h2 className="font-display text-xl font-bold tracking-tight text-foreground">Recent messages</h2>
               <p className="mt-1 text-sm text-muted-foreground">The five newest enquiries from the contact form.</p>
             </div>
             <Button asChild variant="ghost" size="sm">
@@ -298,14 +298,14 @@ export default function OverviewPage() {
           </div>
 
           {statsQuery.isError ? (
-            <p className="rounded-xl border border-dashed border-border bg-muted/25 px-4 py-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-sm border border-dashed border-border bg-muted/50 px-4 py-6 text-center text-sm text-muted-foreground">
               Messages are unavailable right now. Use refresh to try again.
             </p>
           ) : statsQuery.isPending ? (
             <div className="space-y-4">
               {[0, 1, 2].map((item) => (
                 <div key={item} className="flex gap-3">
-                  <Skeleton className="size-2 rounded-full" />
+                  <Skeleton className="size-2 rounded-sm" />
                   <div className="flex-1 space-y-2">
                     <Skeleton className="h-3.5 w-1/3" />
                     <Skeleton className="h-3 w-2/3" />
@@ -314,7 +314,7 @@ export default function OverviewPage() {
               ))}
             </div>
           ) : (stats?.recentMessages ?? []).length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-muted/25 px-4 py-10 text-center">
+            <div className="flex flex-col items-center justify-center rounded-sm border border-dashed border-border bg-muted/50 px-4 py-10 text-center">
               <Mail className="size-6 text-muted-foreground/60" aria-hidden="true" />
               <p className="mt-3 text-sm font-semibold text-foreground">No messages yet</p>
               <p className="mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground">

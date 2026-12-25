@@ -16,7 +16,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 function systemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'dark'
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light'
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
@@ -35,7 +35,7 @@ function resolveTheme(preference: ThemePreference): ResolvedTheme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ResolvedTheme>(() => readStoredTheme() ?? 'dark')
+  const [theme, setThemeState] = useState<ResolvedTheme>(() => readStoredTheme() ?? 'light')
   const [hasStoredPreference, setHasStoredPreference] = useState<boolean>(() => Boolean(readStoredTheme()))
 
   useEffect(() => {

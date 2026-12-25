@@ -4,6 +4,8 @@ A production-ready, fully dynamic personal portfolio website with a secure admin
 
 Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS v4**, Radix/shadcn-style primitives and **Supabase** (Postgres + Auth + Storage + Row Level Security), designed for **Cloudflare Pages**.
 
+The interface uses a classic editorial design language: warm paper surfaces, ink typography (Libre Baskerville and Source Sans 3) and an oxblood accent, with a light theme as the default.
+
 > **Backend setup is manual.** This repository ships the SQL migrations and documentation, but no Supabase project is provisioned for you. Follow [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) once, then copy `.env.example` to `.env.local` and run `npm run dev`.
 
 ---
@@ -12,7 +14,7 @@ Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS v4**, Radix/sh
 
 ### Public site
 
-- **Hero** — portrait with graceful fallback, name, professional title, optional typing animation (respects `prefers-reduced-motion`), short intro, location, availability badge, résumé download, contact CTA and social links.
+- **Hero** — portrait with graceful fallback, name, professional title, optional specialties line (stored in `typing_titles`), short intro, location, availability badge, résumé download, contact CTA and social links.
 - **About** — rich text, optional image and editable stat cards.
 - **Skills** — grouped by category, icon (brand glyph or Lucide), optional icon image, optional proficiency bar and visibility controls.
 - **Experience & Education** — editorial timelines with date ranges, current-position handling, logos, descriptions, responsibilities and technologies.

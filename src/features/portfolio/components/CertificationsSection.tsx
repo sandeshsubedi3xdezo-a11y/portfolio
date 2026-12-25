@@ -17,14 +17,14 @@ interface CertificationsSectionProps {
   preview?: boolean
 }
 
-function CertificateCover({ cert, preview }: { cert: Certification; preview: boolean }) {
+function CertificateCover({ cert }: { cert: Certification }) {
   const { t } = useI18n()
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
   const isPdf = isPdfUrl(cert.image_url)
   const showImage = Boolean(cert.image_url && !isPdf && failedUrl !== cert.image_url)
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-[radial-gradient(circle_at_25%_20%,color-mix(in_oklab,var(--primary)_40%,#101511),#0d120f_76%)]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
       {showImage ? (
         <img
           src={cert.image_url!}
@@ -32,33 +32,16 @@ function CertificateCover({ cert, preview }: { cert: Certification; preview: boo
           loading="lazy"
           decoding="async"
           onError={() => setFailedUrl(cert.image_url)}
-          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          className="absolute inset-0 size-full object-cover"
         />
-      ) : null}
-      {!showImage ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/80">
-          <div className="dot-pattern absolute inset-0 opacity-20" aria-hidden="true" />
-          {isPdf ? <FileText className="relative size-10" aria-hidden="true" /> : <Award className="relative size-10" aria-hidden="true" />}
-          <span className="relative font-mono text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-white/60">
-            {isPdf ? 'PDF certificate' : cert.issuing_organization}
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
+          {isPdf ? <FileText className="size-9 text-primary-ink/70" aria-hidden="true" /> : <Award className="size-9 text-primary-ink/70" aria-hidden="true" />}
+          <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em]">
+            {isPdf ? t('certifications.viewCertificate') : cert.issuing_organization}
           </span>
         </div>
-      ) : null}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
-
-      <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-        {cert.is_featured ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
-            <Star className="size-3 fill-[#f0b35c] text-[#f0b35c]" aria-hidden="true" />
-            {t('certifications.featured')}
-          </span>
-        ) : null}
-        {preview && !cert.is_published ? (
-          <span className="rounded-full border border-warning/40 bg-black/45 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-warning backdrop-blur-md">
-            Draft
-          </span>
-        ) : null}
-      </div>
+      )}
     </div>
   )
 }
@@ -86,22 +69,39 @@ export function CertificationsSection({ certifications, index, label, preview = 
       index={index}
       label={label}
       description={t('section.certifications')}
-      className="bg-muted/25"
+      className="bg-muted/30"
     >
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {items.map((cert, i) => (
           <Reveal key={cert.id} delay={Math.min(i * 60, 240)} className="h-full">
             <article
               className={cn(
-                'group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-border bg-card/75 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lift',
+                'flex h-full flex-col overflow-hidden border border-border bg-card transition-colors duration-200 hover:border-foreground/30',
                 preview && !cert.is_published && 'border-dashed',
               )}
             >
-              <CertificateCover cert={cert} preview={preview} />
+              <div className="relative">
+                <CertificateCover cert={cert} />
+                {cert.is_featured || (preview && !cert.is_published) ? (
+                  <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
+                    {cert.is_featured ? (
+                      <span className="inline-flex items-center gap-1.5 border border-primary/30 bg-background px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
+                        <Star className="size-3 fill-current" aria-hidden="true" />
+                        {t('certifications.featured')}
+                      </span>
+                    ) : null}
+                    {preview && !cert.is_published ? (
+                      <span className="border border-warning/40 bg-background px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-warning">
+                        Draft
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
-                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background text-primary-ink">
+                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden border border-border bg-background text-primary-ink">
                     {cert.organization_logo_url ? (
                       <img
                         src={cert.organization_logo_url}
@@ -115,7 +115,7 @@ export function CertificationsSection({ certifications, index, label, preview = 
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[1.35rem] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground">
+                    <h3 className="font-display text-[1.3rem] font-bold leading-[1.15] tracking-[-0.012em] text-foreground">
                       {cert.title}
                     </h3>
                     <p className="mt-1.5 text-sm font-medium text-primary-ink">{cert.issuing_organization}</p>
@@ -150,8 +150,8 @@ export function CertificationsSection({ certifications, index, label, preview = 
                 ) : null}
 
                 <div className="mt-auto pt-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-4">
-                    <Button type="button" variant="ghost" size="sm" className="px-2.5" onClick={() => setSelected(cert)}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
+                    <Button type="button" variant="ghost" size="sm" className="px-2" onClick={() => setSelected(cert)}>
                       <Eye className="size-4" aria-hidden="true" />
                       {t('certifications.details')}
                     </Button>
@@ -197,7 +197,7 @@ export function CertificationsSection({ certifications, index, label, preview = 
             </DialogHeader>
 
             {selected.image_url ? (
-              <div className="overflow-hidden rounded-2xl border border-border bg-muted/50">
+              <div className="overflow-hidden border border-border bg-muted/50">
                 {certPdf ? (
                   <iframe
                     src={`${selected.image_url}#toolbar=0&navpanes=0&view=FitH`}
@@ -213,15 +213,15 @@ export function CertificationsSection({ certifications, index, label, preview = 
                 )}
               </div>
             ) : (
-              <div className="flex h-36 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-muted/30 text-muted-foreground">
+              <div className="flex h-36 flex-col items-center justify-center gap-2 border border-dashed border-border bg-muted/30 text-muted-foreground">
                 <Award className="size-7" aria-hidden="true" />
                 <span className="text-xs font-medium uppercase tracking-[0.16em]">No certificate preview</span>
               </div>
             )}
 
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-background/50 px-4 py-3">
-                <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="border border-border bg-background px-4 py-3">
+                <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {t('certifications.issued')}
                 </dt>
                 <dd className="mt-1.5 text-sm font-semibold text-foreground">
@@ -229,8 +229,8 @@ export function CertificationsSection({ certifications, index, label, preview = 
                 </dd>
               </div>
               {selected.expiration_date ? (
-                <div className="rounded-xl border border-border bg-background/50 px-4 py-3">
-                  <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="border border-border bg-background px-4 py-3">
+                  <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {t('certifications.expires')}
                   </dt>
                   <dd className="mt-1.5 text-sm font-semibold text-foreground">
@@ -239,8 +239,8 @@ export function CertificationsSection({ certifications, index, label, preview = 
                 </div>
               ) : null}
               {selected.credential_id ? (
-                <div className="rounded-xl border border-border bg-background/50 px-4 py-3 sm:col-span-2">
-                  <dt className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="border border-border bg-background px-4 py-3 sm:col-span-2">
+                  <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     {t('certifications.credentialId')}
                   </dt>
                   <dd className="mt-1.5 break-all font-mono text-sm text-foreground">{selected.credential_id}</dd>
@@ -253,7 +253,7 @@ export function CertificationsSection({ certifications, index, label, preview = 
             ) : null}
 
             {isSafeHttpUrl(selected.credential_url) || selected.image_url ? (
-              <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-border pt-5 sm:flex-row sm:justify-end">
                 {selected.image_url ? (
                   <Button asChild variant="secondary">
                     <a href={selected.image_url} target="_blank" rel="noopener noreferrer">

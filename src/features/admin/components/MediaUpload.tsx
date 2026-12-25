@@ -204,8 +204,8 @@ export function MediaUploadField({
         </div>
 
         {trimmed ? (
-          <div className="flex items-center gap-3 rounded-xl border border-border bg-background/50 p-2.5">
-            <div className="relative flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/70 bg-muted">
+          <div className="flex items-center gap-3 rounded-sm border border-border bg-background p-2.5">
+            <div className="relative flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
               {showPreview ? (
                 <img
                   src={trimmed}

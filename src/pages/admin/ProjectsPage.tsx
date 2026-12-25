@@ -236,7 +236,7 @@ function ProjectDialog({
         />
       </div>
 
-      <div className="flex justify-end gap-2 border-t border-border/70 pt-4">
+      <div className="flex justify-end gap-2 border-t border-border pt-4">
         <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
           Cancel
         </Button>
@@ -270,7 +270,7 @@ function ProjectRow({
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <div className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-[radial-gradient(circle_at_25%_20%,color-mix(in_oklab,var(--primary)_38%,#101511),#0d120f_78%)] sm:w-36">
+      <div className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted sm:w-36">
         {showCover ? (
           <img
             src={project.cover_image_url!}
@@ -280,7 +280,7 @@ function ProjectRow({
             onError={() => setCoverFailed(true)}
           />
         ) : (
-          <FolderOpen className="size-6 text-white/65" aria-hidden="true" />
+          <FolderOpen className="size-6 text-primary-ink/70" aria-hidden="true" />
         )}
       </div>
 
@@ -288,7 +288,7 @@ function ProjectRow({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold text-foreground">{project.title}</h3>
           {project.is_featured ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#f0b35c]/35 bg-[#f0b35c]/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#a56a16]">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-primary/30 bg-primary/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-ink">
               <Star className="size-2.5 fill-current" aria-hidden="true" />
               Featured
             </span>

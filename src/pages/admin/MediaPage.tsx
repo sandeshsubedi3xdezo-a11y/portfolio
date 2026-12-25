@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   Image as ImageIcon,
+  LoaderCircle,
   Search,
   Trash2,
 } from 'lucide-react'
@@ -59,8 +60,8 @@ function MediaCard({
   }
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card/75 shadow-soft backdrop-blur transition-colors hover:border-primary/30">
-      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border/70 bg-muted/50">
+    <li className="flex flex-col overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/30">
+      <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-muted/50">
         {showImage ? (
           <img
             src={media.url}
@@ -82,24 +83,24 @@ function MediaCard({
           </div>
         )}
 
-        <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
+        <span className="absolute left-2.5 top-2.5 rounded-sm border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white">
           {media.bucket}
         </span>
 
         {usageFailed ? (
-          <span className="absolute right-2.5 top-2.5 rounded-full border border-destructive/30 bg-destructive/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white">
+          <span className="absolute right-2.5 top-2.5 rounded-sm border border-destructive/30 bg-destructive/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white">
             Usage unknown
           </span>
         ) : !usageKnown ? (
-          <span className="absolute right-2.5 top-2.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[0.6rem] font-semibold text-white/80 backdrop-blur">
+          <span className="absolute right-2.5 top-2.5 rounded-sm border border-white/15 bg-black/55 px-2.5 py-1 text-[0.6rem] font-semibold text-white/80">
             Checking…
           </span>
         ) : inUse ? (
-          <span className="absolute right-2.5 top-2.5 rounded-full border border-primary/30 bg-primary/90 px-2.5 py-1 text-[0.6rem] font-semibold text-primary-foreground shadow-sm">
+          <span className="absolute right-2.5 top-2.5 rounded-sm border border-primary/30 bg-primary/90 px-2.5 py-1 text-[0.6rem] font-semibold text-primary-foreground shadow-sm">
             In use · {usage}
           </span>
         ) : (
-          <span className="absolute right-2.5 top-2.5 rounded-full border border-success/30 bg-success/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white shadow-sm">
+          <span className="absolute right-2.5 top-2.5 rounded-sm border border-success/30 bg-success/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white shadow-sm">
             Unused
           </span>
         )}
@@ -128,7 +129,7 @@ function MediaCard({
           </p>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-end gap-1 border-t border-border/60 pt-3">
+        <div className="mt-auto flex items-center justify-end gap-1 border-t border-border pt-3">
           <Button
             type="button"
             variant="ghost"
@@ -162,7 +163,11 @@ function MediaCard({
             }
             className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
           >
-            <Trash2 className={cn('size-3.5', deleting && 'animate-pulse')} aria-hidden="true" />
+            {deleting ? (
+              <LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <Trash2 className="size-3.5" aria-hidden="true" />
+            )}
           </Button>
         </div>
       </div>
@@ -237,36 +242,36 @@ export default function MediaPage() {
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-border bg-card/75 p-4 shadow-soft backdrop-blur">
+        <div className="rounded-md border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Files stored
           </p>
-          <p className="mt-2 font-display text-3xl font-semibold leading-none tracking-tight text-foreground">
+          <p className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-foreground">
             {loading ? '—' : items.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-card/75 p-4 shadow-soft backdrop-blur">
+        <div className="rounded-md border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Total size
           </p>
-          <p className="mt-2 font-display text-3xl font-semibold leading-none tracking-tight text-foreground">
+          <p className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-foreground">
             {loading ? '—' : formatBytes(totalBytes)}
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-card/75 p-4 shadow-soft backdrop-blur">
+        <div className="rounded-md border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Unused images &amp; docs
           </p>
-          <p className="mt-2 font-display text-3xl font-semibold leading-none tracking-tight text-foreground">
+          <p className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-foreground">
             {unusedCount === null ? '—' : unusedCount}
           </p>
         </div>
       </div>
 
-      <section className="mb-6 rounded-2xl border border-border bg-card/75 p-5 shadow-soft backdrop-blur sm:p-6">
+      <section className="mb-6 rounded-md border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="font-display text-xl font-semibold tracking-tight">Upload a file</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Upload a file</h2>
             <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
               Choose a storage bucket, then upload. Uploaded files are also recorded here when you use upload fields inside
               content forms.
@@ -326,10 +331,10 @@ export default function MediaPage() {
             onClick={() => setBucketFilter('all')}
             aria-pressed={bucketFilter === 'all'}
             className={cn(
-              'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+              'rounded-sm border px-3.5 py-1.5 text-xs font-semibold transition-colors',
               bucketFilter === 'all'
                 ? 'border-primary/40 bg-primary/12 text-primary-ink'
-                : 'border-border bg-card/60 text-muted-foreground hover:text-foreground',
+                : 'border-border bg-card text-muted-foreground hover:text-foreground',
             )}
           >
             All files
@@ -344,10 +349,10 @@ export default function MediaPage() {
                 onClick={() => setBucketFilter(bucket)}
                 aria-pressed={bucketFilter === bucket}
                 className={cn(
-                  'rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition-colors',
+                  'rounded-sm border px-3.5 py-1.5 text-xs font-semibold capitalize transition-colors',
                   bucketFilter === bucket
                     ? 'border-primary/40 bg-primary/12 text-primary-ink'
-                    : 'border-border bg-card/60 text-muted-foreground hover:text-foreground',
+                    : 'border-border bg-card text-muted-foreground hover:text-foreground',
                 )}
               >
                 {bucket}
@@ -376,7 +381,7 @@ export default function MediaPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="overflow-hidden rounded-2xl border border-border bg-card/60 p-0">
+            <div key={index} className="overflow-hidden rounded-md border border-border bg-card p-0">
               <Skeleton className="aspect-[16/10] w-full rounded-none" />
               <div className="space-y-2.5 p-4">
                 <Skeleton className="h-4 w-3/4" />

@@ -238,7 +238,7 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
         {hiddenInPreview ? (
           <div className="relative">
             <div className="pointer-events-none absolute inset-x-0 top-4 z-20 flex justify-center px-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-background/90 px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-warning shadow-soft backdrop-blur">
+              <span className="inline-flex items-center gap-1.5 border border-warning/40 bg-background px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-warning">
                 Hidden section — visitors will not see this
               </span>
             </div>
@@ -255,7 +255,7 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-primary focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
       >
         Skip to content
       </a>

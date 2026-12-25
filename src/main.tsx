@@ -1,6 +1,7 @@
-import '@fontsource-variable/fraunces'
-import '@fontsource-variable/manrope'
-import '@fontsource-variable/jetbrains-mono'
+import '@fontsource/libre-baskerville/400.css'
+import '@fontsource/libre-baskerville/400-italic.css'
+import '@fontsource/libre-baskerville/700.css'
+import '@fontsource-variable/source-sans-3'
 import './index.css'
 
 import { StrictMode } from 'react'
