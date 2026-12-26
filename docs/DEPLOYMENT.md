@@ -73,7 +73,7 @@ node scripts/postbuild.mjs                # generates dist/sitemap.xml and dist/
 `scripts/postbuild.mjs`:
 
 - Reads `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_PUBLIC_SITE_URL` from the process environment (or local `.env*` files when building locally).
-- Calls the public `get_portfolio` RPC anonymously and adds every published project as `${siteUrl}/projects/{slug}` with a `lastmod` when available.
+- Calls the public `get_portfolio` RPC anonymously and lists the home page, every publicly available section page (`/about`, `/skills`, `/experience`, `/projects`, `/education`, `/certifications`, `/achievements`, `/gallery`, `/resume`, `/contact`) and every published project as `${siteUrl}/projects/{slug}` with a `lastmod` when available. Hidden or empty sections are omitted automatically.
 - Rewrites `dist/robots.txt` with the correct `Sitemap: ${siteUrl}/sitemap.xml` line and disallows `/admin`.
 - Falls back to a home-page-only sitemap if credentials are missing or the request fails, logging a warning — a network hiccup never breaks the deployment.
 
@@ -89,7 +89,7 @@ Cloudflare Pages serves matching static files and falls back according to `_redi
 /*    /index.html    200
 ```
 
-That single rule makes client-side routes work on refresh and direct navigation, including `/projects/:slug`, `/admin`, `/admin/login`, `/admin/projects` and unknown paths (which render the custom 404 page inside the app).
+That single rule makes client-side routes work on refresh and direct navigation, including the dedicated section pages (`/about`, `/skills`, `/projects`, `/certifications`, `/contact`, …), `/projects/:slug`, `/admin`, `/admin/login`, `/admin/projects`, `/admin/preview/:section` and unknown paths (which render the custom 404 page inside the app).
 
 > **Do not add `public/404.html`.** Cloudflare Pages prefers a top-level `404.html` over SPA fallback handling when a request does not match a file, which breaks deep links to `/projects/...` and `/admin/...`. The app handles unknown routes itself with `NotFoundPage`; keep `404.html` absent.
 
@@ -166,13 +166,16 @@ With direct upload, environment variables used by Vite must be present **at buil
 ## 10. Post-deploy verification
 
 - [ ] `https://<domain>/` loads with no console errors and shows published content (not “Coming soon”).
-- [ ] Refresh on `/projects/<slug>` and open `/admin/projects` directly — both return the app, not a Cloudflare 404.
+- [ ] Refresh on `/about`, `/projects`, `/projects/<slug>`, `/contact` and open `/admin/projects` directly — all return the app, not a Cloudflare 404.
+- [ ] Home section previews link to the dedicated pages; header/footer navigation highlights the active page; legacy `/#about` links land on `/about`.
+- [ ] A hidden or empty section (for example `/resume` with no active résumé) shows the “This section is not available yet” state rather than a broken page.
 - [ ] An unknown path such as `/does-not-exist` renders the custom not-found page.
 - [ ] `/admin` redirects to `/admin/login` when signed out; signing in with the allow-listed account reaches the dashboard.
+- [ ] `/admin/preview` and `/admin/preview/about` render drafts for the signed-in admin and stay inside preview mode when navigating; preview pages are `noindex`.
 - [ ] `view-source` / page head shows the site title, description and Open Graph tags using the production URL.
-- [ ] `https://<domain>/sitemap.xml` lists the home page and published projects; `/robots.txt` points to it and disallows `/admin`.
+- [ ] `https://<domain>/sitemap.xml` lists the home page, available section pages and published projects; `/robots.txt` points to it and disallows `/admin`.
 - [ ] Contact form submission succeeds and appears in **Admin → Inbox**.
 - [ ] Image uploads in the dashboard succeed (confirm Supabase Storage bucket policies).
-- [ ] Theme toggle and language toggle behave; a saved theme preference is applied before first paint (first-time visitors receive the dashboard's default theme after content loads).
+- [ ] Theme toggle (light cream / dark forest) and language toggle behave; a saved theme preference is applied before first paint (first-time visitors receive the dashboard's default theme after content loads).
 
 If anything fails, see [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).

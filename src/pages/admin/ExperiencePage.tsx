@@ -223,7 +223,7 @@ function ExperienceRow({ item, onEdit }: { item: Experience; onEdit: () => void 
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-background text-primary-ink">
+      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background text-primary-ink">
         {logo ? (
           <img src={logo} alt="" className="size-full object-contain p-1.5" onError={() => setLogoFailed(true)} />
         ) : (
@@ -252,7 +252,7 @@ function ExperienceRow({ item, onEdit }: { item: Experience; onEdit: () => void 
             {item.technologies.slice(0, 6).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-[0.62rem] text-muted-foreground"
+                className="rounded-2xl border border-border bg-background px-1.5 py-0.5 font-mono text-[0.62rem] text-muted-foreground"
               >
                 {tech}
               </span>

@@ -4,13 +4,13 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        default: 'bg-primary text-primary-foreground shadow-glow hover:bg-primary/90 hover:-translate-y-px',
         secondary:
-          'border border-border bg-transparent text-foreground hover:border-foreground/40 hover:bg-accent',
+          'border border-border bg-card/70 text-foreground hover:border-foreground/30 hover:bg-accent',
         outline:
           'border border-foreground/25 bg-transparent text-foreground hover:border-foreground/60 hover:bg-accent/60',
         ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
@@ -25,7 +25,7 @@ const buttonVariants = cva(
         default: 'h-10 px-5',
         sm: 'h-8 px-3.5 text-xs',
         lg: 'h-12 px-6 text-[0.95rem]',
-        icon: 'size-9',
+        icon: 'size-10',
         'icon-sm': 'size-8 [&_svg:not([class*=size-])]:size-3.5',
       },
     },

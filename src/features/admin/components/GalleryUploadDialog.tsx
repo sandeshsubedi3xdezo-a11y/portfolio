@@ -216,11 +216,11 @@ function GalleryUploadForm({
             setDragging(false)
             if (!uploading && event.dataTransfer.files.length > 0) addFiles(event.dataTransfer.files)
           }}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed px-5 py-8 text-center transition-colors ${
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-colors ${
             dragging ? 'border-primary bg-primary/10' : 'border-border bg-muted/50 hover:border-primary/50 hover:bg-muted/50'
           } ${uploading ? 'pointer-events-none opacity-60' : ''}`}
         >
-          <span className="flex size-11 items-center justify-center rounded-md bg-primary/12 text-primary-ink">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary-ink">
             <ImagePlus className="size-5" aria-hidden="true" />
           </span>
           <p className="text-sm font-semibold text-foreground">Drag photos here or click to browse</p>
@@ -240,7 +240,7 @@ function GalleryUploadForm({
         </div>
 
         {selectionError ? (
-          <p role="alert" className="flex items-start gap-2 rounded-sm border border-destructive/25 bg-destructive/8 px-3 py-2 text-xs leading-relaxed text-destructive">
+          <p role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/25 bg-destructive/8 px-3 py-2 text-xs leading-relaxed text-destructive">
             <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             {selectionError}
           </p>
@@ -251,7 +251,7 @@ function GalleryUploadForm({
             {files.map((item) => (
               <li
                 key={item.key}
-                className="flex items-center gap-3 rounded-sm border border-border bg-background p-2.5"
+                className="flex items-center gap-3 rounded-xl border border-border bg-background p-2.5"
               >
                 <img
                   src={item.previewUrl}
@@ -263,9 +263,9 @@ function GalleryUploadForm({
                   <p className="text-xs text-muted-foreground">{formatBytes(item.file.size)}</p>
                   {item.status === 'uploading' ? (
                     <div className="mt-1.5 flex items-center gap-2">
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-sm bg-muted">
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-xl bg-muted">
                         <span
-                          className="block h-full rounded-sm bg-primary transition-[width] duration-200"
+                          className="block h-full rounded-xl bg-primary transition-[width] duration-200"
                           style={{ width: `${item.progress}%` }}
                         />
                       </span>
@@ -321,7 +321,7 @@ function GalleryUploadForm({
             </Select>
           </div>
           <div className="flex items-end">
-            <label className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-sm border border-border bg-background px-3.5">
+            <label className="flex h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-border bg-background px-3.5">
               <span className="text-sm font-medium text-foreground">Visible on the public site</span>
               <Switch checked={visible} onCheckedChange={setVisible} disabled={uploading} />
             </label>

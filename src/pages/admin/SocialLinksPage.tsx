@@ -210,7 +210,7 @@ function SocialLinkRow({ link, onEdit }: { link: SocialLink; onEdit: () => void 
 
   return (
     <div className="flex items-center gap-3 py-0.5">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-primary-ink">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary-ink">
         <DynamicIcon name={iconName} className="size-4.5" />
       </span>
 

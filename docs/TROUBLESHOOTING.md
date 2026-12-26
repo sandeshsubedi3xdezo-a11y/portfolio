@@ -63,7 +63,7 @@ Sessions are stored per browser. Sign in on each device. Clearing site data or `
 
 ### A non-admin signed in through another client (e.g. Supabase JS directly) can still do damage?
 
-No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all seven migrations, including grants and policies.
+No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all nine migrations, including grants and policies.
 
 ---
 
@@ -82,11 +82,11 @@ Check the relevant publish/visibility flag for that table:
 - `is_active` — résumé (only one can be active).
 - Contact messages are private to the signed-in admin inbox.
 
-Use **Preview draft** (`/admin/preview`) to confirm drafts look right before publishing.
+Use **Preview draft** (`/admin/preview` for the home page, `/admin/preview/:section` such as `/admin/preview/about` or `/admin/preview/projects` for a dedicated section page, and `/admin/preview/projects/:slug` for a project) to confirm drafts look right before publishing. A section with no published content has no public page — its URL shows the “This section is not available yet” state until you publish something in it.
 
 ### A navigation link or contact button disappeared
 
-In-page `#section` navigation links (and the header/hero “Let’s talk” buttons) only render when their target section actually exists on the public page. Hidden sections and sections with no published content are omitted, so links pointing at them are hidden automatically. Re-enable the section or publish at least one item in it, or point the navigation item at an external URL or path instead.
+Navigation items with `#section` targets (for example `#projects`) resolve to that section’s dedicated page (`/projects`) and only render when the section is visible and has published content. Hidden sections and empty sections are omitted from the public site, so links pointing at them — and the header/hero “Let’s talk” button when Contact is hidden — disappear automatically. Re-enable the section, publish at least one item in it, or point the navigation item at an external URL or an explicit path (such as `/contact` or `/projects/my-project`) instead. A legacy `/#projects` link still forwards to `/projects` once the section is available.
 
 ### Preview shows some sections dimmed or with a “draft/hidden” overlay
 
@@ -197,7 +197,7 @@ Unknown icon names fall back gracefully. Use the icon pickers in the dashboard, 
 
 ### `dist/sitemap.xml` only lists the home page
 
-Expected when Supabase env vars are unavailable at build time, the RPC call fails, or there are no published projects. Check the build log for a `[postbuild]` warning. Ensure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` exist in the Pages build environment, then redeploy. Only projects with `is_published = true` are included.
+Expected when Supabase env vars are unavailable at build time, the RPC call fails, or nothing is published yet (unpublished profile, no visible/non-empty sections, no published projects). Check the build log for a `[postbuild]` warning. Ensure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` exist in the Pages build environment, then redeploy. The sitemap includes the home page, each publicly available section page (`/about`, `/skills`, …, `/contact`) and every project with `is_published = true`; hidden or empty sections are intentionally left out.
 
 ### Sitemap/robots URLs point to `your-portfolio.pages.dev` or a preview URL
 

@@ -79,7 +79,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6 xl:grid-cols-12">
       <div className="grid gap-6 xl:col-span-8">
-        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-display text-xl font-bold tracking-tight">Introduction</h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -118,7 +118,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-display text-xl font-bold tracking-tight">Availability &amp; specialties</h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <section className="rounded-md border border-border bg-card p-5 sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
           <div className="mb-5">
             <h2 className="font-display text-xl font-bold tracking-tight">Portrait &amp; publishing</h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -211,7 +211,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
           </div>
         </section>
 
-        <div className="rounded-md border border-border bg-card p-5 sm:p-6">
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
           <FormActions
             pending={pending}
             submitLabel="Save hero profile"
@@ -227,20 +227,20 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
       </div>
 
       <aside className="grid content-start gap-4 xl:col-span-4">
-        <div className="rounded-md border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border bg-card p-5">
           <div className="mb-4 flex items-center gap-2">
             <IdCard className="size-4 text-primary-ink" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-foreground">Live summary</h2>
           </div>
-          <div className="rounded-md bg-surface-ink p-5 text-surface-ink-foreground">
+          <div className="rounded-2xl bg-surface-ink p-5 text-surface-ink-foreground">
             {watched.profile_image_url ? (
               <img
                 src={watched.profile_image_url}
                 alt=""
-                className="size-16 rounded-sm border border-surface-ink-foreground/15 object-cover"
+                className="size-16 rounded-xl border border-surface-ink-foreground/15 object-cover"
               />
             ) : (
-              <span className="flex size-16 items-center justify-center rounded-sm border border-dashed border-surface-ink-foreground/20 bg-white/5 text-xs text-surface-ink-muted">
+              <span className="flex size-16 items-center justify-center rounded-xl border border-dashed border-surface-ink-foreground/20 bg-white/5 text-xs text-surface-ink-muted">
                 Photo
               </span>
             )}
@@ -261,7 +261,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
         </div>
 
         {profile && !profile.is_published ? (
-          <div className="flex items-start gap-2.5 rounded-md border border-warning/30 bg-warning/10 p-4 text-xs leading-relaxed text-warning">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-warning/30 bg-warning/10 p-4 text-xs leading-relaxed text-warning">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <span>Your hero is still a draft. Public visitors see the “Coming soon” screen until you publish it.</span>
           </div>
@@ -298,13 +298,13 @@ export default function HeroPage() {
 
       {query.isPending ? (
         <div className="grid gap-6 xl:grid-cols-12">
-          <div className="grid gap-4 rounded-md border border-border bg-card p-6 xl:col-span-8">
+          <div className="grid gap-4 rounded-2xl border border-border bg-card p-6 xl:col-span-8">
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-28 w-full" />
           </div>
-          <Skeleton className="h-72 w-full rounded-md xl:col-span-4" />
+          <Skeleton className="h-72 w-full rounded-2xl xl:col-span-4" />
         </div>
       ) : query.isError ? (
         <AdminErrorState

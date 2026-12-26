@@ -11,7 +11,7 @@ export function Spinner({ className }: { className?: string }) {
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center" role="status" aria-live="polite">
-      <div className="flex size-12 items-center justify-center border border-border bg-card">
+      <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card shadow-soft">
         <span className="font-display text-lg font-bold text-primary-ink">P</span>
       </div>
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -39,11 +39,11 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'mx-auto flex max-w-md flex-col items-center rounded-md border border-border bg-card px-6 py-10 text-center',
+        'mx-auto flex max-w-md flex-col items-center rounded-3xl border border-border/70 bg-card px-6 py-10 text-center shadow-soft',
         className,
       )}
     >
-      <div className="mb-4 flex size-11 items-center justify-center border border-destructive/25 text-destructive">
+      <div className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-destructive/25 bg-destructive/5 text-destructive">
         <AlertTriangle className="size-5" />
       </div>
       <h2 className="font-display text-2xl font-bold">{title}</h2>
@@ -74,11 +74,11 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-card/60 px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-card/60 px-6 py-12 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex size-11 items-center justify-center border border-border bg-card text-muted-foreground">
+      <div className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground">
         <Icon className="size-5" />
       </div>
       <h3 className="text-base font-semibold text-foreground">{title}</h3>
@@ -121,7 +121,7 @@ export function BrandMark({
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-9 shrink-0 items-center justify-center border border-primary bg-primary font-display text-xs font-bold tracking-wide text-primary-foreground',
+            'flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary bg-primary font-display text-xs font-bold tracking-wide text-primary-foreground',
             markClassName,
           )}
         >

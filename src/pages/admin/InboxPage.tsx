@@ -59,7 +59,7 @@ function MessageListItem({
         onClick={onOpen}
         aria-current={active ? 'true' : undefined}
         className={cn(
-          'group flex w-full items-start gap-3 rounded-md border px-4 py-3.5 text-left transition-colors',
+          'group flex w-full items-start gap-3 rounded-2xl border px-4 py-3.5 text-left transition-colors',
           active
             ? 'border-primary/60 bg-primary/10'
             : 'border-border bg-card hover:border-primary/30 hover:bg-accent/40',
@@ -67,7 +67,7 @@ function MessageListItem({
       >
         <span
           className={cn(
-            'mt-1.5 size-2 shrink-0 rounded-sm',
+            'mt-1.5 size-2 shrink-0 rounded-xl',
             unread ? 'bg-primary' : 'bg-border',
           )}
           aria-hidden="true"
@@ -190,7 +190,7 @@ export default function InboxPage() {
             <AdminListSkeleton rows={5} />
           </div>
           <div className="hidden lg:col-span-7 lg:block">
-            <div className="h-full min-h-96 rounded-md border border-border bg-card" />
+            <div className="h-full min-h-96 rounded-2xl border border-border bg-card" />
           </div>
         </div>
       ) : query.isError ? (
@@ -199,7 +199,7 @@ export default function InboxPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <section className={cn('min-w-0 lg:col-span-5', selected && 'hidden lg:block')}>
             <div className="mb-4 grid gap-3">
-              <div className="flex flex-wrap items-center gap-1.5 rounded-sm border border-border bg-muted/50 p-1">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-muted/50 p-1">
                 {FILTERS.map((item) => {
                   const active = filter === item.id
                   const count = counts[item.id]
@@ -210,7 +210,7 @@ export default function InboxPage() {
                       onClick={() => changeFilter(item.id)}
                       aria-pressed={active}
                       className={cn(
-                        'inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 text-xs font-semibold transition-colors',
+                        'inline-flex h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-colors',
                         active
                           ? 'bg-card text-foreground shadow-sm'
                           : 'text-muted-foreground hover:text-foreground',
@@ -219,7 +219,7 @@ export default function InboxPage() {
                       {item.label}
                       <span
                         className={cn(
-                          'inline-flex min-w-5 items-center justify-center rounded-sm px-1.5 font-mono text-[0.6rem]',
+                          'inline-flex min-w-5 items-center justify-center rounded-xl px-1.5 font-mono text-[0.6rem]',
                           active ? 'bg-primary/10 text-primary-ink' : 'bg-background text-muted-foreground',
                         )}
                       >
@@ -298,7 +298,7 @@ export default function InboxPage() {
 
           <section className={cn('min-w-0 lg:col-span-7', !selected && 'hidden lg:block')}>
             {selected ? (
-              <article className="rounded-md border border-border bg-card p-5 sm:p-6">
+              <article className="rounded-2xl border border-border bg-card p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                   <Button
                     type="button"
@@ -386,8 +386,8 @@ export default function InboxPage() {
                   <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
                     {selected.subject}
                   </h2>
-                  <div className="mt-3 flex items-center gap-3 rounded-md border border-border bg-background px-4 py-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-primary/10 font-display text-sm font-bold text-primary-ink">
+                  <div className="mt-3 flex items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-display text-sm font-bold text-primary-ink">
                       {selected.name.trim().slice(0, 1).toUpperCase() || '?'}
                     </span>
                     <div className="min-w-0">
@@ -432,8 +432,8 @@ export default function InboxPage() {
                 />
               </article>
             ) : (
-              <div className="flex h-full min-h-96 flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/50 px-6 py-12 text-center">
-                <span className="flex size-12 items-center justify-center rounded-md border border-border bg-card text-muted-foreground">
+              <div className="flex h-full min-h-96 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/50 px-6 py-12 text-center">
+                <span className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground">
                   <MailOpen className="size-5" aria-hidden="true" />
                 </span>
                 <p className="mt-4 text-base font-semibold text-foreground">Choose a message to read</p>

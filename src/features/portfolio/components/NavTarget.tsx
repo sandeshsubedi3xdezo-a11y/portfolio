@@ -1,21 +1,36 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { cn } from '@/lib/utils'
+import { previewHref } from '../sections'
 
 interface NavTargetProps {
   href: string
-  /** True when the current page is the single-page home with #section anchors. */
-  onHome?: boolean
+  /** When true, internal section routes are prefixed with `/admin/preview`. */
+  preview?: boolean
+  /** Highlights the link for the current route and sets aria-current. */
+  active?: boolean
   className?: string
+  activeClassName?: string
   children: ReactNode
   onClick?: () => void
   'aria-label'?: string
 }
 
 /**
- * Renders a navigation target safely: in-page anchors stay native on the home
- * page, external links open in a new tab, and internal paths use the router.
+ * Renders a navigation target safely: external links open in a new tab,
+ * internal paths use the router (mapped into preview mode when needed), and
+ * anything else (for example a javascript: URL) renders inert.
  */
-export function NavTarget({ href, onHome = false, className, children, onClick, 'aria-label': ariaLabel }: NavTargetProps) {
+export function NavTarget({
+  href,
+  preview = false,
+  active = false,
+  className,
+  activeClassName,
+  children,
+  onClick,
+  'aria-label': ariaLabel,
+}: NavTargetProps) {
   const target = href.trim()
 
   if (/^https?:\/\//i.test(target)) {
@@ -27,23 +42,23 @@ export function NavTarget({ href, onHome = false, className, children, onClick, 
   }
 
   if (target.startsWith('#')) {
-    if (onHome) {
-      return (
-        <a href={target} className={className} onClick={onClick} aria-label={ariaLabel}>
-          {children}
-        </a>
-      )
-    }
     return (
-      <Link to={`/${target}`} className={className} onClick={onClick} aria-label={ariaLabel}>
+      <a href={target} className={className} onClick={onClick} aria-label={ariaLabel}>
         {children}
-      </Link>
+      </a>
     )
   }
 
   if (target.startsWith('/') && !target.startsWith('//')) {
+    const to = preview ? previewHref(target) : target
     return (
-      <Link to={target} className={className} onClick={onClick} aria-label={ariaLabel}>
+      <Link
+        to={to}
+        className={cn(className, active && activeClassName)}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        aria-current={active ? 'page' : undefined}
+      >
         {children}
       </Link>
     )

@@ -11,9 +11,16 @@ interface EducationSectionProps {
   index: number
   label: string
   preview?: boolean
+  bare?: boolean
 }
 
-export function EducationSection({ education, index, label, preview = false }: EducationSectionProps) {
+export function EducationSection({
+  education,
+  index,
+  label,
+  preview = false,
+  bare = false,
+}: EducationSectionProps) {
   const { t, locale } = useI18n()
   const items = education
     .filter((item) => preview || item.is_published)
@@ -27,13 +34,14 @@ export function EducationSection({ education, index, label, preview = false }: E
       label={label}
       description={t('section.education')}
       className="bg-muted/30"
+      bare={bare}
     >
       <div className="grid gap-5 md:grid-cols-2">
         {items.map((item, i) => (
           <Reveal key={item.id} delay={Math.min(i * 70, 280)} className="h-full">
-            <article className="flex h-full flex-col border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/30 sm:p-7">
+            <article className="flex h-full flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35 sm:p-7">
               <div className="flex items-start justify-between gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden border border-border bg-background text-primary-ink">
+                <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
                   {item.institution_logo_url ? (
                     <img
                       src={item.institution_logo_url}
@@ -48,12 +56,12 @@ export function EducationSection({ education, index, label, preview = false }: E
                 </span>
                 <div className="flex flex-wrap items-center justify-end gap-2">
                   {preview && !item.is_published ? (
-                    <span className="border border-warning/40 bg-warning/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-wider text-warning">
+                    <span className="rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-wider text-warning">
                       Draft
                     </span>
                   ) : null}
                   {item.grade ? (
-                    <span className="border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-ink">
+                    <span className="rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-ink">
                       {item.grade}
                     </span>
                   ) : null}
@@ -61,7 +69,7 @@ export function EducationSection({ education, index, label, preview = false }: E
               </div>
 
               <div className="mt-5 flex-1">
-                <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-primary-ink">
+                <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-primary-ink">
                   {formatDateRange(item.start_date, item.end_date, locale, t('date.present'))}
                 </p>
                 <h3 className="mt-2.5 font-display text-2xl font-bold leading-tight tracking-[-0.015em] text-foreground">

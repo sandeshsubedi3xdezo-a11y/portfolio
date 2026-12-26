@@ -128,10 +128,10 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                     onClick={onNavigate}
                     className={({ isActive }) =>
                       cn(
-                        'group flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                        'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
                         isActive
-                          ? 'border-surface-ink-accent bg-white/10 text-surface-ink-foreground'
-                          : 'border-transparent text-white/65 hover:bg-white/5 hover:text-white',
+                          ? 'bg-white/10 text-surface-ink-foreground shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]'
+                          : 'text-white/65 hover:bg-white/5 hover:text-white',
                       )
                     }
                   >
@@ -146,7 +146,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                         />
                         <span className="flex-1 truncate">{item.label}</span>
                         {item.to === '/admin/inbox' && unread > 0 ? (
-                          <span className="inline-flex min-w-5 items-center justify-center bg-surface-ink-accent px-1.5 py-0.5 font-mono text-[0.62rem] font-bold text-surface-ink">
+                          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-surface-ink-accent px-1.5 py-0.5 font-mono text-[0.62rem] font-bold text-surface-ink">
                             {unread > 99 ? '99+' : unread}
                           </span>
                         ) : null}
@@ -162,7 +162,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-white/10 p-3">
         <div className="mb-2 flex items-center gap-2 px-2">
-          <span className="flex size-8 shrink-0 items-center justify-center border border-white/20 text-xs font-semibold text-white/85">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-xs font-semibold text-white/85">
             {(user?.email ?? 'A').slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
@@ -175,7 +175,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             to="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center justify-center gap-1.5 border border-white/15 px-2 text-xs font-medium text-white/75 transition-colors hover:border-white/35 hover:bg-white/5 hover:text-white"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/15 px-2 text-xs font-medium text-white/75 transition-colors hover:border-white/35 hover:bg-white/5 hover:text-white"
           >
             <Eye className="size-3.5" aria-hidden="true" />
             View site
@@ -183,7 +183,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-9 items-center justify-center gap-1.5 border border-white/15 px-2 text-xs font-medium text-white/75 transition-colors hover:border-white/35 hover:bg-white/5 hover:text-white"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-white/15 px-2 text-xs font-medium text-white/75 transition-colors hover:border-white/35 hover:bg-white/5 hover:text-white"
           >
             {theme === 'dark' ? (
               <Sun className="size-3.5" aria-hidden="true" />
@@ -197,7 +197,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           type="button"
           onClick={() => void handleSignOut()}
           disabled={signingOut}
-          className="mt-1.5 inline-flex h-9 w-full items-center justify-center gap-1.5 px-2 text-xs font-medium text-white/60 transition-colors hover:bg-destructive/25 hover:text-white disabled:opacity-50"
+          className="mt-1.5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full px-2 text-xs font-medium text-white/60 transition-colors hover:bg-destructive/25 hover:text-white disabled:opacity-50"
         >
           <LogOut className="size-3.5" aria-hidden="true" />
           {signingOut ? 'Signing out…' : 'Sign out'}
@@ -240,7 +240,7 @@ export default function AdminLayout() {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="absolute right-3 top-4 z-10 inline-flex size-8 items-center justify-center text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+            className="absolute right-3 top-4 z-10 inline-flex size-8 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="size-4" aria-hidden="true" />
           </button>

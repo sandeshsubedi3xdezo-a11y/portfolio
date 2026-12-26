@@ -73,7 +73,7 @@ export default function NotFoundPage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <Link to="/#contact">
+                <Link to="/contact">
                   {t('notFound.contact')}
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </Link>

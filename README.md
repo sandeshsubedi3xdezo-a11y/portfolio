@@ -4,7 +4,9 @@ A production-ready, fully dynamic personal portfolio website with a secure admin
 
 Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS v4**, Radix/shadcn-style primitives and **Supabase** (Postgres + Auth + Storage + Row Level Security), designed for **Cloudflare Pages**.
 
-The interface uses a classic editorial design language: warm paper surfaces, ink typography (Libre Baskerville and Source Sans 3) and an oxblood accent, with a light theme as the default.
+The interface uses a modern editorial product design language: a warm cream canvas, forest-ink typography (Plus Jakarta Sans), a jade accent and sunny yellow highlights. The home page pairs a reference-inspired hero (organic portrait mask, hand-drawn scribble ring and accent marks) with a compact preview hub, while every section lives on its own dedicated page. Light is the first-visit default, and a full dark-forest theme (plus editable brand colour presets) is one click away.
+
+The product is white-label by design: no personal content is hardcoded in the frontend, and site name, logo, favicon, brand colour, default theme, SEO copy, contact details and footer text are all managed from **Admin → Settings**.
 
 > **Backend setup is manual.** This repository ships the SQL migrations and documentation, but no Supabase project is provisioned for you. Follow [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) once, then copy `.env.example` to `.env.local` and run `npm run dev`.
 
@@ -14,18 +16,20 @@ The interface uses a classic editorial design language: warm paper surfaces, ink
 
 ### Public site
 
-- **Hero** — portrait with graceful fallback, name, professional title, optional specialties line (stored in `typing_titles`), short intro, location, availability badge, résumé download, contact CTA and social links.
+- **Home** — reference-inspired hero (organic portrait mask with fallback initials, hand-drawn scribble ring, yellow accent dashes/sparkle, large green headline, specialty chips, dark pill CTA plus round explore button, stat cards, location/socials, résumé link) followed by a compact preview hub: one card per visible section with a live excerpt and a link to its dedicated page, plus a dark contact CTA band.
+- **Dedicated section pages** — `/about`, `/skills`, `/experience`, `/projects`, `/education`, `/certifications`, `/achievements`, `/gallery`, `/resume` and `/contact`. Each page has its own SEO title/description, numbered header, section content, a “Continue exploring” rail of the other available pages, and an unavailable state when a section is hidden or empty. Hiding a section removes its page, nav links and preview card together.
+- **Navigation** — stored `#section` anchors (the seeded `#home`, `#about`, `#projects`, `#experience`, `#contact`) resolve automatically to their dedicated pages; external URLs, `mailto:`, `tel:` and direct paths pass through. Active state is route-aware on both public and preview routes.
 - **About** — rich text, optional image and editable stat cards.
 - **Skills** — grouped by category, icon (brand glyph or Lucide), optional icon image, optional proficiency bar and visibility controls.
-- **Experience & Education** — editorial timelines with date ranges, current-position handling, logos, descriptions, responsibilities and technologies.
+- **Experience & Education** — rounded editorial timelines with date ranges, current-position handling, logos, descriptions, responsibilities and technologies.
 - **Certifications** — cards with detail dialog, certificate preview, credential ID, verification link and featured flag.
 - **Projects** — category filters, featured ordering, cover images, detail pages at `/projects/:slug` with Markdown-style rich text, screenshot gallery/lightbox, tech stack, GitHub and live links.
 - **Gallery** — responsive masonry-style grid, category filters, lightbox with previous/next and zoom, lazy-loaded images.
 - **Achievements & Activities** — category icons, organization, date, description and external link.
 - **Résumé** — active PDF with view and forced-download actions (managed atomically from the dashboard).
-- **Contact** — validated form (React Hook Form + Zod) that writes through a controlled, rate-limited Supabase RPC. Messages land in the admin inbox.
-- **Footer** — dynamic copyright year, editable heading/description, quick navigation, social links and back-to-top.
-- **Polish** — light/dark toggle with the saved preference applied before first paint, editable brand colour, default theme setting (light, dark or system), English + Nepali UI dictionaries (typed for completeness), dynamic SEO/Open Graph tags, custom 404, sitemap and robots.
+- **Contact** — validated form (React Hook Form + Zod) that writes through a controlled, rate-limited Supabase RPC. Messages land in the admin inbox. Submissions are disabled inside preview mode.
+- **Footer** — dark forest panel with dynamic copyright year, editable heading/description, quick navigation, social links and back-to-top.
+- **Polish** — light/dark toggle with the saved preference applied before first paint, editable brand colour with curated presets (Jade, Emerald, Teal, Cobalt, Plum, Oxblood, Amber, Charcoal), default theme setting (light, dark or system), English + Nepali UI dictionaries (typed for completeness), dynamic SEO/Open Graph tags, JSON-LD, custom 404, sitemap and robots.
 
 ### Admin dashboard (`/admin`)
 
@@ -36,7 +40,7 @@ The interface uses a classic editorial design language: warm paper surfaces, ink
   Hero, About (with stats), Skills (categories + skills), Experience, Education, Certifications, Projects (with screenshot manager), Gallery (categories + bulk photo upload), Achievements, Résumé, Social links, Inbox, Media library and Settings.
 - **Website settings** — identity, branding colour, default theme, SEO/OG fields, contact details, footer copy, plus drag-and-drop ordering & visibility for sections and navigation items.
 - **Media library** — XHR uploads with real progress, bucket rules enforced client-side and server-side, usage tracking (`get_media_usage`) so only unused files can be deleted, and automatic rollback of orphaned uploads.
-- **Live draft preview** — `/admin/preview` and `/admin/preview/projects/:slug` render unpublished and hidden content for signed-in administrators only, with draft badges and a preview bar.
+- **Live draft preview** — `/admin/preview`, `/admin/preview/:section` (`/admin/preview/about` … `/admin/preview/contact`) and `/admin/preview/projects/:slug` render unpublished and hidden content for signed-in administrators only, with draft badges, a preview bar, and navigation that stays inside preview mode.
 
 ---
 
@@ -47,7 +51,7 @@ The interface uses a classic editorial design language: warm paper surfaces, ink
 | UI | React 19, React Router 7, Tailwind CSS 4, Radix primitives, Lucide icons, Sonner |
 | Data | Supabase JS 2, TanStack Query 5 |
 | Forms | React Hook Form 7, Zod 4 |
-| Build | Vite 8, TypeScript 6, Fontsource variable fonts (Fraunces, Manrope, JetBrains Mono) |
+| Build | Vite 8, TypeScript 6, Fontsource variable font (Plus Jakarta Sans) |
 | Tests | Vitest 5, PGlite (runs the real migrations against in-memory Postgres) |
 | Hosting | Cloudflare Pages (static SPA) |
 
@@ -58,7 +62,7 @@ The interface uses a classic editorial design language: warm paper surfaces, ink
 **Prerequisites:** Node.js ≥ 20.19 (Node 22 LTS recommended), npm, and a Supabase project.
 
 1. **Set up Supabase** — follow [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). In short:
-   - Run the seven SQL migrations in `supabase/migrations/` in order.
+   - Run the nine SQL migrations in `supabase/migrations/` in order (or `supabase db push`).
    - Create an admin user in Supabase Auth.
    - Insert that user's UUID into `public.admin_users`.
 2. **Configure environment**
@@ -72,6 +76,19 @@ The interface uses a classic editorial design language: warm paper surfaces, ink
    npm run dev
    ```
 4. Open `http://localhost:5173` for the public site and `http://localhost:5173/admin` to sign in. New installations show a “Coming soon” page until the hero profile is published in **Admin → Hero**.
+
+---
+
+## Reusing this portfolio (white-label)
+
+The frontend ships with no personal content or hardcoded identity. To launch a new client or personal brand:
+
+1. **Provision a fresh Supabase project** and run all migrations in `supabase/migrations/` (the seed migration creates only structural defaults: five skill categories, ten section settings and five `#section` navigation links).
+2. **Create the administrator** — add the Auth user and allow-list their UUID in `public.admin_users` (see [SUPABASE_SETUP.md](./SUPABASE_SETUP.md)).
+3. **Brand it from Admin → Settings** — site name, logo/favicon, primary colour preset (or any 6-digit hex), default theme, SEO/OG copy, contact details and footer text. The brand colour drives buttons, links, focus rings, active nav states and icon tints through CSS variables, in both light and dark themes.
+4. **Publish content** — publish the hero profile in **Admin → Hero** to take the site out of “Coming soon”, then add sections. Empty sections hide themselves automatically; every section that has published content gets a dedicated page, a home preview card and a sitemap entry.
+5. **Preview before revealing** — `/admin/preview` shows the home page and `/admin/preview/:section` shows each section page with drafts and hidden rows, for signed-in admins only.
+6. **Rebrand the shell if needed** — the palette, radius and shadow tokens live in `src/index.css`, the font is imported in `src/main.tsx` (`@fontsource-variable/plus-jakarta-sans`), the accent presets live in `src/lib/theme.ts`, and section routes/descriptions live in `src/features/portfolio/sections.ts` and `src/i18n/translations.ts`.
 
 ---
 
@@ -99,7 +116,7 @@ If either required value is missing, the app renders a configuration screen expl
 | `npm test` | Run the unit + database test suites once (Vitest). |
 | `npm run test:watch` | Watch mode. |
 
-The post-build script reads published projects from the anonymous `get_portfolio` RPC when Supabase credentials are available at build time; otherwise it falls back to a single home-page URL so the build never fails because of network or configuration issues.
+The post-build script reads the anonymous `get_portfolio` RPC when Supabase credentials are available at build time and writes the home page, every publicly available section page (`/about`, `/skills`, …, `/contact`) and every published project detail page to `dist/sitemap.xml`. Otherwise it falls back to a single home-page URL so the build never fails because of network or configuration issues.
 
 ---
 
@@ -107,12 +124,14 @@ The post-build script reads published projects from the anonymous `get_portfolio
 
 | Route | Description |
 | --- | --- |
-| `/` | Public portfolio (single page with section anchors). |
-| `/projects/:slug` | Public project detail page. |
+| `/` | Public home page: hero + compact previews of every available section. Legacy `/#about`-style links redirect to the matching page. |
+| `/about`, `/skills`, `/experience`, `/projects`, `/education`, `/certifications`, `/achievements`, `/gallery`, `/resume`, `/contact` | Dedicated public section pages (hidden or empty sections show an unavailable state). |
+| `/projects/:slug` | Public project detail page (only while the Projects section is public). |
 | `/admin/login` | Administrator sign-in. |
 | `/admin` | Dashboard overview. |
 | `/admin/hero`, `/admin/about`, `/admin/skills`, `/admin/experience`, `/admin/education`, `/admin/certifications`, `/admin/projects`, `/admin/gallery`, `/admin/achievements`, `/admin/resume`, `/admin/social-links`, `/admin/inbox`, `/admin/media`, `/admin/settings` | Content management. |
 | `/admin/preview` | Live draft preview of the home page (admin only). |
+| `/admin/preview/:section` | Live draft preview of a section page, including hidden/draft rows (admin only). |
 | `/admin/preview/projects/:slug` | Live draft preview of a project (admin only). |
 | `*` | Custom 404 page. |
 
@@ -132,16 +151,16 @@ The post-build script reads published projects from the anonymous `get_portfolio
 │  ├─ features/
 │  │  ├─ admin/                # Schemas, API hooks, admin helpers (sortable lists, uploaders, dialogs)
 │  │  ├─ auth/                 # AuthProvider, route guard, safe redirect helper
-│  │  ├─ portfolio/            # Public data hooks, sections, PortfolioSite assembly
+│  │  ├─ portfolio/            # Public data hooks, section route registry, PortfolioShell, HeroSection, HomePreviews, section renderer
 │  │  └─ theme/                # Theme + brand colour provider
 │  ├─ hooks/                   # useSeo and shared hooks
 │  ├─ i18n/                    # Typed English/Nepali dictionaries + provider
 │  ├─ lib/                     # env, supabase client, storage, icons, theme, utils, errors
-│  ├─ pages/                   # Public pages + admin pages
+│  ├─ pages/                   # HomePage, SectionPage, ProjectDetailPage, admin pages + previews
 │  ├─ types/                   # Shared TypeScript domain types
 │  ├─ App.tsx / main.tsx       # Routing, providers, entry point
-│  └─ index.css                # Tailwind v4 theme tokens and base styles
-├─ supabase/migrations/        # 7 ordered SQL migrations (schema, RLS, RPCs, storage, grants)
+│  └─ index.css                # Tailwind v4 theme tokens (cream/jade + dark forest), component classes
+├─ supabase/migrations/        # 9 ordered SQL migrations (schema, seed, RLS, RPCs, storage, grants, defaults)
 ├─ tests/                      # Vitest unit tests + PGlite database tests
 ├─ .env.example
 ├─ SUPABASE_SETUP.md
@@ -175,7 +194,7 @@ npm test
 ```
 
 - **Database tests** (`tests/database/portfolio.test.ts`) boot the real migration SQL on an in-memory PGlite database with Supabase-style `auth`/`storage` stand-ins, then verify RLS, public/admin read rules, contact rate limits, reordering, résumé activation and storage policies as different roles.
-- **Unit tests** (`tests/unit/`) cover validation schemas, URL/slug/format helpers, storage bucket rules, portfolio normalization, auth redirect safety, icon suggestions and translation completeness.
+- **Unit tests** (`tests/unit/`) cover validation schemas, URL/slug/format helpers, storage bucket rules, portfolio normalization, auth redirect safety, icon suggestions, translation completeness and the multi-page section registry (route resolution, `#anchor` → page mapping, preview paths and active navigation state).
 
 ---
 

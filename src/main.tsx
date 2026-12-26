@@ -1,7 +1,4 @@
-import '@fontsource/libre-baskerville/400.css'
-import '@fontsource/libre-baskerville/400-italic.css'
-import '@fontsource/libre-baskerville/700.css'
-import '@fontsource-variable/source-sans-3'
+import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 
 import { StrictMode } from 'react'

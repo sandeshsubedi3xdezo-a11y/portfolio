@@ -100,7 +100,7 @@ export function SortableList<T extends { id: string }>({
               if (dragged) moveTo(dragged, index)
             }}
             className={cn(
-              'flex items-stretch gap-2 rounded-md border border-border bg-card  transition-all sm:gap-3',
+              'flex items-stretch gap-2 rounded-2xl border border-border bg-card  transition-all sm:gap-3',
               isDragging && 'opacity-45',
               isOver && 'border-primary/60 ring-2 ring-primary/20',
               itemClassName,
@@ -121,7 +121,7 @@ export function SortableList<T extends { id: string }>({
                 }}
                 aria-label={`Drag to reorder ${label}`}
                 title="Drag to reorder"
-                className="cursor-grab touch-none rounded-md p-1 text-muted-foreground/70 transition-colors hover:bg-accent hover:text-foreground active:cursor-grabbing"
+                className="cursor-grab touch-none rounded-2xl p-1 text-muted-foreground/70 transition-colors hover:bg-accent hover:text-foreground active:cursor-grabbing"
               >
                 <GripVertical className="size-4" aria-hidden="true" />
               </button>

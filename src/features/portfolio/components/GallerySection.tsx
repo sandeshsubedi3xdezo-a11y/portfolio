@@ -13,9 +13,17 @@ interface GallerySectionProps {
   index: number
   label: string
   preview?: boolean
+  bare?: boolean
 }
 
-export function GallerySection({ images, categories, index, label, preview = false }: GallerySectionProps) {
+export function GallerySection({
+  images,
+  categories,
+  index,
+  label,
+  preview = false,
+  bare = false,
+}: GallerySectionProps) {
   const { t } = useI18n()
   const [filter, setFilter] = useState('all')
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -56,6 +64,14 @@ export function GallerySection({ images, categories, index, label, preview = fal
     setLightboxIndex(null)
   }
 
+  const tabClass = (selected: boolean) =>
+    cn(
+      'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+      selected
+        ? 'border-primary bg-primary text-primary-foreground shadow-glow'
+        : 'border-border/70 bg-card/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+    )
+
   return (
     <SectionShell
       id="gallery"
@@ -63,24 +79,20 @@ export function GallerySection({ images, categories, index, label, preview = fal
       label={label}
       description={t('section.gallery')}
       className="bg-muted/30"
+      bare={bare}
     >
       {filters.length > 0 ? (
         <Reveal>
-          <div className="-mt-2 mb-9 flex flex-wrap gap-x-6 gap-y-1 border-b border-border" role="tablist" aria-label="Gallery filters">
+          <div className="-mt-1 mb-9 flex flex-wrap gap-2" role="tablist" aria-label="Gallery filters">
             <button
               type="button"
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => selectFilter('all')}
-              className={cn(
-                '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
-                activeFilter === 'all'
-                  ? 'border-primary text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground',
-              )}
+              className={tabClass(activeFilter === 'all')}
             >
               {t('gallery.all')}
-              <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">{items.length}</span>
+              <span className="font-mono text-[0.68rem] opacity-70">{items.length}</span>
             </button>
             {filters.map((category) => {
               const count = items.filter((image) => image.category_id === category.id).length
@@ -91,15 +103,10 @@ export function GallerySection({ images, categories, index, label, preview = fal
                   role="tab"
                   aria-selected={activeFilter === category.id}
                   onClick={() => selectFilter(category.id)}
-                  className={cn(
-                    '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
-                    activeFilter === category.id
-                      ? 'border-primary text-foreground'
-                      : 'border-transparent text-muted-foreground hover:text-foreground',
-                  )}
+                  className={tabClass(activeFilter === category.id)}
                 >
                   {category.name}
-                  <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">{count}</span>
+                  <span className="font-mono text-[0.68rem] opacity-70">{count}</span>
                 </button>
               )
             })}
@@ -119,7 +126,7 @@ export function GallerySection({ images, categories, index, label, preview = fal
                 onClick={() => setLightboxIndex(i)}
                 aria-label={`${t('gallery.open')}: ${alt}`}
                 className={cn(
-                  'group block w-full overflow-hidden border border-border bg-card text-left transition-colors duration-200 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+                  'group block w-full overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
                   hiddenInPreview && 'border-dashed opacity-75',
                 )}
               >
@@ -128,10 +135,10 @@ export function GallerySection({ images, categories, index, label, preview = fal
                   alt={alt}
                   loading="lazy"
                   decoding="async"
-                  className="block h-auto w-full object-cover"
+                  className="block h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 {(hasCaption || hiddenInPreview || image.is_featured) ? (
-                  <span className="flex items-start justify-between gap-3 border-t border-border px-3.5 py-3">
+                  <span className="flex items-start justify-between gap-3 border-t border-border/70 px-3.5 py-3">
                     <span className="min-w-0">
                       {image.title ? (
                         <span className="block truncate font-display text-sm font-bold leading-snug text-foreground">
@@ -146,7 +153,7 @@ export function GallerySection({ images, categories, index, label, preview = fal
                     </span>
                     <span className="flex shrink-0 items-center gap-1.5">
                       {hiddenInPreview ? (
-                        <span className="border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.1em] text-warning">
+                        <span className="rounded-full border border-warning/40 bg-warning/10 px-1.5 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.1em] text-warning">
                           Hidden
                         </span>
                       ) : null}

@@ -168,7 +168,7 @@ function EducationRow({ item, onEdit }: { item: Education; onEdit: () => void })
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-background text-primary-ink">
+      <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background text-primary-ink">
         {logo ? (
           <img src={logo} alt="" className="size-full object-contain p-1.5" onError={() => setLogoFailed(true)} />
         ) : (

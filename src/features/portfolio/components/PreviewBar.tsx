@@ -1,24 +1,28 @@
 import { Link } from 'react-router-dom'
 import { Eye } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 /** Floating bar shown on admin preview routes so it is always clear this is a draft view. */
 export function PreviewBar() {
   return (
-    <div className="fixed bottom-5 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-md border border-border bg-popover px-2.5 py-2 text-popover-foreground shadow-lift">
-      <span className="inline-flex items-center gap-1.5 border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-warning">
+    <div className="fixed bottom-5 left-1/2 z-40 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border border-border bg-popover/95 px-3 py-2 text-popover-foreground shadow-lift backdrop-blur-xl sm:rounded-full">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/10 px-3 py-1 text-[0.64rem] font-bold uppercase tracking-[0.14em] text-warning">
         <Eye className="size-3.5" aria-hidden="true" />
         Preview
       </span>
-      <span className="hidden text-xs text-muted-foreground md:inline">
+      <span className="hidden text-xs text-muted-foreground lg:inline">
         Drafts and hidden sections are visible only to you.
       </span>
-      <Button asChild size="sm" variant="secondary" className="h-8 px-3.5 text-xs">
-        <Link to="/admin">Dashboard</Link>
-      </Button>
-      <Button asChild size="sm" variant="ghost" className="h-8 px-3.5 text-xs">
-        <Link to="/">Exit preview</Link>
-      </Button>
+      <Link
+        to="/admin"
+        className={cn(buttonVariants({ size: 'sm', variant: 'secondary' }), 'h-8 px-3.5 text-xs')}
+      >
+        Dashboard
+      </Link>
+      <Link to="/" className={cn(buttonVariants({ size: 'sm', variant: 'ghost' }), 'h-8 px-3.5 text-xs')}>
+        Exit preview
+      </Link>
     </div>
   )
 }

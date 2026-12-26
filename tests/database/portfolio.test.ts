@@ -35,6 +35,11 @@ describe('database schema', () => {
     expect(sections[0].n).toBe(10)
     const buckets = await t.q<{ id: string }>(`select id from storage.buckets order by id`)
     expect(buckets.map((b) => b.id)).toEqual(['certifications', 'gallery', 'organizations', 'profile', 'projects', 'resumes'])
+
+    const settings = await t.q<{ primary_color: string; default_theme: string }>(
+      `select primary_color, default_theme from public.site_settings`,
+    )
+    expect(settings[0]).toEqual({ primary_color: '#0f6b57', default_theme: 'light' })
   })
 })
 

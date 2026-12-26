@@ -11,56 +11,14 @@ import { ErrorState, FullPageLoader, Reveal } from '@/components/shared/States'
 import { Lightbox, type LightboxImage } from '@/components/shared/Lightbox'
 import { usePortfolio, useProject } from '@/features/portfolio/hooks'
 import { useSiteAppearance } from '@/features/portfolio/useAppearance'
-import { resolveSectionAnchors } from '@/features/portfolio/sections'
-import { SiteHeader } from '@/features/portfolio/components/SiteHeader'
-import { SiteFooter } from '@/features/portfolio/components/SiteFooter'
-import { BackToTop } from '@/features/portfolio/components/BackToTop'
+import {
+  isSectionAvailable,
+  resolveRenderedSections,
+  resolveSectionAnchors,
+} from '@/features/portfolio/sections'
+import { PortfolioShell } from '@/features/portfolio/components/PortfolioShell'
+import { ComingSoon } from '@/features/portfolio/components/ComingSoon'
 import { RichText } from '@/features/portfolio/components/RichText'
-import type { NavigationItem, Profile, SiteSettings, SocialLink } from '@/types/portfolio'
-
-function DetailShell({
-  settings,
-  profile,
-  navigation,
-  anchors,
-  socials,
-  children,
-}: {
-  settings: SiteSettings | null
-  profile: Profile | null
-  navigation: NavigationItem[]
-  anchors: ReadonlySet<string>
-  socials: SocialLink[]
-  children: ReactNode
-}) {
-  return (
-    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-primary focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
-      <SiteHeader
-        settings={settings}
-        profile={profile}
-        navigation={navigation}
-        anchors={anchors}
-        onHome={false}
-      />
-      <main id="main-content">{children}</main>
-      <SiteFooter
-        settings={settings}
-        profile={profile}
-        navigation={navigation}
-        anchors={anchors}
-        socials={socials}
-        onHome={false}
-      />
-      <BackToTop />
-    </div>
-  )
-}
 
 export default function ProjectDetailPage({ preview = false }: { preview?: boolean }) {
   const { slug } = useParams<{ slug: string }>()
@@ -75,11 +33,22 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
   const navigation = portfolio?.navigation_items ?? []
   const socials = portfolio?.social_links ?? []
   const sectionAnchors = useMemo(() => resolveSectionAnchors(portfolio, preview), [portfolio, preview])
+  const projectsAvailable = useMemo(
+    () => (portfolio ? isSectionAvailable(portfolio, 'projects', preview) : false),
+    [portfolio, preview],
+  )
+  const projectsSectionHidden = useMemo(() => {
+    if (!portfolio || !preview) return false
+    const seed = resolveRenderedSections(portfolio, true).find((item) => item.section_key === 'projects')
+    return seed ? !seed.is_visible : false
+  }, [portfolio, preview])
 
   useSiteAppearance(settings)
 
   const siteName = settings?.site_name?.trim() || profile?.full_name?.trim() || 'Portfolio'
   const baseUrl = env.siteUrl.replace(/\/+$/, '')
+  const backTo = preview ? '/admin/preview/projects' : '/projects'
+  const viewable = Boolean(project && profile && projectsAvailable)
 
   const jsonLd = useMemo(() => {
     if (!project || preview) return null
@@ -100,10 +69,10 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
     title: project ? `${project.title} · ${siteName}` : `${t('projects.notFound')} · ${siteName}`,
     description: project?.short_description || '',
     image: project?.cover_image_url ?? settings?.og_image_url ?? null,
-    path: project ? `/projects/${project.slug}` : '/',
+    path: project ? `/projects/${project.slug}` : '/projects',
     type: 'article',
-    noindex: preview || !project,
-    jsonLd,
+    noindex: preview || !viewable,
+    jsonLd: viewable ? jsonLd : null,
   })
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -120,7 +89,7 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
     [project?.images, project?.title],
   )
 
-  if (projectQuery.isLoading) {
+  if (projectQuery.isLoading || portfolioQuery.isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <FullPageLoader label={t('common.loading')} />
@@ -128,52 +97,78 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
     )
   }
 
-  if (projectQuery.isError) {
+  if (portfolioQuery.isError) {
     return (
-      <DetailShell
-      settings={settings}
-      profile={profile}
-      navigation={navigation}
-      anchors={sectionAnchors}
-      socials={socials}
-    >
-        <div className="flex min-h-[70vh] items-center justify-center px-5 py-28">
-          <ErrorState
-            title={t('common.errorTitle')}
-            description={t('common.errorBody')}
-            onRetry={() => void projectQuery.refetch()}
-            retryLabel={t('common.retry')}
-          />
-        </div>
-      </DetailShell>
+      <div className="flex min-h-screen items-center justify-center bg-background px-5">
+        <ErrorState
+          title={t('common.errorTitle')}
+          description={t('common.errorBody')}
+          onRetry={() => void portfolioQuery.refetch()}
+          retryLabel={t('common.retry')}
+        />
+      </div>
     )
   }
 
-  if (!project) {
-    return (
-      <DetailShell
+  if (!profile) {
+    if (preview) {
+      return (
+        <div className="flex min-h-screen items-center justify-center bg-background px-5">
+          <ErrorState
+            title="No profile record found"
+            description="Run the Supabase migrations (including the seed defaults) or open Hero in the dashboard to create your profile."
+          />
+        </div>
+      )
+    }
+    return <ComingSoon settings={settings} />
+  }
+
+  const shell = (children: ReactNode) => (
+    <PortfolioShell
       settings={settings}
       profile={profile}
       navigation={navigation}
       anchors={sectionAnchors}
       socials={socials}
+      preview={preview}
     >
-        <div className="flex min-h-[70vh] items-center justify-center px-5 py-28">
-          <div className="mx-auto max-w-lg text-center">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-primary-ink">404 · Project</p>
-            <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
-              {t('projects.notFound')}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{t('projects.notFoundBody')}</p>
-            <Button asChild className="mt-7">
-              <Link to={preview ? '/admin/preview' : '/#projects'}>
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                {t('projects.back')}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </DetailShell>
+      {children}
+    </PortfolioShell>
+  )
+
+  if (projectQuery.isError) {
+    return shell(
+      <div className="flex min-h-[70vh] items-center justify-center px-5 py-28">
+        <ErrorState
+          title={t('common.errorTitle')}
+          description={t('common.errorBody')}
+          onRetry={() => void projectQuery.refetch()}
+          retryLabel={t('common.retry')}
+        />
+      </div>,
+    )
+  }
+
+  if (!project || !projectsAvailable) {
+    return shell(
+      <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-28 text-center">
+        <span className="rounded-full bg-primary/10 px-3.5 py-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-primary-ink">
+          404 · Project
+        </span>
+        <h1 className="mt-5 font-display text-[clamp(2.4rem,5.5vw,3.8rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-foreground">
+          {t('projects.notFound')}
+        </h1>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
+          {t('projects.notFoundBody')}
+        </p>
+        <Button asChild size="lg" className="mt-8">
+          <Link to={backTo}>
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            {t('projects.back')}
+          </Link>
+        </Button>
+      </div>,
     )
   }
 
@@ -184,58 +179,211 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
   const completion = project.completion_date
     ? formatDate(project.completion_date, locale, { year: 'numeric', month: 'long' })
     : ''
-  const backTo = preview ? '/admin/preview' : '/#projects'
 
-  return (
-    <DetailShell
-      settings={settings}
-      profile={profile}
-      navigation={navigation}
-      anchors={sectionAnchors}
-      socials={socials}
-    >
-      <article>
-        <header className="border-b border-border pb-12 pt-28 sm:pb-14 sm:pt-32">
-          <div className="container-page">
-            <Link
-              to={backTo}
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              {t('projects.back')}
-            </Link>
+  return shell(
+    <>
+    <article>
+      <header className="relative overflow-hidden border-b border-border pb-12 pt-28 sm:pb-16 sm:pt-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="hero-wash absolute inset-0" />
+          <div className="hero-grid-lines absolute inset-0 opacity-45" />
+        </div>
 
-            <div className="mt-9 max-w-4xl">
-              <div className="flex flex-wrap items-center gap-2">
-                {project.category ? (
-                  <span className="border border-primary/30 bg-primary/10 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
-                    {project.category}
-                  </span>
+        <div className="container-page">
+          <Link
+            to={backTo}
+            className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-muted-foreground transition-colors hover:text-primary-ink"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            {t('projects.back')}
+          </Link>
+
+          <div className="mt-8 max-w-4xl">
+            <div className="flex flex-wrap items-center gap-2">
+              {project.category ? (
+                <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
+                  {project.category}
+                </span>
+              ) : null}
+              {project.is_featured ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  <Star className="size-3 fill-primary text-primary" aria-hidden="true" />
+                  {t('projects.featured')}
+                </span>
+              ) : null}
+              {preview && !project.is_published ? (
+                <span className="rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-warning">
+                  Draft — not public
+                </span>
+              ) : null}
+              {projectsSectionHidden ? (
+                <span className="rounded-full border border-warning/40 bg-warning/10 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-warning">
+                  Hidden section — visitors will not see this
+                </span>
+              ) : null}
+            </div>
+
+            <h1 className="mt-5 font-display text-[clamp(2.5rem,6.2vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-foreground">
+              {project.title}
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              {project.short_description}
+            </p>
+
+            {hasGithub || hasLive ? (
+              <div className="mt-7 flex flex-wrap gap-3">
+                {hasLive ? (
+                  <Button asChild size="lg">
+                    <a href={project.live_url} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink className="size-4" aria-hidden="true" />
+                      {t('projects.demo')}
+                    </a>
+                  </Button>
                 ) : null}
-                {project.is_featured ? (
-                  <span className="inline-flex items-center gap-1.5 border border-border bg-card px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                    <Star className="size-3 fill-primary text-primary" aria-hidden="true" />
-                    {t('projects.featured')}
-                  </span>
-                ) : null}
-                {preview && !project.is_published ? (
-                  <span className="border border-warning/40 bg-warning/10 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-warning">
-                    Draft — not public
-                  </span>
+                {hasGithub ? (
+                  <Button asChild size="lg" variant={hasLive ? 'secondary' : 'default'}>
+                    <a href={project.github_url} target="_blank" rel="noopener noreferrer">
+                      <BrandGlyph name="github" className="size-4" />
+                      {t('projects.source')}
+                    </a>
+                  </Button>
                 ) : null}
               </div>
+            ) : null}
+          </div>
+        </div>
 
-              <h1 className="mt-5 font-display text-[clamp(2.5rem,6.2vw,4.6rem)] font-bold leading-[1.0] tracking-[-0.03em] text-foreground">
-                {project.title}
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                {project.short_description}
+        <div className="container-page mt-10 sm:mt-12">
+          <div className="overflow-hidden rounded-[2rem] border border-border/70 bg-card p-2.5 shadow-lift sm:p-3">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.6rem] bg-muted">
+              {showCover ? (
+                <img
+                  src={project.cover_image_url!}
+                  alt={`${project.title} cover`}
+                  className="size-full object-cover"
+                  decoding="async"
+                  onError={() => setFailedCoverUrl(project.cover_image_url)}
+                />
+              ) : (
+                <div className="flex size-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted to-sun/25 px-6 text-center">
+                  <FolderOpen className="size-10 text-primary-ink/70" aria-hidden="true" />
+                  <span className="font-display text-3xl font-bold text-foreground/80 sm:text-4xl">
+                    {project.title}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="section-pad">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <div className="flex items-center gap-3">
+              <span className="h-1 w-7 rounded-full bg-sun" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-ink">
+                {t('projects.overview')}
               </p>
+            </div>
+            <RichText text={project.detailed_description} className="mt-5 text-[0.98rem] sm:text-base" />
+
+            {images.length > 0 ? (
+              <section className="mt-14" aria-labelledby="project-gallery-heading">
+                <div className="mb-6 flex items-end justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <span className="h-1 w-7 rounded-full bg-sun" aria-hidden="true" />
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-ink">
+                        {t('projects.gallery')}
+                      </span>
+                    </div>
+                    <h2
+                      id="project-gallery-heading"
+                      className="mt-2.5 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl"
+                    >
+                      {project.title}
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(images.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {images.map((image, index) => (
+                    <Reveal key={image.id} delay={Math.min(index * 60, 240)}>
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(index)}
+                        aria-label={`${t('gallery.open')}: ${image.caption || project.title}`}
+                        className="group block w-full overflow-hidden rounded-2xl border border-border/70 bg-card text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                      >
+                        <img
+                          src={image.image_url}
+                          alt={image.caption || `${project.title} screenshot ${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                        {image.caption ? (
+                          <span className="block border-t border-border/70 px-3.5 py-2.5 text-sm font-medium text-muted-foreground">
+                            {image.caption}
+                          </span>
+                        ) : null}
+                      </button>
+                    </Reveal>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </div>
+
+          <aside className="lg:col-span-4">
+            <div className="sticky top-24 rounded-3xl border border-border/70 bg-card p-6 shadow-soft">
+              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-primary-ink">
+                {t('projects.overview')}
+              </p>
+              <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-foreground">
+                {project.category || t('projects.overview')}
+              </h2>
+
+              <dl className="mt-5 grid gap-5 text-sm">
+                {completion ? (
+                  <div>
+                    <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      {t('projects.completed')}
+                    </dt>
+                    <dd className="mt-1.5 inline-flex items-center gap-2 font-medium text-foreground">
+                      <Calendar className="size-4 text-primary-ink" aria-hidden="true" />
+                      {completion}
+                    </dd>
+                  </div>
+                ) : null}
+
+                {project.technologies.length > 0 ? (
+                  <div>
+                    <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      {t('projects.tech')}
+                    </dt>
+                    <dd className="mt-2.5 flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-border/70 bg-background px-2.5 py-1 font-mono text-[0.68rem] font-medium text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
 
               {hasGithub || hasLive ? (
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-6 grid gap-2 border-t border-border/70 pt-5">
                   {hasLive ? (
-                    <Button asChild size="lg">
+                    <Button asChild>
                       <a href={project.live_url} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="size-4" aria-hidden="true" />
                         {t('projects.demo')}
@@ -243,7 +391,7 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
                     </Button>
                   ) : null}
                   {hasGithub ? (
-                    <Button asChild size="lg" variant={hasLive ? 'secondary' : 'default'}>
+                    <Button asChild variant="secondary">
                       <a href={project.github_url} target="_blank" rel="noopener noreferrer">
                         <BrandGlyph name="github" className="size-4" />
                         {t('projects.source')}
@@ -252,178 +400,28 @@ export default function ProjectDetailPage({ preview = false }: { preview?: boole
                   ) : null}
                 </div>
               ) : null}
-            </div>
-          </div>
 
-          <div className="container-page mt-10 sm:mt-12">
-            <div className="border border-border bg-card p-2.5">
-              <div className="relative aspect-[16/9] w-full overflow-hidden border border-border bg-muted">
-                {showCover ? (
-                  <img
-                    src={project.cover_image_url!}
-                    alt={`${project.title} cover`}
-                    className="size-full object-cover"
-                    decoding="async"
-                    onError={() => setFailedCoverUrl(project.cover_image_url)}
-                  />
-                ) : (
-                  <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center">
-                    <FolderOpen className="size-10 text-primary-ink/70" aria-hidden="true" />
-                    <span className="font-display text-3xl font-bold text-foreground/80 sm:text-4xl">
-                      {project.title}
-                    </span>
-                  </div>
-                )}
+              <div className="mt-5 border-t border-border/70 pt-5">
+                <Link
+                  to={backTo}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary-ink transition-colors hover:text-foreground"
+                >
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                  {t('projects.back')}
+                </Link>
               </div>
             </div>
-          </div>
-        </header>
-
-        <div className="section-pad">
-          <div className="container-page grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-8">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-primary/50" aria-hidden="true" />
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-ink">
-                  {t('projects.overview')}
-                </p>
-              </div>
-              <RichText text={project.detailed_description} className="mt-5 text-[0.98rem] sm:text-base" />
-
-              {images.length > 0 ? (
-                <section className="mt-14" aria-labelledby="project-gallery-heading">
-                  <div className="mb-6 flex items-end justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <span className="h-px w-8 bg-primary/50" aria-hidden="true" />
-                        <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary-ink">
-                          {t('projects.gallery')}
-                        </span>
-                      </div>
-                      <h2
-                        id="project-gallery-heading"
-                        className="mt-2.5 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl"
-                      >
-                        {project.title}
-                      </h2>
-                    </div>
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {String(images.length).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {images.map((image, index) => (
-                      <Reveal key={image.id} delay={Math.min(index * 60, 240)}>
-                        <button
-                          type="button"
-                          onClick={() => setLightboxIndex(index)}
-                          aria-label={`${t('gallery.open')}: ${image.caption || project.title}`}
-                          className="group block w-full overflow-hidden border border-border bg-card text-left transition-colors duration-200 hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                        >
-                          <img
-                            src={image.image_url}
-                            alt={image.caption || `${project.title} screenshot ${index + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="aspect-[16/10] w-full object-cover"
-                          />
-                          {image.caption ? (
-                            <span className="block border-t border-border px-3.5 py-2.5 text-sm font-medium text-muted-foreground">
-                              {image.caption}
-                            </span>
-                          ) : null}
-                        </button>
-                      </Reveal>
-                    ))}
-                  </div>
-                </section>
-              ) : null}
-            </div>
-
-            <aside className="lg:col-span-4">
-              <div className="sticky top-24 border border-border bg-card p-6">
-                <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-primary-ink">
-                  {t('projects.overview')}
-                </p>
-                <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-foreground">
-                  {project.category || t('projects.overview')}
-                </h2>
-
-                <dl className="mt-5 grid gap-5 text-sm">
-                  {completion ? (
-                    <div>
-                      <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        {t('projects.completed')}
-                      </dt>
-                      <dd className="mt-1.5 inline-flex items-center gap-2 font-medium text-foreground">
-                        <Calendar className="size-4 text-primary-ink" aria-hidden="true" />
-                        {completion}
-                      </dd>
-                    </div>
-                  ) : null}
-
-                  {project.technologies.length > 0 ? (
-                    <div>
-                      <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        {t('projects.tech')}
-                      </dt>
-                      <dd className="mt-2.5 flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="border border-border bg-background px-2 py-1 font-mono text-[0.68rem] font-medium text-muted-foreground"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-
-                {hasGithub || hasLive ? (
-                  <div className="mt-6 grid gap-2 border-t border-border pt-5">
-                    {hasLive ? (
-                      <Button asChild>
-                        <a href={project.live_url} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="size-4" aria-hidden="true" />
-                          {t('projects.demo')}
-                        </a>
-                      </Button>
-                    ) : null}
-                    {hasGithub ? (
-                      <Button asChild variant="secondary">
-                        <a href={project.github_url} target="_blank" rel="noopener noreferrer">
-                          <BrandGlyph name="github" className="size-4" />
-                          {t('projects.source')}
-                        </a>
-                      </Button>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                <div className="mt-5 border-t border-border pt-5">
-                  <Link
-                    to={backTo}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary-ink transition-colors hover:text-foreground"
-                  >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                    {t('projects.back')}
-                  </Link>
-                </div>
-              </div>
-            </aside>
-          </div>
+          </aside>
         </div>
-      </article>
+      </div>
+    </article>,
 
-      <Lightbox
-        images={galleryImages}
-        index={lightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        onIndexChange={setLightboxIndex}
-      />
-    </DetailShell>
+    <Lightbox
+      images={galleryImages}
+      index={lightboxIndex}
+      onClose={() => setLightboxIndex(null)}
+      onIndexChange={setLightboxIndex}
+    />
+    </>,
   )
 }

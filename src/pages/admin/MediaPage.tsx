@@ -60,7 +60,7 @@ function MediaCard({
   }
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/30">
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/30">
       <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-muted/50">
         {showImage ? (
           <img
@@ -83,24 +83,24 @@ function MediaCard({
           </div>
         )}
 
-        <span className="absolute left-2.5 top-2.5 rounded-sm border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white">
+        <span className="absolute left-2.5 top-2.5 rounded-xl border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-white">
           {media.bucket}
         </span>
 
         {usageFailed ? (
-          <span className="absolute right-2.5 top-2.5 rounded-sm border border-destructive/30 bg-destructive/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white">
+          <span className="absolute right-2.5 top-2.5 rounded-xl border border-destructive/30 bg-destructive/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white">
             Usage unknown
           </span>
         ) : !usageKnown ? (
-          <span className="absolute right-2.5 top-2.5 rounded-sm border border-white/15 bg-black/55 px-2.5 py-1 text-[0.6rem] font-semibold text-white/80">
+          <span className="absolute right-2.5 top-2.5 rounded-xl border border-white/15 bg-black/55 px-2.5 py-1 text-[0.6rem] font-semibold text-white/80">
             Checking…
           </span>
         ) : inUse ? (
-          <span className="absolute right-2.5 top-2.5 rounded-sm border border-primary/30 bg-primary/90 px-2.5 py-1 text-[0.6rem] font-semibold text-primary-foreground shadow-sm">
+          <span className="absolute right-2.5 top-2.5 rounded-xl border border-primary/30 bg-primary/90 px-2.5 py-1 text-[0.6rem] font-semibold text-primary-foreground shadow-sm">
             In use · {usage}
           </span>
         ) : (
-          <span className="absolute right-2.5 top-2.5 rounded-sm border border-success/30 bg-success/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white shadow-sm">
+          <span className="absolute right-2.5 top-2.5 rounded-xl border border-success/30 bg-success/90 px-2.5 py-1 text-[0.6rem] font-semibold text-white shadow-sm">
             Unused
           </span>
         )}
@@ -242,7 +242,7 @@ export default function MediaPage() {
       />
 
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-md border border-border bg-card p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Files stored
           </p>
@@ -250,7 +250,7 @@ export default function MediaPage() {
             {loading ? '—' : items.length}
           </p>
         </div>
-        <div className="rounded-md border border-border bg-card p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Total size
           </p>
@@ -258,7 +258,7 @@ export default function MediaPage() {
             {loading ? '—' : formatBytes(totalBytes)}
           </p>
         </div>
-        <div className="rounded-md border border-border bg-card p-4">
+        <div className="rounded-2xl border border-border bg-card p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Unused images &amp; docs
           </p>
@@ -268,7 +268,7 @@ export default function MediaPage() {
         </div>
       </div>
 
-      <section className="mb-6 rounded-md border border-border bg-card p-5 sm:p-6">
+      <section className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight">Upload a file</h2>
@@ -331,7 +331,7 @@ export default function MediaPage() {
             onClick={() => setBucketFilter('all')}
             aria-pressed={bucketFilter === 'all'}
             className={cn(
-              'rounded-sm border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+              'rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors',
               bucketFilter === 'all'
                 ? 'border-primary/40 bg-primary/12 text-primary-ink'
                 : 'border-border bg-card text-muted-foreground hover:text-foreground',
@@ -349,7 +349,7 @@ export default function MediaPage() {
                 onClick={() => setBucketFilter(bucket)}
                 aria-pressed={bucketFilter === bucket}
                 className={cn(
-                  'rounded-sm border px-3.5 py-1.5 text-xs font-semibold capitalize transition-colors',
+                  'rounded-xl border px-3.5 py-1.5 text-xs font-semibold capitalize transition-colors',
                   bucketFilter === bucket
                     ? 'border-primary/40 bg-primary/12 text-primary-ink'
                     : 'border-border bg-card text-muted-foreground hover:text-foreground',
@@ -381,7 +381,7 @@ export default function MediaPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
-            <div key={index} className="overflow-hidden rounded-md border border-border bg-card p-0">
+            <div key={index} className="overflow-hidden rounded-2xl border border-border bg-card p-0">
               <Skeleton className="aspect-[16/10] w-full rounded-none" />
               <div className="space-y-2.5 p-4">
                 <Skeleton className="h-4 w-3/4" />

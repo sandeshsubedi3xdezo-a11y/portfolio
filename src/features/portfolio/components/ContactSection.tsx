@@ -22,6 +22,7 @@ interface ContactSectionProps {
   index: number
   label: string
   preview?: boolean
+  bare?: boolean
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -33,7 +34,15 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function ContactSection({ settings, profile, socials, index, label, preview = false }: ContactSectionProps) {
+export function ContactSection({
+  settings,
+  profile,
+  socials,
+  index,
+  label,
+  preview = false,
+  bare = false,
+}: ContactSectionProps) {
   const { t } = useI18n()
   const [status, setStatus] = useState<'idle' | 'success'>('idle')
   const [serverError, setServerError] = useState<string | null>(null)
@@ -107,15 +116,16 @@ export function ContactSection({ settings, profile, socials, index, label, previ
       index={index}
       label={label}
       description={t('section.contact')}
+      bare={bare}
     >
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           {contactItems.length > 0 ? (
-            <ul className="border-t border-border">
+            <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card px-5 shadow-soft">
               {contactItems.map((item) => (
-                <li key={item.label} className="border-b border-border py-5">
+                <li key={item.label} className="border-b border-border/70 py-5 last:border-b-0">
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center border border-border bg-card text-primary-ink">
+                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-ink">
                       <item.icon className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -149,20 +159,24 @@ export function ContactSection({ settings, profile, socials, index, label, previ
           ) : null}
 
           {contactItems.length === 0 && socials.length === 0 ? (
-            <div className="border border-dashed border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
+            <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
               {t('section.contact')}
             </div>
           ) : null}
         </div>
 
         <div className="lg:col-span-7">
-          <div className="border border-border bg-card p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-sun/15 blur-2xl"
+            />
             {preview ? (
               <div
-                className="flex min-h-[22rem] flex-col items-center justify-center py-8 text-center"
+                className="relative flex min-h-[22rem] flex-col items-center justify-center py-8 text-center"
                 role="note"
               >
-                <span className="flex size-14 items-center justify-center border border-warning/35 bg-warning/10 text-warning">
+                <span className="flex size-14 items-center justify-center rounded-2xl bg-warning/10 text-warning">
                   <Eye className="size-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
@@ -173,8 +187,8 @@ export function ContactSection({ settings, profile, socials, index, label, previ
                 </p>
               </div>
             ) : status === 'success' ? (
-              <div className="flex min-h-[22rem] flex-col items-center justify-center py-8 text-center" role="status" aria-live="polite">
-                <span className="flex size-14 items-center justify-center border border-success/30 bg-success/10 text-success">
+              <div className="relative flex min-h-[22rem] flex-col items-center justify-center py-8 text-center" role="status" aria-live="polite">
+                <span className="flex size-14 items-center justify-center rounded-2xl bg-success/10 text-success">
                   <CheckCircle2 className="size-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
@@ -189,11 +203,11 @@ export function ContactSection({ settings, profile, socials, index, label, previ
               </div>
             ) : (
               <>
-                <h3 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
+                <h3 className="relative font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
                   {t('contact.formTitle')}
                 </h3>
 
-                <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
+                <form onSubmit={onSubmit} noValidate className="relative mt-6 grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="grid gap-2">
                       <Label htmlFor="contact-name">{t('contact.name')}</Label>
@@ -263,7 +277,7 @@ export function ContactSection({ settings, profile, socials, index, label, previ
                   {serverError ? (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+                      className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
                     >
                       <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                       <span>{serverError}</span>

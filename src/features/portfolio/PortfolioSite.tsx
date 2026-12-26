@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useMemo, type ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useEffect, useMemo } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useI18n } from '@/i18n/I18nProvider'
 import { useSeo } from '@/hooks/useSeo'
 import { env } from '@/lib/env'
@@ -7,21 +7,16 @@ import { isSafeHttpUrl } from '@/lib/utils'
 import { FullPageLoader, ErrorState } from '@/components/shared/States'
 import { usePortfolio } from './hooks'
 import { useSiteAppearance } from './useAppearance'
-import { resolveRenderedSections, resolveSectionAnchors } from './sections'
+import {
+  isSectionPageKey,
+  previewHref,
+  resolveRenderedSections,
+  resolveSectionAnchors,
+  SECTION_PAGE_ROUTES,
+} from './sections'
 import { HeroSection } from './components/HeroSection'
-import { AboutSection } from './components/AboutSection'
-import { SkillsSection } from './components/SkillsSection'
-import { ExperienceSection } from './components/ExperienceSection'
-import { ProjectsSection } from './components/ProjectsSection'
-import { EducationSection } from './components/EducationSection'
-import { CertificationsSection } from './components/CertificationsSection'
-import { AchievementsSection } from './components/AchievementsSection'
-import { GallerySection } from './components/GallerySection'
-import { ResumeSection } from './components/ResumeSection'
-import { ContactSection } from './components/ContactSection'
-import { SiteHeader } from './components/SiteHeader'
-import { SiteFooter } from './components/SiteFooter'
-import { BackToTop } from './components/BackToTop'
+import { HomePreviews } from './components/HomePreviews'
+import { PortfolioShell } from './components/PortfolioShell'
 import { ComingSoon } from './components/ComingSoon'
 
 interface PortfolioSiteProps {
@@ -30,12 +25,14 @@ interface PortfolioSiteProps {
 }
 
 /**
- * Public single-page portfolio. One RPC call returns every published section;
- * section visibility and order come from the dashboard's section settings.
+ * Public home page: the hero plus a compact preview hub. Every section lives
+ * on its own dedicated page; visibility, labels and order still come from the
+ * dashboard's section settings in a single get_portfolio RPC call.
  */
 export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
   const { t } = useI18n()
   const location = useLocation()
+  const navigate = useNavigate()
   const query = usePortfolio(preview)
   const data = query.data ?? null
   const settings = data?.settings ?? null
@@ -76,8 +73,9 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
     jsonLd,
   })
 
-  // When arriving from a project page, honour deep links like /#contact once
-  // the sections have actually rendered.
+  // Support legacy `/#section` deep links by forwarding them to the section's
+  // dedicated page, and scroll to real in-page anchors (like #explore) once the
+  // content has rendered.
   const hash = location.hash
   const ready = Boolean(data)
   useEffect(() => {
@@ -88,11 +86,17 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
     } catch {
       // Keep the raw hash if it is not valid percent-encoding.
     }
+    if (id === 'home') return
+    if (isSectionPageKey(id)) {
+      const path = SECTION_PAGE_ROUTES[id]
+      navigate(preview ? previewHref(path) : path, { replace: true })
+      return
+    }
     const timer = window.setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 90)
     return () => window.clearTimeout(timer)
-  }, [ready, hash])
+  }, [ready, hash, navigate, preview])
 
   if (query.isLoading || (!data && !query.isError)) {
     return (
@@ -131,166 +135,37 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
 
   const sectionSeeds = resolveRenderedSections(data, preview)
   const sectionAnchors = resolveSectionAnchors(data, preview)
-  const firstSectionId = sectionSeeds[0]?.section_key ?? null
-  const contactVisible = sectionAnchors.has('contact')
-
-  const renderSection = (key: string, label: string, index: number): ReactNode => {
-    switch (key) {
-      case 'about':
-        return data.about ? (
-          <AboutSection about={data.about} index={index} label={label} preview={preview} />
-        ) : null
-      case 'skills':
-        return (
-          <SkillsSection
-            categories={data.skill_categories}
-            skills={data.skills}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      case 'experience':
-        return (
-          <ExperienceSection
-            experiences={data.experiences}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      case 'projects':
-        return (
-          <ProjectsSection
-            projects={data.projects}
-            index={index}
-            label={label}
-            preview={preview}
-            projectHref={(slug) => (preview ? `/admin/preview/projects/${slug}` : `/projects/${slug}`)}
-          />
-        )
-      case 'education':
-        return (
-          <EducationSection education={data.education} index={index} label={label} preview={preview} />
-        )
-      case 'certifications':
-        return (
-          <CertificationsSection
-            certifications={data.certifications}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      case 'achievements':
-        return (
-          <AchievementsSection
-            achievements={data.achievements}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      case 'gallery':
-        return (
-          <GallerySection
-            images={data.gallery_images}
-            categories={data.gallery_categories}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      case 'resume':
-        return data.resume ? (
-          <ResumeSection resume={data.resume} index={index} label={label} preview={preview} />
-        ) : null
-      case 'contact':
-        return (
-          <ContactSection
-            settings={settings}
-            profile={profile}
-            socials={data.social_links}
-            index={index}
-            label={label}
-            preview={preview}
-          />
-        )
-      default:
-        return null
-    }
-  }
-
-  const renderedSections: ReactNode[] = []
-  let sectionIndex = 0
-
-  for (const seed of sectionSeeds) {
-    sectionIndex += 1
-    const content = renderSection(seed.section_key, seed.label, sectionIndex)
-    if (!content) {
-      sectionIndex -= 1
-      continue
-    }
-
-    const hiddenInPreview = preview && !seed.is_visible
-    renderedSections.push(
-      <Fragment key={seed.section_key}>
-        {hiddenInPreview ? (
-          <div className="relative">
-            <div className="pointer-events-none absolute inset-x-0 top-4 z-20 flex justify-center px-4">
-              <span className="inline-flex items-center gap-1.5 border border-warning/40 bg-background px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-warning">
-                Hidden section — visitors will not see this
-              </span>
-            </div>
-            <div className="opacity-60 saturate-[0.65]">{content}</div>
-          </div>
-        ) : (
-          content
-        )}
-      </Fragment>,
-    )
-  }
+  const email = settings?.contact_email?.trim() || ''
+  const contactHref = sectionAnchors.has('contact')
+    ? '/contact'
+    : email
+      ? `mailto:${email}`
+      : null
+  const projectsHref = sectionAnchors.has('projects') ? '/projects' : null
+  const hasExplore = sectionSeeds.some((seed) => seed.section_key !== 'contact') || sectionAnchors.has('contact')
+  const exploreTarget = hasExplore ? 'explore' : null
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-primary focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
-      >
-        Skip to content
-      </a>
-
-      <SiteHeader
-        settings={settings}
+    <PortfolioShell
+      settings={settings}
+      profile={profile}
+      navigation={data.navigation_items}
+      anchors={sectionAnchors}
+      socials={data.social_links}
+      preview={preview}
+    >
+      <HeroSection
         profile={profile}
-        navigation={data.navigation_items}
-        anchors={sectionAnchors}
-        onHome
-      />
-
-      <main id="main-content">
-        <HeroSection
-          profile={profile}
-          settings={settings}
-          socials={data.social_links}
-          resume={data.resume}
-          stat={data.about?.stats?.[0] ?? null}
-          hasContact={contactVisible}
-          scrollTarget={firstSectionId}
-          preview={preview}
-        />
-        {renderedSections}
-      </main>
-
-      <SiteFooter
         settings={settings}
-        profile={profile}
-        navigation={data.navigation_items}
-        anchors={sectionAnchors}
         socials={data.social_links}
-        onHome
+        resume={data.resume}
+        stats={data.about?.stats ?? []}
+        contactHref={contactHref}
+        projectsHref={projectsHref}
+        exploreTarget={exploreTarget}
+        preview={preview}
       />
-      <BackToTop />
-    </div>
+      <HomePreviews data={data} sections={sectionSeeds} preview={preview} />
+    </PortfolioShell>
   )
 }

@@ -77,7 +77,7 @@ function toFormValues(settings: SiteSettings | null): SettingsFormValues {
     site_name: settings?.site_name ?? 'Portfolio',
     site_logo_url: settings?.site_logo_url ?? '',
     favicon_url: settings?.favicon_url ?? '',
-    primary_color: settings?.primary_color ?? '#7a2e2a',
+    primary_color: settings?.primary_color ?? '#0f6b57',
     default_theme: settings?.default_theme ?? 'light',
     seo_title: settings?.seo_title ?? '',
     seo_description: settings?.seo_description ?? '',
@@ -149,7 +149,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-md border border-border bg-card p-5 sm:p-6"
+      className="rounded-2xl border border-border bg-card p-5 sm:p-6"
     >
       <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
@@ -161,7 +161,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
         <div
           role="tablist"
           aria-label="Website settings sections"
-          className="flex max-w-full shrink-0 flex-wrap gap-1 rounded-md border border-border bg-muted/50 p-1"
+          className="flex max-w-full shrink-0 flex-wrap gap-1 rounded-2xl border border-border bg-muted/50 p-1"
         >
           {TABS.map((tab) => {
             const selected = activeTab === tab.id
@@ -176,13 +176,13 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                 aria-controls={`settings-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-sm px-3.5 text-xs font-semibold transition-colors',
+                  'inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-colors',
                   selected ? 'bg-card text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 <tab.icon className="size-3.5" aria-hidden="true" />
                 {tab.label}
-                {hasError ? <span className="size-1.5 rounded-sm bg-destructive" aria-hidden="true" /> : null}
+                {hasError ? <span className="size-1.5 rounded-xl bg-destructive" aria-hidden="true" /> : null}
               </button>
             )
           })}
@@ -221,8 +221,8 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                     <SelectValue placeholder="Choose a theme" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="light">Light — warm paper canvas (recommended)</SelectItem>
-                    <SelectItem value="dark">Dark — charcoal canvas, aged ivory</SelectItem>
+                    <SelectItem value="light">Light — warm cream canvas, forest ink (recommended)</SelectItem>
+                    <SelectItem value="dark">Dark — deep forest canvas, soft ivory</SelectItem>
                     <SelectItem value="system">System — follow the device</SelectItem>
                   </SelectContent>
                 </Select>
@@ -230,7 +230,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
             />
           </Field>
         </div>
-        <p className="flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+        <p className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
           <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
           <span>
             The default theme is applied only for first-time visitors. Anyone who has already used the theme toggle keeps
@@ -287,7 +287,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
           render={({ field, fieldState }) => {
             const hex = field.value ?? ''
             const valid = isValidHexColor(hex)
-            const previewColor = valid ? hex : '#7a2e2a'
+            const previewColor = valid ? hex : '#0f6b57'
             const foreground = readableForeground(previewColor)
             return (
               <Field
@@ -305,13 +305,13 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                         value={previewColor}
                         onChange={(event) => field.onChange(event.target.value)}
                         aria-label="Pick primary color"
-                        className="h-11 w-14 shrink-0 cursor-pointer rounded-sm border border-input bg-background p-1"
+                        className="h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-input bg-background p-1"
                       />
                       <Input
                         id="settings-primary-color"
                         value={hex}
                         onChange={(event) => field.onChange(event.target.value)}
-                        placeholder="#7a2e2a"
+                        placeholder="#0f6b57"
                         maxLength={7}
                         spellCheck={false}
                         autoComplete="off"
@@ -331,7 +331,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                             aria-label={`Use ${preset.name} (${preset.value})`}
                             aria-pressed={selected}
                             className={cn(
-                              'size-8 rounded-sm border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+                              'size-8 rounded-xl border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
                               selected
                                 ? 'border-foreground ring-2 ring-primary/35 ring-offset-2 ring-offset-card'
                                 : 'border-border',
@@ -343,21 +343,21 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 rounded-sm border border-border bg-background p-4">
+                  <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-background p-4">
                     <span
-                      className="inline-flex h-10 items-center rounded-sm px-5 text-sm font-semibold"
+                      className="inline-flex h-10 items-center rounded-xl px-5 text-sm font-semibold"
                       style={{ backgroundColor: previewColor, color: foreground }}
                     >
                       Primary button
                     </span>
-                    <span className="inline-flex h-10 items-center rounded-sm border border-border bg-card px-5 text-sm font-semibold text-foreground">
+                    <span className="inline-flex h-10 items-center rounded-xl border border-border bg-card px-5 text-sm font-semibold text-foreground">
                       Secondary
                     </span>
                     <span className="text-sm font-semibold" style={{ color: previewColor }}>
                       Accent text
                     </span>
-                    <span className="h-2 w-28 overflow-hidden rounded-sm bg-muted">
-                      <span className="block h-full w-3/4 rounded-sm" style={{ backgroundColor: previewColor }} />
+                    <span className="h-2 w-28 overflow-hidden rounded-xl bg-muted">
+                      <span className="block h-full w-3/4 rounded-xl" style={{ backgroundColor: previewColor }} />
                     </span>
                   </div>
                 </div>
@@ -413,7 +413,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
           )}
         />
 
-        <div className="rounded-sm border border-border bg-background p-4">
+        <div className="rounded-xl border border-border bg-background p-4">
           <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Search &amp; social preview
           </p>
@@ -469,7 +469,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
         <Field label="Location" htmlFor="settings-location" error={errors.location?.message} hint="Optional · city, country">
           <Input id="settings-location" placeholder="Kathmandu, Nepal" {...register('location')} />
         </Field>
-        <p className="flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+        <p className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
           <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
           <span>
             The contact form saves every message directly to your Inbox here — no email service required. Details entered
@@ -505,7 +505,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
             {...register('footer_description')}
           />
         </Field>
-        <p className="flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+        <p className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
           <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
           <span>
             The footer automatically includes the current year, your quick navigation links, social links and a
@@ -584,7 +584,7 @@ function SectionDialog({ section, onClose }: { section: SectionSetting; onClose:
         render={({ field }) => (
           <SwitchField
             label="Visible on the public site"
-            description="Hidden sections are removed from the page and the header navigation."
+            description="Hidden sections are removed from the public site, the home previews and the navigation."
             checked={field.value}
             onCheckedChange={field.onChange}
           />
@@ -661,14 +661,15 @@ function SectionsManager({ sections }: { sections: SectionSetting[] }) {
   const [dialog, setDialog] = useState<SectionSetting | null>(null)
 
   return (
-    <section className="rounded-md border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <div className="mb-5">
         <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
           <Layers className="size-5 text-primary-ink" aria-hidden="true" />
           Page sections
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          Choose which sections appear on the home page, rename their headings and drag to change their order.
+          Choose which sections appear as dedicated pages and preview cards on the home page, rename their headings
+          and drag to change their order.
         </p>
       </div>
 
@@ -690,12 +691,11 @@ function SectionsManager({ sections }: { sections: SectionSetting[] }) {
         />
       )}
 
-      <p className="mt-4 flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
         <span>
-          The hero always stays at the top. A section is skipped automatically when it has no published content, and
-          navigation links (plus the contact buttons) that point to hidden or empty sections are hidden automatically
-          until the section is visible again.
+          The hero always stays at the top of the home page. A section page is skipped automatically when it is hidden
+          or has no published content, and navigation links that point to it are hidden until it is visible again.
         </span>
       </p>
 
@@ -767,8 +767,9 @@ function NavigationDialog({
       <DialogHeader>
         <DialogTitle>{item ? 'Edit navigation link' : 'New navigation link'}</DialogTitle>
         <DialogDescription>
-          Links appear in the header menu and footer quick links on the public site. In-page #section links are
-          hidden automatically while that section is hidden or has no published content.
+          Links appear in the header menu and footer quick links on the public site. A <code>#section</code> link is
+          mapped to that section&apos;s dedicated page (for example <code>#projects</code> → <code>/projects</code>) and
+          is hidden while the section is hidden or has no published content.
         </DialogDescription>
       </DialogHeader>
 
@@ -780,7 +781,7 @@ function NavigationDialog({
           <Input id="nav-href" placeholder="#projects" className="font-mono text-xs" spellCheck={false} {...register('href')} />
         </Field>
       </div>
-      <p className="rounded-sm border border-border bg-muted/50 px-3.5 py-3 font-mono text-[0.68rem] leading-relaxed text-muted-foreground">
+      <p className="rounded-xl border border-border bg-muted/50 px-3.5 py-3 font-mono text-[0.68rem] leading-relaxed text-muted-foreground">
         #section&nbsp;&nbsp;·&nbsp;&nbsp;/projects/my-project&nbsp;&nbsp;·&nbsp;&nbsp;https://example.com&nbsp;&nbsp;·&nbsp;&nbsp;mailto:you@example.com
       </p>
 
@@ -882,7 +883,7 @@ function NavigationManager({ items }: { items: NavigationItem[] }) {
   const nextOrder = items.reduce((max, item) => Math.max(max, item.display_order), 0) + 10
 
   return (
-    <section className="rounded-md border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
@@ -903,7 +904,7 @@ function NavigationManager({ items }: { items: NavigationItem[] }) {
         <EmptyState
           icon={LinkIcon}
           title="No navigation links"
-          description="Add anchors such as #about, #projects or #contact so visitors can jump around the page."
+          description="Add links such as #about, #projects or #contact — each section anchor opens its dedicated page."
           action={
             <Button type="button" size="sm" variant="secondary" onClick={() => setDialog({ item: null })}>
               <Plus className="size-4" aria-hidden="true" />
@@ -921,12 +922,13 @@ function NavigationManager({ items }: { items: NavigationItem[] }) {
         />
       )}
 
-      <p className="mt-4 flex items-start gap-2.5 rounded-sm border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
         <span>
-          Internal targets starting with <code className="font-mono text-foreground">#</code> scroll smoothly on the home
-          page. Use <code className="font-mono text-foreground">https://</code> for external profiles — they open in a new
-          tab.
+          Anchors starting with <code className="font-mono text-foreground">#</code> open the matching section page (for
+          example <code className="font-mono text-foreground">#projects</code> → <code className="font-mono text-foreground">/projects</code>).
+          You can also link directly to <code className="font-mono text-foreground">/projects/my-project</code>, or use{' '}
+          <code className="font-mono text-foreground">https://</code> for external profiles — they open in a new tab.
         </span>
       </p>
 
@@ -976,15 +978,15 @@ export default function SettingsPage() {
 
       {loading ? (
         <div className="grid gap-6">
-          <div className="space-y-4 rounded-md border border-border bg-card p-6">
+          <div className="space-y-4 rounded-2xl border border-border bg-card p-6">
             <Skeleton className="h-7 w-48" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-11 w-full" />
             <Skeleton className="h-28 w-full" />
           </div>
           <div className="grid gap-6 xl:grid-cols-2">
-            <Skeleton className="h-72 w-full rounded-md" />
-            <Skeleton className="h-72 w-full rounded-md" />
+            <Skeleton className="h-72 w-full rounded-2xl" />
+            <Skeleton className="h-72 w-full rounded-2xl" />
           </div>
         </div>
       ) : failed ? (

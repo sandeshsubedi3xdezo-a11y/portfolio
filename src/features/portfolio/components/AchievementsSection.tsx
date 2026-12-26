@@ -23,6 +23,7 @@ interface AchievementsSectionProps {
   index: number
   label: string
   preview?: boolean
+  bare?: boolean
 }
 
 const CATEGORY_ICONS: Record<AchievementCategory, LucideIcon> = {
@@ -45,7 +46,13 @@ const CATEGORY_LABEL_KEYS: Record<AchievementCategory, TranslationKey> = {
   other: 'achievements.other',
 }
 
-export function AchievementsSection({ achievements, index, label, preview = false }: AchievementsSectionProps) {
+export function AchievementsSection({
+  achievements,
+  index,
+  label,
+  preview = false,
+  bare = false,
+}: AchievementsSectionProps) {
   const { t, locale } = useI18n()
 
   const items = useMemo(
@@ -59,7 +66,7 @@ export function AchievementsSection({ achievements, index, label, preview = fals
   if (items.length === 0) return null
 
   return (
-    <SectionShell id="achievements" index={index} label={label} description={t('section.achievements')}>
+    <SectionShell id="achievements" index={index} label={label} description={t('section.achievements')} bare={bare}>
       <div className="grid gap-6 md:grid-cols-2">
         {items.map((item, i) => {
           const CategoryIcon = CATEGORY_ICONS[item.category] ?? Sparkles
@@ -68,12 +75,12 @@ export function AchievementsSection({ achievements, index, label, preview = fals
             <Reveal key={item.id} delay={Math.min(i * 70, 280)} className="h-full">
               <article
                 className={cn(
-                  'flex h-full flex-col overflow-hidden border border-border bg-card transition-colors duration-200 hover:border-foreground/30',
+                  'flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35',
                   preview && !item.is_published && 'border-dashed',
                 )}
               >
                 {item.image_url ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/70 bg-muted">
                     <img
                       src={item.image_url}
                       alt=""
@@ -89,13 +96,13 @@ export function AchievementsSection({ achievements, index, label, preview = fals
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 border border-primary/25 bg-primary/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-primary-ink">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-primary-ink">
                       <CategoryIcon className="size-3.5" aria-hidden="true" />
                       {categoryLabel}
                     </span>
                     <div className="flex items-center gap-2">
                       {preview && !item.is_published ? (
-                        <span className="border border-warning/40 bg-warning/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-warning">
+                        <span className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-warning">
                           Draft
                         </span>
                       ) : null}

@@ -11,13 +11,20 @@ interface SiteFooterProps {
   settings: SiteSettings | null
   profile: Profile | null
   navigation: NavigationItem[]
-  /** Element ids that actually exist on the home page (for #anchor links). */
+  /** Section ids available to navigation for the current visitor. */
   anchors: ReadonlySet<string>
   socials: SocialLink[]
-  onHome: boolean
+  preview?: boolean
 }
 
-export function SiteFooter({ settings, profile, navigation, anchors, socials, onHome }: SiteFooterProps) {
+export function SiteFooter({
+  settings,
+  profile,
+  navigation,
+  anchors,
+  socials,
+  preview = false,
+}: SiteFooterProps) {
   const { t } = useI18n()
   const year = new Date().getFullYear()
   const siteName = settings?.site_name?.trim() || profile?.full_name?.trim() || 'Portfolio'
@@ -26,25 +33,35 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
   const heading = settings?.footer_heading?.trim() || profile?.professional_title?.trim() || t('section.fallback')
   const description = settings?.footer_description?.trim() || ''
   const email = settings?.contact_email?.trim() || ''
+  const homeHref = preview ? '/admin/preview' : '/'
 
   return (
-    <footer className="admin-sidebar border-t border-border">
-      <div className="container-page">
+    <footer className="relative mt-4 overflow-hidden rounded-t-[2.25rem] bg-surface-ink text-surface-ink-foreground sm:mt-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-sun/10 blur-3xl"
+      />
+
+      <div className="container-page relative">
         <div className="grid gap-10 border-b border-white/10 py-14 md:grid-cols-12 md:gap-8 lg:py-16">
           <div className="md:col-span-5">
             <Link
-              to="/"
-              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              to={homeHref}
+              className="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               aria-label={siteName}
             >
               <BrandMark
                 name={siteName}
                 logoUrl={settings?.site_logo_url}
                 textClassName="text-surface-ink-foreground"
-                markClassName="border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
+                markClassName="rounded-xl border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
               />
             </Link>
-            <p className="mt-5 max-w-sm font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-surface-ink-foreground">
+            <p className="mt-5 max-w-sm font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-surface-ink-foreground sm:text-[1.7rem]">
               {heading}
             </p>
             {description ? (
@@ -53,7 +70,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
             {email ? (
               <a
                 href={`mailto:${email}`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-surface-ink-foreground/85 transition-colors hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-surface-ink-foreground/90 transition-colors hover:border-sun/60 hover:text-white"
               >
                 <Mail className="size-4" aria-hidden="true" />
                 {email}
@@ -63,7 +80,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
 
           {nav.length > 0 ? (
             <div className="md:col-span-3 md:col-start-7">
-              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-muted">
+              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-sun">
                 {t('footer.explore')}
               </p>
               <ul className="mt-4 grid gap-2.5">
@@ -71,7 +88,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
                   <li key={item.id}>
                     <NavTarget
                       href={item.href}
-                      onHome={onHome}
+                      preview={preview}
                       className="text-sm text-surface-ink-foreground/70 transition-colors hover:text-white"
                     >
                       {item.label}
@@ -83,7 +100,7 @@ export function SiteFooter({ settings, profile, navigation, anchors, socials, on
           ) : null}
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-muted">
+            <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-sun">
               {t('footer.connect')}
             </p>
             {visibleSocials.length > 0 ? (

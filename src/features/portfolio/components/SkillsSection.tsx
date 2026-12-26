@@ -12,6 +12,7 @@ interface SkillsSectionProps {
   index: number
   label: string
   preview?: boolean
+  bare?: boolean
 }
 
 interface SkillGroup {
@@ -26,12 +27,12 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
   return (
     <div
       className={cn(
-        'flex h-full flex-col border border-border bg-card p-4 transition-colors duration-200 hover:border-foreground/30',
+        'flex h-full flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40',
         preview && !skill.is_visible && 'border-dashed opacity-70',
       )}
     >
       <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden border border-border bg-background text-primary-ink">
+        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
           {skill.icon_url ? (
             <img src={skill.icon_url} alt="" className="size-full object-cover" loading="lazy" decoding="async" />
           ) : (
@@ -51,14 +52,14 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
           )}
         </div>
         {preview && !skill.is_visible ? (
-          <span className="border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-warning">
+          <span className="rounded-full border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-warning">
             Hidden
           </span>
         ) : null}
       </div>
       {skill.proficiency !== null ? (
         <div
-          className="mt-3.5 h-1 w-full overflow-hidden bg-muted"
+          className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-muted"
           role="progressbar"
           aria-label={`${skill.name} proficiency`}
           aria-valuemin={0}
@@ -66,7 +67,7 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
           aria-valuenow={skill.proficiency}
         >
           <div
-            className="h-full bg-primary transition-[width] duration-700"
+            className="h-full rounded-full bg-primary transition-[width] duration-700"
             style={{ width: `${Math.max(3, Math.min(100, skill.proficiency))}%` }}
           />
         </div>
@@ -75,7 +76,14 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
   )
 }
 
-export function SkillsSection({ categories, skills, index, label, preview = false }: SkillsSectionProps) {
+export function SkillsSection({
+  categories,
+  skills,
+  index,
+  label,
+  preview = false,
+  bare = false,
+}: SkillsSectionProps) {
   const { t } = useI18n()
   const groups = useMemo<SkillGroup[]>(() => {
     const visibleCategories = categories
@@ -112,6 +120,14 @@ export function SkillsSection({ categories, skills, index, label, preview = fals
   const validActive = active === 'all' || groups.some((g) => g.key === active) ? active : 'all'
   if (groups.length === 0) return null
 
+  const tabClass = (selected: boolean) =>
+    cn(
+      'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+      selected
+        ? 'border-primary bg-primary text-primary-foreground shadow-glow'
+        : 'border-border/70 bg-card/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+    )
+
   return (
     <SectionShell
       id="skills"
@@ -119,24 +135,20 @@ export function SkillsSection({ categories, skills, index, label, preview = fals
       label={label}
       description={t('section.skills')}
       className="bg-muted/30"
+      bare={bare}
     >
       {groups.length > 1 ? (
         <Reveal>
-          <div className="-mt-2 mb-9 flex flex-wrap gap-x-6 gap-y-1 border-b border-border" role="tablist" aria-label="Skill categories">
+          <div className="-mt-1 mb-9 flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
             <button
               type="button"
               role="tab"
               aria-selected={validActive === 'all'}
               onClick={() => setActive('all')}
-              className={cn(
-                '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
-                validActive === 'all'
-                  ? 'border-primary text-foreground'
-                  : 'border-transparent text-muted-foreground hover:text-foreground',
-              )}
+              className={tabClass(validActive === 'all')}
             >
               {t('skills.all')}
-              <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">
+              <span className="font-mono text-[0.68rem] opacity-70">
                 {skills.filter((s) => preview || s.is_visible).length}
               </span>
             </button>
@@ -147,17 +159,10 @@ export function SkillsSection({ categories, skills, index, label, preview = fals
                 role="tab"
                 aria-selected={validActive === group.key}
                 onClick={() => setActive(group.key)}
-                className={cn(
-                  '-mb-px border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-semibold transition-colors',
-                  validActive === group.key
-                    ? 'border-primary text-foreground'
-                    : 'border-transparent text-muted-foreground hover:text-foreground',
-                )}
+                className={tabClass(validActive === group.key)}
               >
                 {group.name}
-                <span className="ml-1.5 font-mono text-[0.68rem] opacity-60">
-                  {group.items.length}
-                </span>
+                <span className="font-mono text-[0.68rem] opacity-70">{group.items.length}</span>
               </button>
             ))}
           </div>
@@ -179,7 +184,7 @@ export function SkillsSection({ categories, skills, index, label, preview = fals
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {group.items.map((skill, i) => (
-                <Reveal key={skill.id} delay={Math.min(i * 35, 210)}>
+                <Reveal key={skill.id} delay={Math.min(i * 35, 210)} className="h-full">
                   <SkillCard skill={skill} preview={preview} />
                 </Reveal>
               ))}

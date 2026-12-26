@@ -68,7 +68,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10 text-foreground sm:px-6">
-      <div className="w-full max-w-4xl overflow-hidden rounded-md border border-border bg-card shadow-lift">
+      <div className="w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-lift">
         <div className="grid lg:grid-cols-[1.05fr_1fr]">
           <div className="admin-sidebar relative hidden flex-col justify-between overflow-hidden p-8 lg:flex">
             <div>

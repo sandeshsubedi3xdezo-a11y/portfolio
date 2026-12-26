@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary'
@@ -9,10 +9,12 @@ import { AuthProvider } from '@/features/auth/AuthProvider'
 import { RequireAdmin } from '@/features/auth/guards'
 import { ThemeProvider, useTheme } from '@/features/theme/ThemeProvider'
 import { I18nProvider } from '@/i18n/I18nProvider'
+import { SECTION_PAGE_KEYS, SECTION_PAGE_ROUTES } from '@/features/portfolio/sections'
 import { env } from '@/lib/env'
 
 /* Public pages ------------------------------------------------------------- */
 const HomePage = lazy(() => import('@/pages/HomePage'))
+const SectionPage = lazy(() => import('@/pages/SectionPage'))
 const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetailPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
@@ -20,6 +22,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'))
 const AdminLayout = lazy(() => import('@/features/admin/AdminLayout'))
 const AdminPreviewPage = lazy(() => import('@/pages/admin/AdminPreviewPage'))
+const AdminSectionPreviewPage = lazy(() => import('@/pages/admin/AdminSectionPreviewPage'))
 const AdminProjectPreviewPage = lazy(() => import('@/pages/admin/AdminProjectPreviewPage'))
 const OverviewPage = lazy(() => import('@/pages/admin/OverviewPage'))
 const HeroPage = lazy(() => import('@/pages/admin/HeroPage'))
@@ -73,11 +76,25 @@ function RouteFallback() {
   )
 }
 
+/** Resets scroll position on route changes (hash targets are handled by pages). */
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, hash])
+  return null
+}
+
 function AppRoutes() {
   return (
     <Suspense fallback={<RouteFallback />}>
+      <ScrollManager />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {SECTION_PAGE_KEYS.map((key) => (
+          <Route key={key} path={SECTION_PAGE_ROUTES[key]} element={<SectionPage sectionKey={key} />} />
+        ))}
         <Route path="/projects/:slug" element={<ProjectDetailPage />} />
 
         <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -86,6 +103,7 @@ function AppRoutes() {
         <Route element={<RequireAdmin />}>
           <Route path="/admin/preview" element={<AdminPreviewPage />} />
           <Route path="/admin/preview/projects/:slug" element={<AdminProjectPreviewPage />} />
+          <Route path="/admin/preview/:section" element={<AdminSectionPreviewPage />} />
 
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<OverviewPage />} />

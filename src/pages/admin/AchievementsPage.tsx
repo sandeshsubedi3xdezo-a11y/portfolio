@@ -204,7 +204,7 @@ function AchievementRow({ item, onEdit }: { item: Achievement; onEdit: () => voi
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <div className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-muted text-muted-foreground sm:w-32">
+      <div className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted text-muted-foreground sm:w-32">
         {showImage ? (
           <img
             src={item.image_url!}
@@ -221,7 +221,7 @@ function AchievementRow({ item, onEdit }: { item: Achievement; onEdit: () => voi
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
-          <span className="rounded-sm border border-primary/25 bg-primary/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-ink">
+          <span className="rounded-xl border border-primary/25 bg-primary/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-ink">
             {CATEGORY_LABELS[item.category]}
           </span>
           <StatusPill published={item.is_published} />

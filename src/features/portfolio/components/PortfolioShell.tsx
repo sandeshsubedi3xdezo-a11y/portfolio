@@ -1,0 +1,57 @@
+import type { ReactNode } from 'react'
+import { SiteHeader } from './SiteHeader'
+import { SiteFooter } from './SiteFooter'
+import { BackToTop } from './BackToTop'
+import type { NavigationItem, Profile, SiteSettings, SocialLink } from '@/types/portfolio'
+
+interface PortfolioShellProps {
+  settings: SiteSettings | null
+  profile: Profile | null
+  navigation: NavigationItem[]
+  anchors: ReadonlySet<string>
+  socials: SocialLink[]
+  preview?: boolean
+  children: ReactNode
+}
+
+/** Shared chrome (skip link, header, footer, back-to-top) for every public page. */
+export function PortfolioShell({
+  settings,
+  profile,
+  navigation,
+  anchors,
+  socials,
+  preview = false,
+  children,
+}: PortfolioShellProps) {
+  return (
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-solid focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-solid-foreground"
+      >
+        Skip to content
+      </a>
+
+      <SiteHeader
+        settings={settings}
+        profile={profile}
+        navigation={navigation}
+        anchors={anchors}
+        preview={preview}
+      />
+
+      <main id="main-content">{children}</main>
+
+      <SiteFooter
+        settings={settings}
+        profile={profile}
+        navigation={navigation}
+        anchors={anchors}
+        socials={socials}
+        preview={preview}
+      />
+      <BackToTop />
+    </div>
+  )
+}

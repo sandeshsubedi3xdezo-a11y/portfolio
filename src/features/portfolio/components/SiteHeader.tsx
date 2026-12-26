@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Languages, Menu, Moon, Sun } from 'lucide-react'
 import { useI18n } from '@/i18n/I18nProvider'
 import { useTheme } from '@/features/theme/ThemeProvider'
@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { BrandMark } from '@/components/shared/States'
-import { filterNavigation } from '../sections'
+import { filterNavigation, isNavigationActive } from '../sections'
 import { NavTarget } from './NavTarget'
 import type { NavigationItem, Profile, SiteSettings } from '@/types/portfolio'
 
@@ -15,15 +15,21 @@ interface SiteHeaderProps {
   settings: SiteSettings | null
   profile: Profile | null
   navigation: NavigationItem[]
-  /** Element ids that actually exist on the home page (for #anchor links). */
+  /** Section ids available to navigation for the current visitor. */
   anchors: ReadonlySet<string>
-  /** True on the single-page portfolio where #anchors exist in the document. */
-  onHome: boolean
+  preview?: boolean
 }
 
-export function SiteHeader({ settings, profile, navigation, anchors, onHome }: SiteHeaderProps) {
+export function SiteHeader({
+  settings,
+  profile,
+  navigation,
+  anchors,
+  preview = false,
+}: SiteHeaderProps) {
   const { t, language, toggleLanguage } = useI18n()
   const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
   const [scrolled, setScrolled] = useState(() => typeof window !== 'undefined' && window.scrollY > 12)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -35,38 +41,50 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
 
   const nav = filterNavigation(navigation, anchors)
   const hasContact = anchors.has('contact')
-  const showMenu = nav.length > 0 || hasContact
+  const email = settings?.contact_email?.trim() || ''
+  const contactHref = hasContact ? '/contact' : email ? `mailto:${email}` : null
+  const showMenu = nav.length > 0 || Boolean(contactHref)
   const siteName = settings?.site_name?.trim() || profile?.full_name?.trim() || 'Portfolio'
   const themeLabel = theme === 'dark' ? t('nav.themeLight') : t('nav.themeDark')
+  const homeHref = preview ? '/admin/preview' : '/'
+  const active = (href: string) => isNavigationActive(href, location.pathname, preview)
 
-  const brand = <BrandMark name={siteName} logoUrl={settings?.site_logo_url} textClassName="max-w-[11rem] sm:max-w-none" />
+  const brand = (
+    <BrandMark
+      name={siteName}
+      logoUrl={settings?.site_logo_url}
+      textClassName="max-w-[9.5rem] sm:max-w-[13rem]"
+    />
+  )
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b transition-shadow duration-200',
-        scrolled ? 'border-border bg-background shadow-[0_6px_18px_-18px_rgba(0,0,0,0.55)]' : 'border-border/70 bg-background',
+        'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-shadow duration-200',
+        scrolled
+          ? 'border-border/80 bg-background/90 shadow-[0_10px_30px_-24px_rgba(10,25,20,0.55)]'
+          : 'border-transparent bg-background/80',
       )}
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
-        {onHome ? (
-          <a href="#home" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
-            {brand}
-          </a>
-        ) : (
-          <Link to="/" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60" aria-label={siteName}>
-            {brand}
-          </Link>
-        )}
+        <Link
+          to={homeHref}
+          className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          aria-label={siteName}
+        >
+          {brand}
+        </Link>
 
         {nav.length > 0 ? (
-          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-1 lg:flex">
             {nav.map((item) => (
               <NavTarget
                 key={item.id}
                 href={item.href}
-                onHome={onHome}
-                className="border-b border-transparent py-1 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                preview={preview}
+                active={active(item.href)}
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                activeClassName="bg-primary/10 text-primary-ink hover:bg-primary/10 hover:text-primary-ink"
               >
                 {item.label}
               </NavTarget>
@@ -74,35 +92,42 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
           </nav>
         ) : null}
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={toggleLanguage}
             aria-label={t('nav.switchLanguage')}
             title={t('nav.switchLanguage')}
-            className="h-9 gap-1.5 px-2.5"
+            className="h-9 gap-1.5 border-border/80 bg-card/70 px-2.5 shadow-none"
           >
             <Languages className="size-4" aria-hidden="true" />
-            <span className="font-mono text-[0.7rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
+            <span className="font-mono text-[0.68rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
           </Button>
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             size="icon"
             onClick={toggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="size-9"
+            className="size-9 border-border/80 bg-card/70 shadow-none hover:rotate-12"
           >
-            {theme === 'dark' ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+            {theme === 'dark' ? (
+              <Sun className="size-4" aria-hidden="true" />
+            ) : (
+              <Moon className="size-4" aria-hidden="true" />
+            )}
           </Button>
-          {hasContact ? (
+          {contactHref ? (
             <NavTarget
-              href="#contact"
-              onHome={onHome}
-              className={cn(buttonVariants({ size: 'sm' }), 'ml-1 hidden h-10 px-5 sm:inline-flex')}
+              href={contactHref}
+              preview={preview}
+              className={cn(
+                buttonVariants({ size: 'sm' }),
+                'ml-1 hidden h-10 bg-solid px-5 text-solid-foreground shadow-none hover:bg-solid/90 sm:inline-flex',
+              )}
             >
               {t('nav.letsTalk')}
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -111,9 +136,9 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
           {showMenu ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="secondary"
               size="icon"
-              className="size-9 lg:hidden"
+              className="size-9 border-border/80 bg-card/70 shadow-none lg:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label={t('nav.openMenu')}
             >
@@ -132,14 +157,16 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
 
           <div className="flex-1 overflow-y-auto px-6 py-4">
             {nav.length > 0 ? (
-              <nav aria-label="Mobile" className="grid">
+              <nav aria-label="Mobile" className="grid gap-1">
                 {nav.map((item) => (
                   <NavTarget
                     key={item.id}
                     href={item.href}
-                    onHome={onHome}
+                    preview={preview}
+                    active={active(item.href)}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-border py-3.5 font-display text-xl font-bold tracking-tight text-foreground transition-colors hover:text-primary-ink"
+                    className="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-xl font-bold tracking-tight text-foreground transition-colors hover:bg-accent"
+                    activeClassName="bg-primary/10 text-primary-ink"
                   >
                     {item.label}
                     <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -150,12 +177,15 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
           </div>
 
           <div className="grid gap-3 border-t border-border p-6">
-            {hasContact ? (
+            {contactHref ? (
               <NavTarget
-                href="#contact"
-                onHome={onHome}
+                href={contactHref}
+                preview={preview}
                 onClick={() => setMenuOpen(false)}
-                className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
+                className={cn(
+                  buttonVariants({ size: 'lg' }),
+                  'w-full bg-solid text-solid-foreground shadow-none hover:bg-solid/90',
+                )}
               >
                 {t('nav.letsTalk')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -167,7 +197,11 @@ export function SiteHeader({ settings, profile, navigation, anchors, onHome }: S
                 {t('nav.switchLanguage')}
               </Button>
               <Button type="button" variant="secondary" size="sm" onClick={toggleTheme} className="h-10">
-                {theme === 'dark' ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
+                {theme === 'dark' ? (
+                  <Sun className="size-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="size-4" aria-hidden="true" />
+                )}
                 {theme === 'dark' ? t('nav.themeLight') : t('nav.themeDark')}
               </Button>
             </div>

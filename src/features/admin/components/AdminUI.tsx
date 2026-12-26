@@ -159,7 +159,7 @@ export function AdminCard({
   actions?: ReactNode
 }) {
   return (
-    <section className={cn('rounded-md border border-border bg-card p-5 sm:p-6', className)}>
+    <section className={cn('rounded-2xl border border-border bg-card p-5 sm:p-6', className)}>
       {title || actions ? (
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
@@ -180,13 +180,13 @@ export function AdminListSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div className="grid gap-3" aria-hidden="true">
       {Array.from({ length: rows }).map((_, index) => (
-        <div key={index} className="flex items-center gap-4 rounded-md border border-border bg-card p-4">
-          <Skeleton className="size-14 shrink-0 rounded-sm" />
+        <div key={index} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
+          <Skeleton className="size-14 shrink-0 rounded-xl" />
           <div className="flex-1 space-y-2">
             <Skeleton className="h-4 w-2/5" />
             <Skeleton className="h-3 w-3/4" />
           </div>
-          <Skeleton className="h-6 w-16 rounded-sm" />
+          <Skeleton className="h-6 w-16 rounded-xl" />
         </div>
       ))}
     </div>
@@ -205,7 +205,7 @@ export function AdminErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center rounded-md border border-destructive/25 bg-destructive/5 px-6 py-10 text-center"
+      className="flex flex-col items-center rounded-2xl border border-destructive/25 bg-destructive/5 px-6 py-10 text-center"
     >
       <div className="mb-3 flex size-11 items-center justify-center border border-destructive/25 bg-destructive/10 text-destructive">
         <AlertTriangle className="size-5" aria-hidden="true" />
@@ -257,7 +257,7 @@ export function IconField({
         placeholder={placeholder}
         autoComplete="off"
         spellCheck={false}
-        className="flex h-10 w-full min-w-0 rounded-sm border border-input bg-card px-3 py-2 font-mono text-sm text-foreground shadow-xs outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/65 hover:border-foreground/35 focus-visible:border-primary-ink/60 focus-visible:ring-2 focus-visible:ring-ring/20 aria-invalid:border-destructive"
+        className="flex h-10 w-full min-w-0 rounded-xl border border-input bg-card px-3 py-2 font-mono text-sm text-foreground shadow-xs outline-none transition-colors placeholder:font-sans placeholder:text-muted-foreground/65 hover:border-foreground/35 focus-visible:border-primary-ink/60 focus-visible:ring-2 focus-visible:ring-ring/20 aria-invalid:border-destructive"
       />
       <datalist id={listId}>
         {options.map((name) => (
