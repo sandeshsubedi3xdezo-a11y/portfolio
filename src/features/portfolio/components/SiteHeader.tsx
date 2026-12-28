@@ -19,7 +19,7 @@ interface SiteHeaderProps {
   navigation: NavigationItem[]
   /** Section ids available to navigation for the current visitor. */
   anchors: ReadonlySet<string>
-  /** Full portfolio payload used by the client-side CV generator. */
+  /** Full portfolio payload used to generate the live CV PDF. */
   data?: PortfolioData | null
   preview?: boolean
 }
@@ -65,28 +65,31 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200',
-        scrolled ? 'border-border bg-background/92' : 'border-transparent bg-background/75',
+        'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-shadow duration-200',
+        scrolled
+          ? 'border-border/80 bg-background/90 shadow-[0_10px_30px_-24px_rgba(10,25,20,0.55)]'
+          : 'border-transparent bg-background/80',
       )}
     >
-      <div className="container-page flex h-[4.25rem] items-center justify-between gap-3">
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
         <Link
           to={homeHref}
-          className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
           aria-label={siteName}
         >
           {brand}
         </Link>
 
         {nav.length > 0 ? (
-          <nav aria-label="Primary" className="hidden min-w-0 items-center gap-0.5 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-1 lg:flex">
             {nav.map((item) => (
               <NavTarget
                 key={item.id}
                 href={item.href}
                 preview={preview}
                 active={active(item.href)}
-                className="relative whitespace-nowrap px-2.5 py-2 text-[0.84rem] font-medium text-muted-foreground transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:scale-x-100 xl:px-3"
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                activeClassName="bg-primary/10 text-primary-ink hover:bg-primary/10 hover:text-primary-ink"
               >
                 {item.label}
               </NavTarget>
@@ -94,28 +97,27 @@ export function SiteHeader({
           </nav>
         ) : null}
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-1.5">
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={toggleLanguage}
             aria-label={t('nav.switchLanguage')}
             title={t('nav.switchLanguage')}
-            className="h-9 gap-1.5 px-2 text-foreground/80"
+            className="h-9 gap-1.5 border-border/80 bg-card/70 px-2.5 shadow-none"
           >
             <Languages className="size-4" aria-hidden="true" />
-            <span className="font-mono text-[0.66rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
+            <span className="font-mono text-[0.68rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
           </Button>
-          <AccentMenu defaultColor={settings?.primary_color} />
           <Button
             type="button"
-            variant="ghost"
+            variant="secondary"
             size="icon"
             onClick={toggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="size-9 text-foreground/80"
+            className="size-9 border-border/80 bg-card/70 shadow-none hover:rotate-12"
           >
             {theme === 'dark' ? (
               <Sun className="size-4" aria-hidden="true" />
@@ -123,6 +125,7 @@ export function SiteHeader({
               <Moon className="size-4" aria-hidden="true" />
             )}
           </Button>
+          <AccentMenu defaultColor={settings?.primary_color} />
           <DownloadCvButton
             data={data}
             preview={preview}
@@ -130,7 +133,7 @@ export function SiteHeader({
             accessibleLabel={t('nav.downloadCv')}
             variant="secondary"
             size="sm"
-            className="hidden h-9 border-border/80 bg-card/70 px-3 shadow-none sm:inline-flex"
+            className="hidden h-9 gap-1.5 border-border/80 bg-card/70 px-2.5 shadow-none sm:inline-flex"
           />
           {contactHref ? (
             <NavTarget
@@ -138,7 +141,7 @@ export function SiteHeader({
               preview={preview}
               className={cn(
                 buttonVariants({ size: 'sm' }),
-                'ml-0.5 hidden h-9 bg-solid px-4 text-solid-foreground shadow-none hover:bg-solid/90 sm:inline-flex',
+                'ml-1 hidden h-10 bg-solid px-5 text-solid-foreground shadow-none hover:bg-solid/90 sm:inline-flex',
               )}
             >
               {t('nav.letsTalk')}
@@ -148,9 +151,9 @@ export function SiteHeader({
           {showMenu ? (
             <Button
               type="button"
-              variant="ghost"
+              variant="secondary"
               size="icon"
-              className="size-9 text-foreground/80 lg:hidden"
+              className="size-9 border-border/80 bg-card/70 shadow-none lg:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label={t('nav.openMenu')}
             >
@@ -163,13 +166,13 @@ export function SiteHeader({
       <Sheet open={showMenu && menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="right" className="flex flex-col gap-0 p-0">
           <div className="border-b border-border px-6 pb-5 pt-6">
-            <SheetTitle className="font-display text-2xl font-normal tracking-tight">{siteName}</SheetTitle>
+            <SheetTitle className="font-display text-xl font-bold tracking-tight">{siteName}</SheetTitle>
             <SheetDescription className="mt-1 text-xs text-muted-foreground">{t('nav.menu')}</SheetDescription>
           </div>
 
           <div className="flex-1 overflow-y-auto px-6 py-4">
             {nav.length > 0 ? (
-              <nav aria-label="Mobile" className="grid">
+              <nav aria-label="Mobile" className="grid gap-1">
                 {nav.map((item) => (
                   <NavTarget
                     key={item.id}
@@ -177,8 +180,8 @@ export function SiteHeader({
                     preview={preview}
                     active={active(item.href)}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-border/70 py-3.5 font-display text-2xl font-normal tracking-tight text-foreground transition-colors hover:text-primary-ink"
-                    activeClassName="text-primary-ink"
+                    className="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-xl font-bold tracking-tight text-foreground transition-colors hover:bg-accent"
+                    activeClassName="bg-primary/10 text-primary-ink"
                   >
                     {item.label}
                     <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -186,18 +189,12 @@ export function SiteHeader({
                 ))}
               </nav>
             ) : null}
-
-            <AccentPicker defaultColor={settings?.primary_color} className="mt-7" />
           </div>
 
-          <div className="grid gap-2.5 border-t border-border p-6">
-            <DownloadCvButton
-              data={data}
-              preview={preview}
-              variant="secondary"
-              size="lg"
-              className="w-full"
-            />
+          <div className="grid gap-3 border-t border-border p-6">
+            {data?.profile ? (
+              <DownloadCvButton data={data} preview={preview} size="lg" className="w-full" />
+            ) : null}
             {contactHref ? (
               <NavTarget
                 href={contactHref}
@@ -212,12 +209,12 @@ export function SiteHeader({
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </NavTarget>
             ) : null}
-            <div className="mt-1 grid grid-cols-2 gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={toggleLanguage} className="h-10">
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant="secondary" size="sm" onClick={toggleLanguage} className="h-10">
                 <Languages className="size-4" aria-hidden="true" />
                 {t('nav.switchLanguage')}
               </Button>
-              <Button type="button" variant="ghost" size="sm" onClick={toggleTheme} className="h-10">
+              <Button type="button" variant="secondary" size="sm" onClick={toggleTheme} className="h-10">
                 {theme === 'dark' ? (
                   <Sun className="size-4" aria-hidden="true" />
                 ) : (
@@ -225,6 +222,9 @@ export function SiteHeader({
                 )}
                 {theme === 'dark' ? t('nav.themeLight') : t('nav.themeDark')}
               </Button>
+            </div>
+            <div className="border-t border-border pt-4">
+              <AccentPicker defaultColor={settings?.primary_color} />
             </div>
           </div>
         </SheetContent>

@@ -205,8 +205,8 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
                   error={errors.portrait_style?.message}
                   hint={
                     field.value === 'cutout'
-                      ? 'Shown freestanding on the hero stage. Transparent PNG/WebP with the subject looking into the page works best.'
-                      : 'Shown in a clean editorial frame with object-cover cropping.'
+                      ? 'Shown freestanding in the hero portrait area. Transparent PNG/WebP works best; opaque images fall back to the round portrait.'
+                      : 'Shown in the round hero portrait with object-cover cropping.'
                   }
                 >
                   <Select value={field.value} onValueChange={field.onChange}>
@@ -214,8 +214,8 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
                       <SelectValue placeholder="Choose a portrait style" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="photo">Standard photo — framed portrait</SelectItem>
-                      <SelectItem value="cutout">Cutout — transparent PNG on an open stage</SelectItem>
+                      <SelectItem value="photo">Standard photo — round portrait</SelectItem>
+                      <SelectItem value="cutout">Cutout — transparent PNG/WebP in the hero portrait area</SelectItem>
                     </SelectContent>
                   </Select>
                 </Field>

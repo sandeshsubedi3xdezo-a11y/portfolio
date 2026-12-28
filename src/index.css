@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-background: var(--background);
@@ -23,6 +23,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-ink: var(--primary-ink);
+  --color-sun: var(--sun);
   --color-ink: var(--ink);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -43,10 +44,10 @@
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
 
-  --shadow-soft: 0 1px 2px rgb(26 25 23 / 0.04), 0 12px 32px -26px rgb(26 25 23 / 0.28);
-  --shadow-lift: 0 28px 64px -36px rgb(26 25 23 / 0.4);
-  --shadow-glow: 0 12px 26px -18px rgb(26 25 23 / 0.35);
-  --shadow-xs: 0 1px 2px rgb(26 25 23 / 0.05);
+  --shadow-soft: 0 1px 2px rgb(18 33 28 / 0.04), 0 10px 28px -22px rgb(18 33 28 / 0.25);
+  --shadow-lift: 0 30px 70px -36px rgb(18 33 28 / 0.4);
+  --shadow-glow: 0 14px 34px -16px rgb(15 107 87 / 0.45);
+  --shadow-xs: 0 1px 2px rgb(18 33 28 / 0.05);
 
   --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.35s ease-out both;
@@ -95,69 +96,71 @@
 }
 
 /*
- * Editorial palette: warm paper canvas, warm near-black ink and a brick accent.
- * Dark mode mirrors the warmth with charcoal and soft ivory. Accent colors are
- * applied at runtime from the administrator settings or a visitor's choice.
+ * Jade & cream palette: warm paper canvas, deep green-black ink, a jade brand
+ * accent and sunny yellow highlights. Dark mode mirrors the same warmth with
+ * deep forest charcoal and soft ivory.
  */
 :root {
-  --background: #f5f2ec;
-  --foreground: #1a1917;
-  --card: #fbf9f5;
-  --card-foreground: #1a1917;
+  --background: #f7f3ea;
+  --foreground: #17211d;
+  --card: #fdfbf6;
+  --card-foreground: #17211d;
   --popover: #fffdf9;
-  --popover-foreground: #1a1917;
-  --muted: #ebe6dc;
-  --muted-foreground: #5e5951;
-  --accent: #e8e2d6;
-  --accent-foreground: #1a1917;
-  --border: #dcd5c8;
-  --input: #c8c0b2;
-  --ring: color-mix(in oklab, var(--primary) 70%, transparent);
-  --primary: #b4432f;
+  --popover-foreground: #17211d;
+  --muted: #ece6d8;
+  --muted-foreground: #55605a;
+  --accent: #e9e2d2;
+  --accent-foreground: #17211d;
+  --border: #ded6c5;
+  --input: #c9bfab;
+  --ring: color-mix(in oklab, var(--primary) 78%, transparent);
+  --primary: #0f6b57;
   --primary-foreground: #ffffff;
-  --primary-ink: color-mix(in oklab, var(--primary), #2a0c07 24%);
-  --ink: #1a1917;
+  --primary-ink: color-mix(in oklab, var(--primary), #07130f 22%);
+  --sun: #f5c84b;
+  --ink: #12211c;
   --destructive: #b3261e;
   --destructive-foreground: #fff8f5;
-  --success: #3a7654;
-  --warning: #946017;
-  --surface-ink: #1a1917;
-  --surface-ink-foreground: #f5f2ec;
-  --surface-ink-muted: #a8a298;
-  --surface-ink-accent: #d9a58f;
-  --solid: #1a1917;
-  --solid-foreground: #f5f2ec;
+  --success: #2f7a4f;
+  --warning: #966014;
+  --surface-ink: #12211c;
+  --surface-ink-foreground: #f7f3ea;
+  --surface-ink-muted: #a9b6ae;
+  --surface-ink-accent: #f5c84b;
+  --solid: #12211c;
+  --solid-foreground: #f7f3ea;
   color-scheme: light;
 }
 
 .dark {
-  --background: #121210;
-  --foreground: #f1eee7;
-  --card: #181714;
-  --card-foreground: #f1eee7;
-  --popover: #1d1b18;
-  --popover-foreground: #f1eee7;
-  --muted: #201e1a;
-  --muted-foreground: #a9a399;
-  --accent: #27241f;
-  --accent-foreground: #f1eee7;
-  --border: #2e2a24;
-  --input: #423c33;
-  --ring: color-mix(in oklab, var(--primary) 55%, #ffffff);
-  --primary: #c9583f;
+  --background: #0f1512;
+  --foreground: #f1efe6;
+  --card: #151d19;
+  --card-foreground: #f1efe6;
+  --popover: #19231e;
+  --popover-foreground: #f1efe6;
+  --muted: #1c2722;
+  --muted-foreground: #a6b3ab;
+  --accent: #223029;
+  --accent-foreground: #f1efe6;
+  --border: #2a3a33;
+  --input: #3a4d44;
+  --ring: color-mix(in oklab, var(--primary) 45%, #ffffff);
+  --primary: #0f6b57;
   --primary-foreground: #ffffff;
-  --primary-ink: color-mix(in oklab, var(--primary), #ffffff 45%);
-  --ink: #0c0b0a;
+  --primary-ink: color-mix(in oklab, var(--primary), #ffffff 60%);
+  --sun: #f5c84b;
+  --ink: #0a100d;
   --destructive: #f07f74;
   --destructive-foreground: #1a0907;
-  --success: #82c49d;
-  --warning: #e0ac66;
-  --surface-ink: #0c0b0a;
-  --surface-ink-foreground: #f1eee7;
-  --surface-ink-muted: #9f998f;
-  --surface-ink-accent: #d9a58f;
-  --solid: #f1eee7;
-  --solid-foreground: #121210;
+  --success: #7fce9d;
+  --warning: #e5aa5f;
+  --surface-ink: #0a110e;
+  --surface-ink-foreground: #f1efe6;
+  --surface-ink-muted: #9fada5;
+  --surface-ink-accent: #f5c84b;
+  --solid: #f1efe6;
+  --solid-foreground: #0f1512;
   color-scheme: dark;
 }
 
@@ -178,22 +181,15 @@
     @apply bg-background font-sans text-foreground antialiased;
     min-height: 100vh;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "ss01" on, "cv11" on;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 24%, transparent);
+    background: color-mix(in oklab, var(--sun) 55%, transparent);
     color: var(--foreground);
   }
 
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
-  }
-
-  /* Instrument Serif ships a single weight — avoid faux-bold synthesis. */
-  .font-display {
-    font-synthesis-weight: none;
-    letter-spacing: -0.012em;
   }
 
   button, a, input, select, textarea, [role="button"] {
@@ -217,22 +213,29 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 80rem;
+    max-width: 78rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4.2vw, 3rem);
+    padding-inline: clamp(1.25rem, 4.5vw, 2.75rem);
   }
 
   .section-pad {
-    padding-block: clamp(4rem, 8.5vw, 7rem);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
   }
 
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.17em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--primary-ink);
+  }
+
+  .paper-frame {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 0.5rem;
+    border-radius: var(--radius-2xl);
   }
 
   .reveal {
@@ -271,17 +274,17 @@
 
   .rich-text li {
     position: relative;
-    padding-left: 1.3rem;
+    padding-left: 1.35rem;
   }
 
   .rich-text li::before {
     content: "";
     position: absolute;
-    left: 0.1rem;
-    top: 0.78em;
-    width: 0.34rem;
-    height: 0.34rem;
-    border-radius: 1px;
+    left: 0.15rem;
+    top: 0.68em;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 999px;
     background: var(--primary);
   }
 
@@ -295,20 +298,26 @@
     color: var(--surface-ink-foreground);
   }
 
-  /* Freestanding stage for transparent cutout portraits. */
-  .hero-stage {
+  .hero-wash {
     background:
-      radial-gradient(62% 50% at 50% 36%, color-mix(in oklab, var(--primary) 15%, transparent), transparent 72%),
-      linear-gradient(to bottom, transparent 84%, color-mix(in oklab, var(--foreground) 6%, transparent));
+      radial-gradient(42rem 30rem at 88% -8%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+      radial-gradient(30rem 24rem at 4% 24%, color-mix(in oklab, var(--sun) 22%, transparent), transparent 72%);
   }
 
-  .hero-stage::after {
-    content: "";
-    position: absolute;
-    inset-inline: 10%;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, color-mix(in oklab, var(--foreground) 28%, transparent), transparent);
+  .hero-grid-lines {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
+    background-size: 4.5rem 4.5rem;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 78%);
+  }
+
+  .portrait-mask {
+    border-radius: 46% 54% 43% 57% / 52% 46% 54% 48%;
+  }
+
+  .portrait-mask-alt {
+    border-radius: 52% 48% 58% 42% / 44% 56% 44% 56%;
   }
 
   .skeleton-shimmer {

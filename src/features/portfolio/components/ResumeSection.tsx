@@ -49,7 +49,7 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="eyebrow">{t('home.resumeEyebrow')}</p>
-              <h3 className="mt-4 max-w-xl font-display text-[clamp(2rem,4vw,2.9rem)] font-normal leading-[1.05] tracking-[-0.02em] text-foreground">
+              <h3 className="mt-4 max-w-xl font-display text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground">
                 {t('resume.generatedTitle')}
               </h3>
               <p className="mt-4 max-w-xl text-[0.97rem] leading-relaxed text-muted-foreground">
@@ -92,7 +92,7 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                   className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-lg border border-border bg-muted/60 sm:block"
                 />
                 <div className="relative aspect-[3/4] rounded-lg border border-border bg-background p-6 shadow-lift">
-                  <p className="font-display text-[1.7rem] font-normal leading-none tracking-[-0.01em] text-foreground">
+                  <p className="font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-foreground">
                     {profile.full_name}
                   </p>
                   {profile.professional_title ? (
@@ -135,7 +135,7 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                       </p>
                       {preview && !resume.is_active ? <Badge variant="warning">Not active</Badge> : null}
                     </div>
-                    <p className="mt-1 break-words font-display text-xl font-normal leading-tight text-foreground">
+                    <p className="mt-1 break-words font-display text-xl font-bold leading-tight text-foreground">
                       {resume.file_name}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">

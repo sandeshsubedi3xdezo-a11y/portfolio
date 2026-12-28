@@ -39,7 +39,7 @@ describe('database schema', () => {
     const settings = await t.q<{ primary_color: string; default_theme: string }>(
       `select primary_color, default_theme from public.site_settings`,
     )
-    expect(settings[0]).toEqual({ primary_color: '#b4432f', default_theme: 'light' })
+    expect(settings[0]).toEqual({ primary_color: '#0f6b57', default_theme: 'light' })
   })
 })
 

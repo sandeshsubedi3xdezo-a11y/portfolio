@@ -54,7 +54,7 @@ export function ComingSoon({ settings }: { settings: SiteSettings | null }) {
               {siteName}
             </p>
             <div className="mx-auto mt-5 h-px w-16 bg-primary/40" aria-hidden="true" />
-            <h1 className="mt-7 font-display text-[clamp(2.8rem,7.5vw,5.1rem)] font-normal leading-[0.96] tracking-[-0.02em] text-foreground">
+            <h1 className="mt-7 font-display text-[clamp(2.7rem,7.5vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-foreground">
               {t('comingSoon.title')}
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -73,7 +73,7 @@ export function ComingSoon({ settings }: { settings: SiteSettings | null }) {
       </main>
 
       <footer className="border-t border-border">
-        <div className="container-page py-6 text-center text-xs text-muted-foreground">
+        <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-muted-foreground sm:flex-row">
           <p>
             © {year} {siteName}
           </p>

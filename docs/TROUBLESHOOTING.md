@@ -63,7 +63,7 @@ Sessions are stored per browser. Sign in on each device. Clearing site data or `
 
 ### A non-admin signed in through another client (e.g. Supabase JS directly) can still do damage?
 
-No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all eleven migrations, including grants and policies.
+No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all twelve migrations, including grants and policies.
 
 ---
 

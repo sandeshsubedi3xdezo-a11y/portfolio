@@ -111,13 +111,7 @@ export function renderSection({
       )
     case 'resume':
       return data.profile ? (
-        <ResumeSection
-          data={data}
-          index={index}
-          label={label}
-          preview={preview}
-          bare={bare}
-        />
+        <ResumeSection data={data} index={index} label={label} preview={preview} bare={bare} />
       ) : null
     case 'contact':
       return data.profile ? (

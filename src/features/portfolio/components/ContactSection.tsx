@@ -121,11 +121,11 @@ export function ContactSection({
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           {contactItems.length > 0 ? (
-            <ul className="overflow-hidden rounded-2xl border border-border bg-card px-5">
+            <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card px-5 shadow-soft">
               {contactItems.map((item) => (
-                <li key={item.label} className="border-b border-border py-5 last:border-b-0">
+                <li key={item.label} className="border-b border-border/70 py-5 last:border-b-0">
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary-ink">
+                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-ink">
                       <item.icon className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
@@ -166,10 +166,10 @@ export function ContactSection({
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-primary/10 blur-2xl"
+              className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-sun/15 blur-2xl"
             />
             {preview ? (
               <div
@@ -179,7 +179,7 @@ export function ContactSection({
                 <span className="flex size-14 items-center justify-center rounded-2xl bg-warning/10 text-warning">
                   <Eye className="size-6" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-normal tracking-tight text-foreground">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
                   {t('contact.previewTitle')}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -191,7 +191,7 @@ export function ContactSection({
                 <span className="flex size-14 items-center justify-center rounded-2xl bg-success/10 text-success">
                   <CheckCircle2 className="size-6" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-normal tracking-tight text-foreground">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
                   {t('contact.successTitle')}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -203,7 +203,7 @@ export function ContactSection({
               </div>
             ) : (
               <>
-                <h3 className="relative font-display text-2xl font-normal tracking-tight text-foreground sm:text-[1.7rem]">
+                <h3 className="relative font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
                   {t('contact.formTitle')}
                 </h3>
 

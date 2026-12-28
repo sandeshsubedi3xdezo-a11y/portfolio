@@ -23,12 +23,13 @@ function useAccentState(defaultColor?: string | null) {
   const { accentOverride, setAccentOverride } = useTheme()
   const siteDefault = normalizeAccentColor(defaultColor) ?? DEFAULT_BRAND_COLOR.toLowerCase()
   const active = accentOverride?.toLowerCase() ?? null
-  return { t, active, siteDefault, setAccentOverride }
+  const presets = BRAND_COLOR_PRESETS.filter((preset) => preset.value.toLowerCase() !== siteDefault)
+  return { t, active, siteDefault, presets, setAccentOverride }
 }
 
 /** Desktop header dropdown for choosing a visitor accent color. */
 export function AccentMenu({ defaultColor }: AccentSwitcherProps) {
-  const { t, active, siteDefault, setAccentOverride } = useAccentState(defaultColor)
+  const { t, active, siteDefault, presets, setAccentOverride } = useAccentState(defaultColor)
 
   return (
     <DropdownMenu>
@@ -71,7 +72,7 @@ export function AccentMenu({ defaultColor }: AccentSwitcherProps) {
           <span className="flex-1 text-sm font-medium">{t('nav.accentDefault')}</span>
           {!active ? <Check className="size-4 !text-primary-ink" aria-hidden="true" /> : null}
         </DropdownMenuItem>
-        {BRAND_COLOR_PRESETS.map((preset) => {
+        {presets.map((preset) => {
           const selected = active === preset.value
           return (
             <DropdownMenuItem
@@ -96,7 +97,7 @@ export function AccentMenu({ defaultColor }: AccentSwitcherProps) {
 
 /** Compact swatch picker used inside the mobile navigation sheet. */
 export function AccentPicker({ defaultColor, className }: AccentSwitcherProps & { className?: string }) {
-  const { t, active, siteDefault, setAccentOverride } = useAccentState(defaultColor)
+  const { t, active, siteDefault, presets, setAccentOverride } = useAccentState(defaultColor)
 
   return (
     <div className={cn('grid gap-3', className)}>
@@ -123,7 +124,7 @@ export function AccentPicker({ defaultColor, className }: AccentSwitcherProps & 
           />
           {t('nav.accentDefault')}
         </button>
-        {BRAND_COLOR_PRESETS.map((preset) => {
+        {presets.map((preset) => {
           const selected = active === preset.value
           return (
             <button

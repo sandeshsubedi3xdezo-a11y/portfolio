@@ -11,8 +11,8 @@ export function Spinner({ className }: { className?: string }) {
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center" role="status" aria-live="polite">
-      <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-card">
-        <span className="font-display text-xl font-normal text-primary-ink">P</span>
+      <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card shadow-soft">
+        <span className="font-display text-lg font-bold text-primary-ink">P</span>
       </div>
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner />
@@ -39,14 +39,14 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'mx-auto flex max-w-md flex-col items-center rounded-2xl border border-border bg-card px-6 py-10 text-center',
+        'mx-auto flex max-w-md flex-col items-center rounded-3xl border border-border/70 bg-card px-6 py-10 text-center shadow-soft',
         className,
       )}
     >
       <div className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-destructive/25 bg-destructive/5 text-destructive">
         <AlertTriangle className="size-5" />
       </div>
-      <h2 className="font-display text-2xl font-normal">{title}</h2>
+      <h2 className="font-display text-2xl font-bold">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
       {onRetry ? (
         <Button variant="secondary" className="mt-6" onClick={onRetry}>
@@ -74,7 +74,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/60 px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-card/60 px-6 py-12 text-center',
         className,
       )}
     >
@@ -121,14 +121,14 @@ export function BrandMark({
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary bg-primary font-display text-sm font-normal tracking-wide text-primary-foreground',
+            'flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary bg-primary font-display text-xs font-bold tracking-wide text-primary-foreground',
             markClassName,
           )}
         >
           {getInitials(name)}
         </span>
       )}
-      <span className={cn('truncate font-display text-[1.2rem] font-normal tracking-[-0.01em]', textClassName)}>
+      <span className={cn('truncate font-display text-[1.05rem] font-bold tracking-[-0.01em]', textClassName)}>
         {name}
       </span>
     </span>

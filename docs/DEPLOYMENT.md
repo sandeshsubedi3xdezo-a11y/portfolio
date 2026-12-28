@@ -176,7 +176,7 @@ With direct upload, environment variables used by Vite must be present **at buil
 - [ ] `https://<domain>/sitemap.xml` lists the home page, available section pages and published projects; `/robots.txt` points to it and disallows `/admin`.
 - [ ] Contact form submission succeeds and appears in **Admin → Inbox**.
 - [ ] Image uploads in the dashboard succeed (confirm Supabase Storage bucket policies).
-- [ ] Theme toggle (light paper / dark ink), visitor accent switcher and language toggle behave; saved theme/accent preferences are applied before first paint (first-time visitors receive the dashboard defaults after content loads).
+- [ ] Theme toggle (light cream / dark forest), visitor accent switcher and language toggle behave; saved theme/accent preferences are applied before first paint (first-time visitors receive the dashboard defaults after content loads).
 - [ ] **Download CV** produces a PDF from live content, and visiting the deployed site with a normal browser records a page view that appears under **Admin → Visitors** (localhost, admin, preview and bot traffic stay excluded).
 
 If anything fails, see [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).

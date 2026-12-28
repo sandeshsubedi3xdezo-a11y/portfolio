@@ -267,7 +267,7 @@ export default function ResumePage() {
           <FileText className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-display text-xl font-normal tracking-tight">Live generated CV</h2>
+          <h2 className="font-display text-xl font-bold tracking-tight">Live generated CV</h2>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             The public Download CV button builds a fresh PDF in the visitor&apos;s browser from your published profile,
             experience, education, certifications, skills, projects and achievements. Every edit you save in the
@@ -278,7 +278,7 @@ export default function ResumePage() {
 
       <div className="grid gap-6 xl:grid-cols-12">
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 xl:col-span-4">
-          <h2 className="font-display text-xl font-normal tracking-tight">Upload an optional PDF</h2>
+          <h2 className="font-display text-xl font-bold tracking-tight">Upload an optional PDF</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             Only the active uploaded PDF is offered publicly alongside the generated CV. Activating a new one automatically deactivates the previous file.
           </p>
@@ -340,7 +340,7 @@ export default function ResumePage() {
 
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 xl:col-span-8">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-normal tracking-tight">Uploaded PDFs</h2>
+            <h2 className="font-display text-xl font-bold tracking-tight">Uploaded PDFs</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {resumes.length} file{resumes.length === 1 ? '' : 's'}
               {hasActive ? ' · one is shown alongside the generated CV' : ' · generated CV is still live without an upload'}

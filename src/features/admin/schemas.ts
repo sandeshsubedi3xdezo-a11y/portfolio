@@ -299,7 +299,7 @@ export const settingsSchema = z.object({
   site_name: requiredText('Website name', 80, 1),
   site_logo_url: optionalHttpUrl('Logo'),
   favicon_url: optionalHttpUrl('Favicon'),
-  primary_color: z.string().trim().regex(HEX_REGEX, 'Use a 6-digit hex color such as #b4432f.'),
+  primary_color: z.string().trim().regex(HEX_REGEX, 'Use a 6-digit hex color such as #0f6b57.'),
   default_theme: z.enum(['light', 'dark', 'system']),
   seo_title: optionalText('SEO title', 120),
   seo_description: optionalText('SEO description', 320),

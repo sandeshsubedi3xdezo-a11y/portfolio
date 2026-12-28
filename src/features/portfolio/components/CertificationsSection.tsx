@@ -25,7 +25,7 @@ function CertificateCover({ cert }: { cert: Certification }) {
   const showImage = Boolean(cert.image_url && !isPdf && failedUrl !== cert.image_url)
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-muted">
       {showImage ? (
         <img
           src={cert.image_url!}
@@ -36,7 +36,7 @@ function CertificateCover({ cert }: { cert: Certification }) {
           className="absolute inset-0 size-full object-cover"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted to-accent px-6 text-center text-muted-foreground">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted to-sun/20 px-6 text-center text-muted-foreground">
           {isPdf ? (
             <FileText className="size-9 text-primary-ink/70" aria-hidden="true" />
           ) : (
@@ -88,7 +88,7 @@ export function CertificationsSection({
           <Reveal key={cert.id} delay={Math.min(i * 60, 240)} className="h-full">
             <article
               className={cn(
-                'flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-200 hover:border-primary/45',
+                'flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35',
                 preview && !cert.is_published && 'border-dashed',
               )}
             >
@@ -97,13 +97,13 @@ export function CertificationsSection({
                 {cert.is_featured || (preview && !cert.is_published) ? (
                   <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
                     {cert.is_featured ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-primary/25 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-primary-ink backdrop-blur">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-primary-ink backdrop-blur">
                         <Star className="size-3 fill-current" aria-hidden="true" />
                         {t('certifications.featured')}
                       </span>
                     ) : null}
                     {preview && !cert.is_published ? (
-                      <span className="rounded-md border border-warning/40 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-warning backdrop-blur">
+                      <span className="rounded-full border border-warning/40 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-warning backdrop-blur">
                         Draft
                       </span>
                     ) : null}
@@ -113,7 +113,7 @@ export function CertificationsSection({
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
-                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background text-primary-ink">
+                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
                     {cert.organization_logo_url ? (
                       <img
                         src={cert.organization_logo_url}
@@ -127,7 +127,7 @@ export function CertificationsSection({
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[1.4rem] font-normal leading-[1.15] tracking-[-0.012em] text-foreground">
+                    <h3 className="font-display text-[1.3rem] font-bold leading-[1.15] tracking-[-0.012em] text-foreground">
                       {cert.title}
                     </h3>
                     <p className="mt-1.5 text-sm font-medium text-primary-ink">{cert.issuing_organization}</p>

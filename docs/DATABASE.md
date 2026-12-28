@@ -2,7 +2,7 @@
 
 The portfolio backend lives entirely in Supabase: PostgreSQL tables, Row Level Security, `SECURITY DEFINER` RPC functions and six Storage buckets. The frontend never uses a server of its own and never sees a `service_role` key.
 
-- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000011_visitor_analytics.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)). Migrations 08 and 09 are earlier palette defaults kept for history; migration 10 sets the current defaults (brick accent `#b4432f`, light theme, `profiles.portrait_style`) and refreshes `get_portfolio`; migration 11 adds privacy-friendly visitor analytics (`page_views`, `page_view_salt` and three RPCs).
+- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000012_restore_jade_defaults.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)). Migrations 08, 09 and 10 are earlier palette defaults kept for history; migration 10 also adds `profiles.portrait_style` and refreshes `get_portfolio`; migration 11 adds privacy-friendly visitor analytics (`page_views`, `page_view_salt` and three RPCs); migration 12 restores jade (`#0f6b57`) as the current accent default.
 - **TypeScript mirror:** `src/types/portfolio.ts` and `src/features/admin/schemas.ts`.
 - **Verification:** `tests/database/portfolio.test.ts` runs the real migrations on PGlite and asserts the behaviours documented here.
 
@@ -41,8 +41,8 @@ All content tables use `uuid` primary keys defaulting to `gen_random_uuid()` and
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
-| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#b4432f`), `default_theme` (`light`/`dark`/`system`, default `light`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
-| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `portrait_style` (`photo`/`cutout`, default `photo`), `is_published` (default false) | Hero content. Public reads require `is_published = true`. `typing_titles` are displayed as a static specialties list under the professional title. `portrait_style` selects a framed standard photo or transparent cutout on the hero stage; opaque images selected as cutout fall back to the framed view in the UI. |
+| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#0f6b57`), `default_theme` (`light`/`dark`/`system`, default `light`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
+| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `portrait_style` (`photo`/`cutout`, default `photo`), `is_published` (default false) | Hero content. Public reads require `is_published = true`. `typing_titles` are displayed as a static specialties list under the professional title. `portrait_style` selects the standard round portrait or a transparent cutout in the hero portrait area; opaque images selected as cutout fall back to the round view in the UI. |
 | `about` | `singleton` (unique), `heading`, `bio`, `background`, `interests text[]`, `image_url`, `is_published` (default false) | One row seeded unpublished. |
 | `about_stats` | `about_id → about(id) ON DELETE CASCADE`, `label` (1–80), `value` (1–40), `display_order` | Indexed on `(about_id, display_order)`. |
 
@@ -214,7 +214,7 @@ select public.admin_clear_page_views();
 
 ## 9. Testing the database locally
 
-`tests/database/portfolio.test.ts` uses `@electric-sql/pglite` (`tests/helpers/pglite.ts`) to execute the eleven migration files against an in-memory Postgres with small `auth`/`storage` stand-ins (including an `auth.uid()` shim that can switch roles between `anon`, `authenticated`, and `service_role`).
+`tests/database/portfolio.test.ts` uses `@electric-sql/pglite` (`tests/helpers/pglite.ts`) to execute the twelve migration files against an in-memory Postgres with small `auth`/`storage` stand-ins (including an `auth.uid()` shim that can switch roles between `anon`, `authenticated`, and `service_role`).
 
 The 14 database tests cover:
 

@@ -160,6 +160,7 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
         profile={profile}
         settings={settings}
         socials={data.social_links}
+        resume={data.resume}
         stats={data.about?.stats ?? []}
         contactHref={contactHref}
         projectsHref={projectsHref}

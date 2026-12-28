@@ -24,6 +24,7 @@ export const en = {
   'lang.ne': 'नेपाली',
 
   // Accent palette
+  'accent.jade': 'Jade',
   'accent.brick': 'Brick red',
   'accent.cobalt': 'Cobalt blue',
   'accent.forest': 'Forest green',
@@ -46,7 +47,7 @@ export const en = {
 
   // Home preview hub
   'home.exploreEyebrow': 'Explore the portfolio',
-  'home.exploreTitle': 'A complete view, one page at a time.',
+  'home.exploreTitle': 'Every part of my journey has its own page.',
   'home.exploreBody': 'Jump straight into the section you care about — each one opens as a focused, dedicated page.',
   'home.openPage': 'Open page',
   'home.workEyebrow': 'Selected work',
@@ -252,6 +253,7 @@ export const ne: Record<TranslationKey, string> = {
   'lang.en': 'English',
   'lang.ne': 'नेपाली',
 
+  'accent.jade': 'जेड हरियो',
   'accent.brick': 'ईंटा रातो',
   'accent.cobalt': 'कोबाल्ट निलो',
   'accent.forest': 'वन हरियो',
@@ -272,7 +274,7 @@ export const ne: Record<TranslationKey, string> = {
   'hero.portraitAlt': 'तस्बिर —',
 
   'home.exploreEyebrow': 'पोर्टफोलियो अन्वेषण गर्नुहोस्',
-  'home.exploreTitle': 'एकै ठाउँबाट सम्पूर्ण यात्रा, पृष्ठ-पृष्ठमा।',
+  'home.exploreTitle': 'मेरो यात्राको हरेक भागको आफ्नै पृष्ठ छ।',
   'home.exploreBody': 'तपाईंलाई चासो लागेको विषय छनोट गर्नुहोस् — हरेक विषय छुट्टै समर्पित पृष्ठमा खुल्छ।',
   'home.openPage': 'पृष्ठ खोल्नुहोस्',
   'home.workEyebrow': 'चुनिएका कामहरू',

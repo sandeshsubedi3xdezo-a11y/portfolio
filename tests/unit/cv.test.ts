@@ -19,7 +19,7 @@ const profile = {
 const settings = {
   id: 'settings-1',
   site_name: 'Sandesh Subedi',
-  primary_color: '#b4432f',
+  primary_color: '#0f6b57',
   contact_email: 'sandesh@example.com',
   contact_phone: '+977 9800000000',
   location: 'Kathmandu, Nepal',

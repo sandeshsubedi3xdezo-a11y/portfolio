@@ -1,11 +1,11 @@
 import type { TranslationKey } from '@/i18n/translations'
 import { isValidHexColor, readableForeground } from './utils'
 
-/** Editorial brick accent used when no valid color is configured. */
-export const DEFAULT_BRAND_COLOR = '#b4432f'
+/** Default jade accent used when no valid color is configured. */
+export const DEFAULT_BRAND_COLOR = '#0f6b57'
 
 export interface BrandColorPreset {
-  id: 'brick' | 'cobalt' | 'forest' | 'plum' | 'amber' | 'ink'
+  id: 'jade' | 'brick' | 'cobalt' | 'plum' | 'amber' | 'ink'
   name: string
   value: string
   labelKey: TranslationKey
@@ -13,9 +13,9 @@ export interface BrandColorPreset {
 
 /** Curated accent choices shared by the visitor switcher and admin settings. */
 export const BRAND_COLOR_PRESETS: readonly BrandColorPreset[] = [
+  { id: 'jade', name: 'Jade', value: '#0f6b57', labelKey: 'accent.jade' },
   { id: 'brick', name: 'Brick Red', value: '#b4432f', labelKey: 'accent.brick' },
   { id: 'cobalt', name: 'Cobalt Blue', value: '#2f5688', labelKey: 'accent.cobalt' },
-  { id: 'forest', name: 'Forest Green', value: '#2f6148', labelKey: 'accent.forest' },
   { id: 'plum', name: 'Plum', value: '#6b3f68', labelKey: 'accent.plum' },
   { id: 'amber', name: 'Amber', value: '#96621a', labelKey: 'accent.amber' },
   { id: 'ink', name: 'Charcoal', value: '#2b2a27', labelKey: 'accent.ink' },
@@ -27,7 +27,7 @@ export const THEME_COLOR_PRESETS = BRAND_COLOR_PRESETS
 /**
  * Apply the administrator-configured (or visitor-selected) brand color and a
  * matching accessible foreground to the CSS custom properties consumed by
- * Tailwind tokens. Invalid values fall back to the editorial default.
+ * Tailwind tokens. Invalid values fall back to the jade default.
  */
 export function applyBrandColor(color: string | null | undefined) {
   if (typeof document === 'undefined') return

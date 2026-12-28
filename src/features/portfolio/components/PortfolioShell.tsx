@@ -10,7 +10,7 @@ interface PortfolioShellProps {
   navigation: NavigationItem[]
   anchors: ReadonlySet<string>
   socials: SocialLink[]
-  /** Complete portfolio payload for the header CV download. */
+  /** Full portfolio payload used for the live CV download in the header. */
   data?: PortfolioData | null
   preview?: boolean
   children: ReactNode
@@ -28,10 +28,10 @@ export function PortfolioShell({
   children,
 }: PortfolioShellProps) {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-solid focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-solid-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-solid focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-solid-foreground"
       >
         Skip to content
       </a>
@@ -45,7 +45,7 @@ export function PortfolioShell({
         preview={preview}
       />
 
-      <main id="main-content" className="flex-1">{children}</main>
+      <main id="main-content">{children}</main>
 
       <SiteFooter
         settings={settings}

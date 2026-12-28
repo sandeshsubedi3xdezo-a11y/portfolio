@@ -21,7 +21,7 @@ export default function NotFoundPage() {
     <div className="flex min-h-[100svh] flex-col bg-background text-foreground">
       <header className="border-b border-border">
         <div className="container-page flex h-20 items-center justify-between gap-3">
-          <span className="font-display text-xl font-normal tracking-tight">Portfolio</span>
+          <span className="font-display text-lg font-bold tracking-tight">Portfolio</span>
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -54,12 +54,12 @@ export default function NotFoundPage() {
             </p>
             <div
               aria-hidden="true"
-              className="mt-4 select-none font-display text-[clamp(6rem,20vw,12rem)] font-normal leading-[0.85] tracking-[-0.03em] text-primary-ink"
+              className="mt-4 select-none font-display text-[clamp(6rem,20vw,12rem)] font-bold leading-[0.85] tracking-[-0.05em] text-primary-ink"
             >
               404
             </div>
             <div className="mx-auto mt-7 h-px w-16 bg-border" aria-hidden="true" />
-            <h1 className="mt-7 font-display text-4xl font-normal leading-[1.02] tracking-[-0.02em] sm:text-5xl">
+            <h1 className="mt-7 font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
               {t('notFound.title')}
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">

@@ -221,8 +221,8 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                     <SelectValue placeholder="Choose a theme" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="light">Light — warm paper canvas, charcoal ink (recommended)</SelectItem>
-                    <SelectItem value="dark">Dark — deep umber canvas, warm ivory</SelectItem>
+                    <SelectItem value="light">Light — warm cream canvas, forest ink (recommended)</SelectItem>
+                    <SelectItem value="dark">Dark — deep forest canvas, soft ivory</SelectItem>
                     <SelectItem value="system">System — follow the device</SelectItem>
                   </SelectContent>
                 </Select>
