@@ -63,7 +63,7 @@ Sessions are stored per browser. Sign in on each device. Clearing site data or `
 
 ### A non-admin signed in through another client (e.g. Supabase JS directly) can still do damage?
 
-No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all nine migrations, including grants and policies.
+No. RLS denies every write and restricted read based on `public.is_admin()`. Ensure you ran all eleven migrations, including grants and policies.
 
 ---
 
@@ -167,9 +167,20 @@ The media library only deletes **unused** files. `get_media_usage()` counts refe
 
 ### Résumé upload/activation problems
 
-- Only PDF files are accepted (`application/pdf`), up to 10 MB.
+- The primary **Download CV** PDF is generated in the browser from live website content, so it works even without uploading a PDF.
+- Uploaded secondary résumé PDFs must be `application/pdf` and up to 10 MB.
 - Activating a newer résumé calls `admin_activate_resume`, which atomically sets the previous one inactive. If it fails with “Resume not found”, refresh and retry.
-- Only the active résumé is visible publicly.
+- Only the active uploaded résumé is visible publicly.
+
+---
+
+## Visitor analytics
+
+### Visitors page shows no data or missing visits
+
+- Analytics only record on the deployed public site with a normal browser. Visits on `localhost` / `127.0.0.1`, `/admin` routes (including preview), bots, headless browsers and paths outside the public portfolio routes are skipped by design.
+- Confirm migration 11 (`20260101000011_visitor_analytics.sql`) is applied and that no browser extension is blocking Supabase requests.
+- No browser location permission is ever requested; approximate regions come only from the visitor's timezone and, when supplied by the edge proxy, a country header. Raw IP addresses are never stored, so existing rows cannot be retroactively geolocated.
 
 ---
 
@@ -177,7 +188,7 @@ The media library only deletes **unused** files. `get_media_usage()` counts refe
 
 ### Brand colour or default theme changes don’t stick
 
-Changes apply after saving **Admin → Settings** and invalidating the portfolio query. A visitor who manually toggled the theme keeps their local preference (`localStorage['folio-theme']`); the default theme only applies to first-time visitors. To re-test default behaviour, clear that key in DevTools → Application → Local Storage.
+Changes apply after saving **Admin → Settings** and invalidating the portfolio query. A visitor who manually toggled the theme keeps their local preference (`localStorage['folio-theme']`), and a visitor-chosen accent is stored in `localStorage['folio-accent']`; the admin defaults only apply to first-time visitors. To re-test default behaviour, clear those keys in DevTools → Application → Local Storage.
 
 ### A dark/light flash on first paint
 
@@ -267,8 +278,13 @@ from public.contact_messages order by created_at desc limit 10;
 
 -- Active résumé
 select file_name, file_path, is_active, created_at from public.resumes order by created_at desc;
+
+-- Visitor analytics totals
+select count(*) as views, count(distinct visitor_key) as approximate_unique_visitors,
+       max(viewed_at) as latest_view
+from public.page_views;
 ```
 
-`get_media_usage()` and `admin_reorder()` check `public.is_admin()` using `auth.uid()`, so they cannot be tested from the SQL editor (which has no JWT). Call them from the dashboard or a client signed in as an administrator.
+`get_media_usage()`, `admin_reorder()`, `get_visitor_stats()` and `admin_clear_page_views()` check `public.is_admin()` using `auth.uid()`, so they cannot be tested from the SQL editor (which has no JWT). Call them from the dashboard or a client signed in as an administrator.
 
 For setup steps see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md); for schema details see [DATABASE.md](./DATABASE.md); for deployment see [DEPLOYMENT.md](./DEPLOYMENT.md).

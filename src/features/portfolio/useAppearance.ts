@@ -5,17 +5,22 @@ import type { SiteSettings } from '@/types/portfolio'
 
 /**
  * Applies publicly configured appearance (brand color, default theme, favicon)
- * while a public page is mounted and restores defaults when it unmounts.
+ * while a public page is mounted. A visitor-selected accent always wins over
+ * the administrator default and is restored when leaving public pages.
  */
 export function useSiteAppearance(settings: SiteSettings | null | undefined) {
-  const { applyDefaultTheme: applyTheme } = useTheme()
+  const { applyDefaultTheme: applyTheme, accentOverride } = useTheme()
   const color = settings?.primary_color
   const defaultTheme = settings?.default_theme
   const favicon = settings?.favicon_url
 
   useEffect(() => {
-    if (color) applyBrandColor(color)
-  }, [color])
+    applyBrandColor(accentOverride ?? color)
+    return () => {
+      if (accentOverride) applyBrandColor(accentOverride)
+      else clearBrandColor()
+    }
+  }, [accentOverride, color])
 
   useEffect(() => {
     if (defaultTheme) applyTheme(defaultTheme)
@@ -31,6 +36,4 @@ export function useSiteAppearance(settings: SiteSettings | null | undefined) {
       if (previous) link.setAttribute('href', previous)
     }
   }, [favicon])
-
-  useEffect(() => () => clearBrandColor(), [])
 }

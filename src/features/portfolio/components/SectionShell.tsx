@@ -41,13 +41,11 @@ export function SectionShell({
         <Reveal>
           <div className="mb-10 grid gap-5 md:mb-12 md:grid-cols-12 md:items-end md:gap-8">
             <div className="md:col-span-8">
-              <div className="mb-4 flex items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 font-mono text-[0.68rem] font-bold tracking-[0.14em] text-primary-ink">
-                  {String(index).padStart(2, '0')}
-                </span>
-                <span className="h-1 w-10 rounded-full bg-sun" aria-hidden="true" />
-              </div>
-              <h2 className="font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.3rem]">
+              <p className="eyebrow flex items-center gap-3">
+                <span className="font-mono tracking-[0.12em]">{String(index).padStart(2, '0')}</span>
+                <span aria-hidden="true" className="h-px w-6 bg-border" />
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-normal leading-[0.98] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem]">
                 {label}
               </h2>
             </div>

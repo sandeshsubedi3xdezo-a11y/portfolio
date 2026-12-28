@@ -168,7 +168,7 @@ With direct upload, environment variables used by Vite must be present **at buil
 - [ ] `https://<domain>/` loads with no console errors and shows published content (not “Coming soon”).
 - [ ] Refresh on `/about`, `/projects`, `/projects/<slug>`, `/contact` and open `/admin/projects` directly — all return the app, not a Cloudflare 404.
 - [ ] Home section previews link to the dedicated pages; header/footer navigation highlights the active page; legacy `/#about` links land on `/about`.
-- [ ] A hidden or empty section (for example `/resume` with no active résumé) shows the “This section is not available yet” state rather than a broken page.
+- [ ] A hidden or empty section (for example `/gallery` with no visible images) shows the “This section is not available yet” state rather than a broken page, while the résumé page still offers the dynamic **Download CV** whenever the hero profile is published.
 - [ ] An unknown path such as `/does-not-exist` renders the custom not-found page.
 - [ ] `/admin` redirects to `/admin/login` when signed out; signing in with the allow-listed account reaches the dashboard.
 - [ ] `/admin/preview` and `/admin/preview/about` render drafts for the signed-in admin and stay inside preview mode when navigating; preview pages are `noindex`.
@@ -176,6 +176,7 @@ With direct upload, environment variables used by Vite must be present **at buil
 - [ ] `https://<domain>/sitemap.xml` lists the home page, available section pages and published projects; `/robots.txt` points to it and disallows `/admin`.
 - [ ] Contact form submission succeeds and appears in **Admin → Inbox**.
 - [ ] Image uploads in the dashboard succeed (confirm Supabase Storage bucket policies).
-- [ ] Theme toggle (light cream / dark forest) and language toggle behave; a saved theme preference is applied before first paint (first-time visitors receive the dashboard's default theme after content loads).
+- [ ] Theme toggle (light paper / dark ink), visitor accent switcher and language toggle behave; saved theme/accent preferences are applied before first paint (first-time visitors receive the dashboard defaults after content loads).
+- [ ] **Download CV** produces a PDF from live content, and visiting the deployed site with a normal browser records a page view that appears under **Admin → Visitors** (localhost, admin, preview and bot traffic stay excluded).
 
 If anything fails, see [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).

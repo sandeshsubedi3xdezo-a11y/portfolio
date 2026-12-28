@@ -34,6 +34,7 @@ const profile = {
   availability_label: '',
   typing_titles: [],
   profile_image_url: null,
+  portrait_style: 'photo',
   is_published: true,
 } as Profile
 
@@ -133,9 +134,14 @@ describe('resolveRenderedSections', () => {
 
   it('falls back to default section order when no section settings exist', () => {
     const data = makeData({ about })
-    expect(resolveRenderedSections(data, false).map((s) => s.section_key)).toEqual(['about', 'contact'])
+    expect(resolveRenderedSections(data, false).map((s) => s.section_key)).toEqual([
+      'about',
+      'resume',
+      'contact',
+    ])
     expect(sectionHasContent(data, 'contact', false)).toBe(true)
-    expect(sectionHasContent(data, 'resume', false)).toBe(false)
+    expect(sectionHasContent(data, 'resume', false)).toBe(true)
+    expect(sectionHasContent(makeData({ profile: null }), 'resume', false)).toBe(false)
   })
 })
 

@@ -10,6 +10,7 @@ import { RequireAdmin } from '@/features/auth/guards'
 import { ThemeProvider, useTheme } from '@/features/theme/ThemeProvider'
 import { I18nProvider } from '@/i18n/I18nProvider'
 import { SECTION_PAGE_KEYS, SECTION_PAGE_ROUTES } from '@/features/portfolio/sections'
+import { PageViewTracker } from '@/features/portfolio/PageViewTracker'
 import { env } from '@/lib/env'
 
 /* Public pages ------------------------------------------------------------- */
@@ -39,6 +40,7 @@ const SocialLinksPage = lazy(() => import('@/pages/admin/SocialLinksPage'))
 const InboxPage = lazy(() => import('@/pages/admin/InboxPage'))
 const MediaPage = lazy(() => import('@/pages/admin/MediaPage'))
 const SettingsPage = lazy(() => import('@/pages/admin/SettingsPage'))
+const VisitorsPage = lazy(() => import('@/pages/admin/VisitorsPage'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -119,6 +121,7 @@ function AppRoutes() {
             <Route path="resume" element={<ResumePage />} />
             <Route path="social-links" element={<SocialLinksPage />} />
             <Route path="inbox" element={<InboxPage />} />
+            <Route path="visitors" element={<VisitorsPage />} />
             <Route path="media" element={<MediaPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
@@ -146,6 +149,7 @@ export default function App() {
           <I18nProvider>
             <AuthProvider>
               <BrowserRouter>
+                <PageViewTracker />
                 <AppRoutes />
               </BrowserRouter>
             </AuthProvider>

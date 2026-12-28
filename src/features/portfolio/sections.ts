@@ -124,7 +124,9 @@ export function sectionHasContent(data: PortfolioData, key: string, preview: boo
     case 'gallery':
       return data.gallery_images.some((item) => preview || item.is_visible)
     case 'resume':
-      return Boolean(data.resume)
+      // The live CV is generated from the profile payload, so it is available
+      // whenever a profile exists; an uploaded PDF is optional.
+      return Boolean(data.profile)
     case 'contact':
       return true
     default:

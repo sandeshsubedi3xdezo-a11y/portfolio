@@ -26,7 +26,7 @@ describe('database schema', () => {
       'profiles', 'site_settings', 'about', 'skills', 'skill_categories', 'experiences', 'education',
       'certifications', 'projects', 'project_images', 'gallery_images', 'gallery_categories',
       'achievements', 'social_links', 'contact_messages', 'navigation_items', 'section_settings',
-      'media', 'resumes', 'admin_users', 'about_stats',
+      'media', 'resumes', 'admin_users', 'about_stats', 'page_views', 'page_view_salt',
     ]) {
       expect(names).toContain(expected)
     }
@@ -39,14 +39,14 @@ describe('database schema', () => {
     const settings = await t.q<{ primary_color: string; default_theme: string }>(
       `select primary_color, default_theme from public.site_settings`,
     )
-    expect(settings[0]).toEqual({ primary_color: '#0f6b57', default_theme: 'light' })
+    expect(settings[0]).toEqual({ primary_color: '#b4432f', default_theme: 'light' })
   })
 })
 
 describe('public visibility and RLS', () => {
   it('hides unpublished and hidden content from anonymous visitors', async () => {
     await t.as('postgres')
-    await t.q(`update public.profiles set full_name = 'Draft Person', is_published = false`)
+    await t.q(`update public.profiles set full_name = 'Draft Person', portrait_style = 'cutout', is_published = false`)
     await t.q(`insert into public.projects (title, slug, is_published) values ('Live Project', 'live-project', true), ('Draft Project', 'draft-project', false)`)
     await t.q(`insert into public.skills (name, is_visible) values ('Visible Skill', true), ('Hidden Skill', false)`)
 
@@ -116,6 +116,7 @@ describe('RPC functions', () => {
     const previewRes = await t.q<{ get_portfolio: any }>(`select public.get_portfolio(true) as get_portfolio`)
     const preview = previewRes[0].get_portfolio
     expect(preview.profile.full_name).toBe('Draft Person')
+    expect(preview.profile.portrait_style).toBe('cutout')
     expect(preview.projects.map((p: any) => p.slug)).toContain('draft-project')
     expect(preview.projects.map((p: any) => p.slug)).toContain('admin-draft')
   })
@@ -195,6 +196,89 @@ describe('RPC functions', () => {
     await t.as('authenticated', adminId)
     const usage = await t.q<{ usage_count: number }>(`select usage_count from public.get_media_usage()`)
     expect(Number(usage[0].usage_count)).toBe(1)
+  })
+
+  it('records privacy-friendly page views and reports them to admins only', async () => {
+    await t.as('postgres')
+    await t.q(`delete from public.page_views where id is not null`)
+
+    const iphoneUa =
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'
+    const headers = JSON.stringify({
+      'user-agent': iphoneUa,
+      'x-forwarded-for': '203.0.113.9, 10.0.0.1',
+      'cf-ipcountry': 'NP',
+      host: 'portfolio.example',
+    })
+
+    await t.as('anon')
+    await t.q(`select set_config('request.headers', $1, false)`, [headers])
+    await t.q(`select public.track_page_view('/', 'https://www.google.com/search?q=portfolio', 'Asia/Kathmandu', 'en-US')`)
+    await t.q(`select public.track_page_view('/about', 'https://portfolio.example/about', 'Asia/Kathmandu', 'en-US')`)
+    // Ignored: admin routes, invalid paths and bots.
+    await t.q(`select public.track_page_view('/admin/hero', null, null, null)`)
+    await t.q(`select public.track_page_view('javascript:alert(1)', null, null, null)`)
+    await t.q(`select set_config('request.headers', $1, false)`, [
+      JSON.stringify({ 'user-agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)', 'x-forwarded-for': '198.51.100.4' }),
+    ])
+    await t.q(`select public.track_page_view('/contact', null, null, null)`)
+
+    // Visitors can never read the raw analytics table or call admin RPCs.
+    await t.fails(`select * from public.page_views`)
+    await t.fails(`select * from public.page_view_salt`)
+    await t.fails(`select public.get_visitor_stats(30)`)
+    await t.fails(`select public.admin_clear_page_views()`)
+
+    await t.as('postgres')
+    const stored = await t.q<{
+      path: string
+      referrer_host: string | null
+      country: string | null
+      timezone: string | null
+      language: string | null
+      device: string
+      browser: string | null
+      visitor_key: string
+    }>(`select path, referrer_host, country, timezone, language, device, browser, visitor_key from public.page_views order by id`)
+    expect(stored).toHaveLength(2)
+    expect(stored[0].path).toBe('/')
+    expect(stored[0].referrer_host).toBe('www.google.com')
+    expect(stored[0].country).toBe('NP')
+    expect(stored[0].timezone).toBe('Asia/Kathmandu')
+    expect(stored[0].language).toBe('en-US')
+    expect(stored[0].device).toBe('mobile')
+    expect(stored[0].browser).toBe('Safari')
+    expect(stored[0].visitor_key).toMatch(/^[a-f0-9]{32}$/)
+    expect(stored[0].visitor_key).not.toContain('203.0.113.9')
+    // Same visitor (IP + user agent) shares a key; self-referrals are dropped.
+    expect(stored[1].path).toBe('/about')
+    expect(stored[1].referrer_host).toBeNull()
+    expect(stored[1].visitor_key).toBe(stored[0].visitor_key)
+
+    await t.as('authenticated', visitorId)
+    await t.fails(`select public.get_visitor_stats(30)`)
+    await t.fails(`select public.admin_clear_page_views()`)
+
+    await t.as('authenticated', adminId)
+    const statsRes = await t.q<{ stats: any }>(`select public.get_visitor_stats(30) as stats`)
+    const stats = statsRes[0].stats
+    expect(stats.total_views).toBe(2)
+    expect(stats.unique_visitors).toBe(1)
+    expect(stats.views_today).toBe(2)
+    expect(stats.all_time_views).toBe(2)
+    expect(stats.top_pages[0]).toMatchObject({ path: '/', views: 1, visitors: 1 })
+    expect(stats.top_referrers).toEqual([{ source: 'Direct', views: 1, visitors: 1 }, { source: 'www.google.com', views: 1, visitors: 1 }])
+    expect(stats.locations[0]).toMatchObject({ country: 'NP', timezone: 'Asia/Kathmandu', views: 2 })
+    expect(stats.devices[0]).toMatchObject({ device: 'mobile', views: 2 })
+    expect(stats.recent).toHaveLength(2)
+    expect(JSON.stringify(stats)).not.toContain(stored[0].visitor_key)
+    expect(stats.daily_views[stats.daily_views.length - 1].views).toBe(2)
+
+    const cleared = await t.q<{ cleared: number }>(`select public.admin_clear_page_views() as cleared`)
+    expect(Number(cleared[0].cleared)).toBe(2)
+    const emptyRes = await t.q<{ stats: any }>(`select public.get_visitor_stats(7) as stats`)
+    expect(emptyRes[0].stats.total_views).toBe(0)
+    expect(emptyRes[0].stats.daily_views).toHaveLength(7)
   })
 
   it('allows only one active resume at a time', async () => {

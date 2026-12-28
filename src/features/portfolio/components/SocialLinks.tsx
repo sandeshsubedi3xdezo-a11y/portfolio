@@ -24,10 +24,10 @@ export function SocialLinks({ links, className, inverted = false, size = 'md' }:
             aria-label={link.label || link.platform}
             title={link.label || link.platform}
             className={cn(
-              'inline-flex items-center justify-center rounded-full border transition-all duration-200 hover:-translate-y-0.5',
+              'inline-flex items-center justify-center rounded-lg border transition-colors duration-200',
               size === 'sm' ? 'size-9' : 'size-10',
               inverted
-                ? 'border-white/20 text-surface-ink-foreground/80 hover:border-sun/60 hover:text-white'
+                ? 'border-white/15 text-surface-ink-foreground/75 hover:border-surface-ink-accent hover:text-white'
                 : 'border-border bg-card text-muted-foreground hover:border-primary hover:text-primary-ink',
             )}
           >

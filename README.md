@@ -4,7 +4,7 @@ A production-ready, fully dynamic personal portfolio website with a secure admin
 
 Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS v4**, Radix/shadcn-style primitives and **Supabase** (Postgres + Auth + Storage + Row Level Security), designed for **Cloudflare Pages**.
 
-The interface uses a modern editorial product design language: a warm cream canvas, forest-ink typography (Plus Jakarta Sans), a jade accent and sunny yellow highlights. The home page pairs a reference-inspired hero (organic portrait mask, hand-drawn scribble ring and accent marks) with a compact preview hub, while every section lives on its own dedicated page. Light is the first-visit default, and a full dark-forest theme (plus editable brand colour presets) is one click away.
+The interface uses a modern editorial design language: a warm paper canvas, warm near-black ink, **Instrument Sans** paired with **Instrument Serif** display type, and a brick-red accent. The home page pairs an editorial hero — supporting both a transparent-background cutout portrait on an open stage and a framed standard photo — with a compact preview hub, while every section lives on its own dedicated page. Light is the first-visit default, a full dark theme is one click away, and visitors can switch the accent colour themselves from the header or mobile menu.
 
 The product is white-label by design: no personal content is hardcoded in the frontend, and site name, logo, favicon, brand colour, default theme, SEO copy, contact details and footer text are all managed from **Admin → Settings**.
 
@@ -16,20 +16,21 @@ The product is white-label by design: no personal content is hardcoded in the fr
 
 ### Public site
 
-- **Home** — reference-inspired hero (organic portrait mask with fallback initials, hand-drawn scribble ring, yellow accent dashes/sparkle, large green headline, specialty chips, dark pill CTA plus round explore button, stat cards, location/socials, résumé link) followed by a compact preview hub: one card per visible section with a live excerpt and a link to its dedicated page, plus a dark contact CTA band.
+- **Home** — editorial hero (framed standard photo or transparent cutout portrait on an open stage, with a graceful opaque-photo fallback and initials fallback, Instrument Serif headline, specialty chips, primary actions, stat cards, location/socials, résumé link and a dynamic **Download CV** button) followed by a compact preview hub: one card per visible section with a live excerpt and a link to its dedicated page, plus a contact CTA band.
 - **Dedicated section pages** — `/about`, `/skills`, `/experience`, `/projects`, `/education`, `/certifications`, `/achievements`, `/gallery`, `/resume` and `/contact`. Each page has its own SEO title/description, numbered header, section content, a “Continue exploring” rail of the other available pages, and an unavailable state when a section is hidden or empty. Hiding a section removes its page, nav links and preview card together.
 - **Navigation** — stored `#section` anchors (the seeded `#home`, `#about`, `#projects`, `#experience`, `#contact`) resolve automatically to their dedicated pages; external URLs, `mailto:`, `tel:` and direct paths pass through. Active state is route-aware on both public and preview routes.
 - **About** — rich text, optional image and editable stat cards.
 - **Skills** — grouped by category, icon (brand glyph or Lucide), optional icon image, optional proficiency bar and visibility controls.
-- **Experience & Education** — rounded editorial timelines with date ranges, current-position handling, logos, descriptions, responsibilities and technologies.
+- **Experience & Education** — editorial timelines with date ranges, current-position handling, logos, descriptions, responsibility bullets and technologies.
 - **Certifications** — cards with detail dialog, certificate preview, credential ID, verification link and featured flag.
-- **Projects** — category filters, featured ordering, cover images, detail pages at `/projects/:slug` with Markdown-style rich text, screenshot gallery/lightbox, tech stack, GitHub and live links.
+- **Projects** — visual showcase with featured ordering, category filters, cover images, detail pages at `/projects/:slug` with Markdown-style rich text, screenshot gallery/lightbox, tech stack, GitHub and live links.
 - **Gallery** — responsive masonry-style grid, category filters, lightbox with previous/next and zoom, lazy-loaded images.
 - **Achievements & Activities** — category icons, organization, date, description and external link.
-- **Résumé** — active PDF with view and forced-download actions (managed atomically from the dashboard).
+- **Résumé & dynamic CV** — **Download CV** builds a fresh PDF in the browser from live portfolio data (profile/contact, summary, experience, education/training, certifications, skills, projects, achievements), so the PDF updates whenever Admin content changes. An uploaded PDF remains available as an optional secondary résumé download.
 - **Contact** — validated form (React Hook Form + Zod) that writes through a controlled, rate-limited Supabase RPC. Messages land in the admin inbox. Submissions are disabled inside preview mode.
-- **Footer** — dark forest panel with dynamic copyright year, editable heading/description, quick navigation, social links and back-to-top.
-- **Polish** — light/dark toggle with the saved preference applied before first paint, editable brand colour with curated presets (Jade, Emerald, Teal, Cobalt, Plum, Oxblood, Amber, Charcoal), default theme setting (light, dark or system), English + Nepali UI dictionaries (typed for completeness), dynamic SEO/Open Graph tags, JSON-LD, custom 404, sitemap and robots.
+- **Footer** — dark ink panel with dynamic copyright year, editable heading/description, quick navigation, social links and back-to-top. No admin link is exposed in the public footer.
+- **Polish** — light/dark toggle with the saved preference applied before first paint, admin-configured default accent plus a visitor-facing accent switcher (Brick Red, Cobalt Blue, Forest Green, Plum, Amber, Charcoal; persisted in `localStorage`), default theme setting (light, dark or system), English + Nepali UI dictionaries (typed for completeness), dynamic SEO/Open Graph tags, JSON-LD, custom 404, sitemap and robots.
+- **Privacy-friendly visitor tracking** — public page views are recorded only on the deployed site (never on localhost, admin, preview or bot traffic) without requesting browser location permission. Approximate region comes from timezone/edge country headers; raw IPs and user agents are never stored.
 
 ### Admin dashboard (`/admin`)
 
@@ -37,7 +38,8 @@ The product is white-label by design: no personal content is hardcoded in the fr
 - Sidebar layout with mobile sheet navigation, unread inbox badge, theme toggle and sign-out.
 - Overview with live content counts, recent messages and quick links.
 - Full CRUD with confirmations, loading skeletons, empty/error states, success/error toasts and publish/visibility toggles for:
-  Hero, About (with stats), Skills (categories + skills), Experience, Education, Certifications, Projects (with screenshot manager), Gallery (categories + bulk photo upload), Achievements, Résumé, Social links, Inbox, Media library and Settings.
+  Hero (profile photo, standard-photo / cutout presentation), About (with stats), Skills (categories + skills), Experience (logos, bullets, technologies, current role), Education, Certifications, Projects (with screenshot manager), Gallery (categories + bulk photo upload), Achievements, Résumé, Social links, Inbox, Visitors analytics, Media library and Settings.
+- **Visitor analytics (`/admin/visitors`)** — 7/30/90-day views and approximate unique visitors, today/all-time totals, daily chart, top pages, traffic sources, approximate regions, devices/browsers and recent visits, with a one-click clear action. Powered by admin-only `get_visitor_stats` and `admin_clear_page_views` RPCs; the Overview dashboard also shows a 30-day visitor tile.
 - **Website settings** — identity, branding colour, default theme, SEO/OG fields, contact details, footer copy, plus drag-and-drop ordering & visibility for sections and navigation items.
 - **Media library** — XHR uploads with real progress, bucket rules enforced client-side and server-side, usage tracking (`get_media_usage`) so only unused files can be deleted, and automatic rollback of orphaned uploads.
 - **Live draft preview** — `/admin/preview`, `/admin/preview/:section` (`/admin/preview/about` … `/admin/preview/contact`) and `/admin/preview/projects/:slug` render unpublished and hidden content for signed-in administrators only, with draft badges, a preview bar, and navigation that stays inside preview mode.
@@ -51,7 +53,7 @@ The product is white-label by design: no personal content is hardcoded in the fr
 | UI | React 19, React Router 7, Tailwind CSS 4, Radix primitives, Lucide icons, Sonner |
 | Data | Supabase JS 2, TanStack Query 5 |
 | Forms | React Hook Form 7, Zod 4 |
-| Build | Vite 8, TypeScript 6, Fontsource variable font (Plus Jakarta Sans) |
+| Build | Vite 8, TypeScript 6, Fontsource fonts (Instrument Sans variable + Instrument Serif) |
 | Tests | Vitest 5, PGlite (runs the real migrations against in-memory Postgres) |
 | Hosting | Cloudflare Pages (static SPA) |
 
@@ -62,7 +64,7 @@ The product is white-label by design: no personal content is hardcoded in the fr
 **Prerequisites:** Node.js ≥ 20.19 (Node 22 LTS recommended), npm, and a Supabase project.
 
 1. **Set up Supabase** — follow [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). In short:
-   - Run the nine SQL migrations in `supabase/migrations/` in order (or `supabase db push`).
+   - Run the eleven SQL migrations in `supabase/migrations/` in order (or `supabase db push`).
    - Create an admin user in Supabase Auth.
    - Insert that user's UUID into `public.admin_users`.
 2. **Configure environment**
@@ -88,7 +90,7 @@ The frontend ships with no personal content or hardcoded identity. To launch a n
 3. **Brand it from Admin → Settings** — site name, logo/favicon, primary colour preset (or any 6-digit hex), default theme, SEO/OG copy, contact details and footer text. The brand colour drives buttons, links, focus rings, active nav states and icon tints through CSS variables, in both light and dark themes.
 4. **Publish content** — publish the hero profile in **Admin → Hero** to take the site out of “Coming soon”, then add sections. Empty sections hide themselves automatically; every section that has published content gets a dedicated page, a home preview card and a sitemap entry.
 5. **Preview before revealing** — `/admin/preview` shows the home page and `/admin/preview/:section` shows each section page with drafts and hidden rows, for signed-in admins only.
-6. **Rebrand the shell if needed** — the palette, radius and shadow tokens live in `src/index.css`, the font is imported in `src/main.tsx` (`@fontsource-variable/plus-jakarta-sans`), the accent presets live in `src/lib/theme.ts`, and section routes/descriptions live in `src/features/portfolio/sections.ts` and `src/i18n/translations.ts`.
+6. **Rebrand the shell if needed** — the palette, radius and shadow tokens live in `src/index.css`, the fonts are imported in `src/main.tsx` (`@fontsource-variable/instrument-sans` and `@fontsource/instrument-serif`), the accent presets live in `src/lib/theme.ts`, and section routes/descriptions live in `src/features/portfolio/sections.ts` and `src/i18n/translations.ts`.
 
 ---
 
@@ -129,7 +131,7 @@ The post-build script reads the anonymous `get_portfolio` RPC when Supabase cred
 | `/projects/:slug` | Public project detail page (only while the Projects section is public). |
 | `/admin/login` | Administrator sign-in. |
 | `/admin` | Dashboard overview. |
-| `/admin/hero`, `/admin/about`, `/admin/skills`, `/admin/experience`, `/admin/education`, `/admin/certifications`, `/admin/projects`, `/admin/gallery`, `/admin/achievements`, `/admin/resume`, `/admin/social-links`, `/admin/inbox`, `/admin/media`, `/admin/settings` | Content management. |
+| `/admin/hero`, `/admin/about`, `/admin/skills`, `/admin/experience`, `/admin/education`, `/admin/certifications`, `/admin/projects`, `/admin/gallery`, `/admin/achievements`, `/admin/resume`, `/admin/social-links`, `/admin/inbox`, `/admin/visitors`, `/admin/media`, `/admin/settings` | Content management and visitor analytics. |
 | `/admin/preview` | Live draft preview of the home page (admin only). |
 | `/admin/preview/:section` | Live draft preview of a section page, including hidden/draft rows (admin only). |
 | `/admin/preview/projects/:slug` | Live draft preview of a project (admin only). |
@@ -151,16 +153,16 @@ The post-build script reads the anonymous `get_portfolio` RPC when Supabase cred
 │  ├─ features/
 │  │  ├─ admin/                # Schemas, API hooks, admin helpers (sortable lists, uploaders, dialogs)
 │  │  ├─ auth/                 # AuthProvider, route guard, safe redirect helper
-│  │  ├─ portfolio/            # Public data hooks, section route registry, PortfolioShell, HeroSection, HomePreviews, section renderer
-│  │  └─ theme/                # Theme + brand colour provider
+│  │  ├─ portfolio/            # Public data hooks, section route registry, PortfolioShell, HeroSection, HomePreviews, PageViewTracker, section renderer
+│  │  └─ theme/                # Theme, brand colour and visitor accent provider
 │  ├─ hooks/                   # useSeo and shared hooks
 │  ├─ i18n/                    # Typed English/Nepali dictionaries + provider
-│  ├─ lib/                     # env, supabase client, storage, icons, theme, utils, errors
+│  ├─ lib/                     # env, supabase client, storage, icons, theme, cv, visitors, utils, errors
 │  ├─ pages/                   # HomePage, SectionPage, ProjectDetailPage, admin pages + previews
 │  ├─ types/                   # Shared TypeScript domain types
 │  ├─ App.tsx / main.tsx       # Routing, providers, entry point
-│  └─ index.css                # Tailwind v4 theme tokens (cream/jade + dark forest), component classes
-├─ supabase/migrations/        # 9 ordered SQL migrations (schema, seed, RLS, RPCs, storage, grants, defaults)
+│  └─ index.css                # Tailwind v4 theme tokens (warm paper/ink + dark theme), component classes
+├─ supabase/migrations/        # 11 ordered SQL migrations (schema, seed, RLS, RPCs, storage, grants, defaults, analytics)
 ├─ tests/                      # Vitest unit tests + PGlite database tests
 ├─ .env.example
 ├─ SUPABASE_SETUP.md
@@ -178,6 +180,7 @@ The post-build script reads the anonymous `get_portfolio` RPC when Supabase cred
 - **Authorization** — `public.is_admin()` is evaluated inside RLS policies, Storage policies and RPCs. The `admin_users` table is not exposed to API roles at all; it can only be edited from the SQL editor or with the service-role key.
 - **Public reads** — anonymous visitors can read only published/visible rows through RLS. The `get_portfolio` and `get_project` RPCs return the same filtered data, and require an administrator to request `p_preview = true`.
 - **Contact form** — `contact_messages` has no direct insert grant for `anon` or `authenticated`. The only write path is `public.submit_contact_message(...)`, which validates lengths, normalizes the email and limits each email to 3 messages per 15 minutes. The UI also includes a hidden honeypot field that silently discards bot submissions, and sending is disabled inside `/admin/preview`.
+- **Visitor analytics privacy** — `page_views` and `page_view_salt` have RLS enabled with no direct `anon` or `authenticated` access. Public pages write only through `track_page_view(...)`, which ignores `/admin` routes, bots and bursts, discards raw IPs/user agents and keeps a salted hash solely for approximate unique counts. Statistics and clearing are restricted to administrators via `get_visitor_stats()` and `admin_clear_page_views()`. No browser location permission is ever requested.
 - **Storage** — all six buckets are public-read because images and the résumé are served directly to visitors. Writes/updates/deletes are restricted to administrators. **Do not upload private or sensitive documents.**
 - **No secrets in the client** — only the publishable/anon key and project URL are bundled. Never define a `VITE_` variable containing the `service_role` key.
 - **Résumé invariant** — at most one active résumé is possible (partial unique index). `admin_activate_resume` swaps the active row atomically.
@@ -193,8 +196,8 @@ See [docs/DATABASE.md](./docs/DATABASE.md) for the complete table, policy and fu
 npm test
 ```
 
-- **Database tests** (`tests/database/portfolio.test.ts`) boot the real migration SQL on an in-memory PGlite database with Supabase-style `auth`/`storage` stand-ins, then verify RLS, public/admin read rules, contact rate limits, reordering, résumé activation and storage policies as different roles.
-- **Unit tests** (`tests/unit/`) cover validation schemas, URL/slug/format helpers, storage bucket rules, portfolio normalization, auth redirect safety, icon suggestions, translation completeness and the multi-page section registry (route resolution, `#anchor` → page mapping, preview paths and active navigation state).
+- **Database tests** (`tests/database/portfolio.test.ts`) boot the real migration SQL on an in-memory PGlite database with Supabase-style `auth`/`storage` stand-ins, then verify RLS, public/admin read rules, contact rate limits, reordering, résumé activation, visitor tracking privacy/limits and storage policies as different roles.
+- **Unit tests** (`tests/unit/`) cover validation schemas, URL/slug/format helpers, storage bucket rules, portfolio normalization, auth redirect safety, icon suggestions, translation completeness, the multi-page section registry (route resolution, `#anchor` → page mapping, preview paths and active navigation state), generated CV formatting/sanitisation and visitor analytics helpers.
 
 ---
 

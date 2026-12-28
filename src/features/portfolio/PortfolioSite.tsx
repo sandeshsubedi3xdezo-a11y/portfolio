@@ -152,13 +152,14 @@ export function PortfolioSite({ preview = false }: PortfolioSiteProps) {
       navigation={data.navigation_items}
       anchors={sectionAnchors}
       socials={data.social_links}
+      data={data}
       preview={preview}
     >
       <HeroSection
+        data={data}
         profile={profile}
         settings={settings}
         socials={data.social_links}
-        resume={data.resume}
         stats={data.about?.stats ?? []}
         contactHref={contactHref}
         projectsHref={projectsHref}

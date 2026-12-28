@@ -29,6 +29,7 @@ const validProfile = {
   availability_label: 'Open to work',
   typing_titles: 'Product Engineer\nDesign Engineer',
   profile_image_url: '',
+  portrait_style: 'photo',
   is_published: true,
 }
 
@@ -121,6 +122,8 @@ describe('hero, about and skills schemas', () => {
   it('accepts a valid profile and flags invalid optional URLs', () => {
     expect(profileSchema.safeParse(validProfile).success).toBe(true)
     expect(profileSchema.safeParse({ ...validProfile, profile_image_url: 'javascript:alert(1)' }).success).toBe(false)
+    expect(profileSchema.safeParse({ ...validProfile, portrait_style: 'cutout' }).success).toBe(true)
+    expect(profileSchema.safeParse({ ...validProfile, portrait_style: 'sticker' }).success).toBe(false)
     expect(profileSchema.safeParse({ ...validProfile, short_intro: 'too short' }).success).toBe(false)
   })
 

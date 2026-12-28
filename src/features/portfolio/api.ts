@@ -16,7 +16,9 @@ export function normalizePortfolio(raw: unknown): PortfolioData {
   return {
     ...EMPTY_PORTFOLIO,
     settings: data.settings ?? null,
-    profile: data.profile ?? null,
+    profile: data.profile
+      ? { ...data.profile, portrait_style: data.profile.portrait_style === 'cutout' ? 'cutout' : 'photo' }
+      : null,
     about: data.about ? { ...data.about, stats: data.about.stats ?? [] } : null,
     skill_categories: data.skill_categories ?? [],
     skills: data.skills ?? [],

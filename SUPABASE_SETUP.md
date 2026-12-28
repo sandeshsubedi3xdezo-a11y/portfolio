@@ -18,7 +18,7 @@ You now have a project with Postgres, Auth, Storage and a REST API. The frontend
 
 ## 2. Run the database migrations
 
-The repository contains nine ordered migration files in `supabase/migrations/`:
+The repository contains eleven ordered migration files in `supabase/migrations/`:
 
 | Order | File | What it creates |
 | --- | --- | --- |
@@ -30,13 +30,15 @@ The repository contains nine ordered migration files in `supabase/migrations/`:
 | 06 | `20260101000006_storage.sql` | Six storage buckets and their policies |
 | 07 | `20260101000007_grants.sql` | Explicit role grants for `anon`, `authenticated`, `service_role` |
 | 08 | `20260101000008_classic_defaults.sql` | Intermediate palette defaults from an earlier template release (kept for migration history) |
-| 09 | `20260101000009_jade_defaults.sql` | Current defaults: jade accent (`#0f6b57`) and light theme, migrating older template defaults |
+| 09 | `20260101000009_jade_defaults.sql` | Intermediate palette defaults from an earlier template release (kept for migration history) |
+| 10 | `20260101000010_editorial_defaults.sql` | Current defaults: brick accent (`#b4432f`), light theme, `profiles.portrait_style` (`photo` / `cutout`) and refreshed `get_portfolio` |
+| 11 | `20260101000011_visitor_analytics.sql` | Privacy-friendly visitor analytics: `page_views` and private salt table, `track_page_view`, `get_visitor_stats`, `admin_clear_page_views` |
 
 ### Option A — SQL Editor (recommended, no tooling needed)
 
 1. In the Supabase dashboard open **SQL Editor → New query**.
 2. Paste the full contents of `20260101000001_foundation.sql` and click **Run**.
-3. Repeat, in order, for migrations **02 → 09**.
+3. Repeat, in order, for migrations **02 → 11**.
 
 Notes:
 
@@ -55,7 +57,7 @@ npx supabase link --project-ref <your-project-ref>
 npx supabase db push
 ```
 
-This repository does not ship a `supabase/config.toml`, so run `npx supabase init` first if your CLI version requires one. The CLI applies the same nine files in filename order.
+This repository does not ship a `supabase/config.toml`, so run `npx supabase init` first if your CLI version requires one. The CLI applies the same eleven files in filename order.
 
 ### Verify the migrations succeeded
 
@@ -71,7 +73,7 @@ select
   (select count(*) from public.skill_categories) as skill_categories; -- 5
 ```
 
-The seeded rows are structural defaults only: no bio, portrait, projects or résumé are inserted. The default brand colour is jade (`#0f6b57`) with light as the first-visit theme. The seeded navigation links use `#home`, `#about`, `#projects`, `#experience` and `#contact`; the app resolves each `#section` anchor to its dedicated page (`/`, `/about`, `/projects`, `/experience`, `/contact`). Until you publish the hero profile, the public site shows a **“Coming soon”** screen.
+The seeded rows are structural defaults only: no bio, portrait, projects or résumé are inserted. The default brand colour is brick (`#b4432f`) with light as the first-visit theme, and the hero portrait style defaults to `photo` (switch to `cutout` for a transparent-background PNG on the open hero stage). The seeded navigation links use `#home`, `#about`, `#projects`, `#experience` and `#contact`; the app resolves each `#section` anchor to its dedicated page (`/`, `/about`, `/projects`, `/experience`, `/contact`). Until you publish the hero profile, the public site shows a **“Coming soon”** screen. Visitor analytics are stored in `public.page_views` with no raw IP addresses and no browser location prompt; localhost, admin, preview and bot traffic is ignored.
 
 > `pgcrypto` is not required — the schema uses Postgres' built-in `gen_random_uuid()`.
 
@@ -208,14 +210,15 @@ Start the dev server (`npm run dev`) and visit `http://localhost:5173/admin`:
 1. Sign in with the administrator email and password from step 3.
 2. You should land on the dashboard overview. If sign-in fails with “This account does not have administrator access”, the allow-list row from step 4 is missing or has the wrong UUID.
 3. Complete the site before sharing it:
-   - **Settings → Branding & SEO** — site name, logo, true brand colour (presets include Jade, Emerald, Teal, Cobalt, Plum, Oxblood, Amber and Charcoal), default theme, SEO title/description, Open Graph image, contact details, footer copy.
-   - **Hero** — name, title, intro, location, availability, typing titles, portrait upload, and switch **Published** on. This removes the “Coming soon” screen.
+   - **Settings → Branding & SEO** — site name, logo, true brand colour (presets include Brick Red, Cobalt Blue, Forest Green, Plum, Amber and Charcoal), default theme, SEO title/description, Open Graph image, contact details, footer copy.
+   - **Hero** — name, title, intro, location, availability, typing titles, profile photo upload, portrait presentation (**Standard photo — framed portrait** or **Cutout — transparent PNG on an open stage**; opaque photos fall back gracefully), then switch **Published** on. This removes the “Coming soon” screen.
    - **About** — bio, heading, image, stats, then publish.
-   - **Résumé** — upload a PDF and activate it.
+   - **Résumé** — an optional uploaded PDF appears alongside the dynamic **Download CV** PDF that is generated in the browser from your live website content. Upload a PDF if you want a secondary résumé download, then activate it.
    - **Skills / Experience / Education / Certifications / Projects / Gallery / Achievements / Social links** — add content and publish or make visible.
    - **Settings → Sections & navigation** — reorder, rename or hide sections and nav items. Each visible, non-empty section gets its own page (`/about`, `/skills`, `/experience`, `/projects`, `/education`, `/certifications`, `/achievements`, `/gallery`, `/resume`, `/contact`) plus a preview card on the home page.
 4. Use **Preview draft** in the dashboard header to see unpublished and hidden content exactly as it will appear — the home page (`/admin/preview`), each section page (`/admin/preview/about`, `/admin/preview/projects`, …) and project detail pages (`/admin/preview/projects/<slug>`).
 5. Send a test message from the public contact form (`/contact`) and confirm it appears in **Admin → Inbox**. Contact submissions are intentionally disabled inside preview mode.
+6. Open **Admin → Visitors** after visiting the deployed public site to see page views, approximate regions (timezone/edge country only — no location permission prompt) and traffic sources. Localhost visits are intentionally not recorded.
 
 ---
 
@@ -223,11 +226,12 @@ Start the dev server (`npm run dev`) and visit `http://localhost:5173/admin`:
 
 Run through this list before going live:
 
-- [ ] Migrations 01–09 applied in order without errors.
+- [ ] Migrations 01–11 applied in order without errors.
 - [ ] Admin user created in **Authentication → Users** and added to `public.admin_users`.
 - [ ] Public sign-ups disabled under Authentication → Providers → Email.
 - [ ] No `service_role` / secret key appears anywhere in `.env.local`, source code or host environment variables.
 - [ ] `contact_messages` inserts only happen through the contact form RPC (`submit_contact_message`); direct table inserts by `anon` are denied by grants + RLS.
+- [ ] `page_views` and `page_view_salt` are inaccessible directly to `anon` / `authenticated`; only `track_page_view` accepts public writes and `get_visitor_stats` / `admin_clear_page_views` require an administrator. No raw IPs are stored.
 - [ ] Storage buckets are understood to be public-read; nothing private is uploaded.
 - [ ] Visiting `/admin` while signed out redirects to `/admin/login`.
 - [ ] Signed in as a non-admin Auth user (optional test): the app signs you out and RLS returns no admin data.

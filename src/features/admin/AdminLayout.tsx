@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   BadgeCheck,
+  BarChart3,
   Briefcase,
   Database,
   Eye,
@@ -70,6 +71,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Site',
     items: [
       { to: '/admin/inbox', label: 'Inbox', icon: Inbox },
+      { to: '/admin/visitors', label: 'Visitors', icon: BarChart3 },
       { to: '/admin/media', label: 'Media library', icon: Database },
       { to: '/admin/settings', label: 'Settings', icon: Settings },
     ],

@@ -6,6 +6,7 @@
 
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
+export type PortraitStyle = 'photo' | 'cutout'
 export type AchievementCategory =
   | 'award'
   | 'competition'
@@ -47,6 +48,8 @@ export interface Profile extends AuditFields {
   availability_label: string
   typing_titles: string[]
   profile_image_url: string | null
+  /** How the hero portrait is staged: framed photo or freestanding cutout. */
+  portrait_style: PortraitStyle
   is_published: boolean
 }
 
@@ -255,6 +258,72 @@ export interface ContactMessage extends AuditFields {
   message: string
   is_read: boolean
   is_archived: boolean
+}
+
+export interface VisitorDailyPoint {
+  day: string
+  views: number
+  visitors: number
+}
+
+export interface VisitorPathRow {
+  path: string
+  views: number
+  visitors: number
+}
+
+export interface VisitorReferrerRow {
+  source: string
+  views: number
+  visitors: number
+}
+
+export interface VisitorLocationRow {
+  country: string
+  timezone: string
+  views: number
+  visitors: number
+}
+
+export interface VisitorDeviceRow {
+  device: string
+  views: number
+  visitors: number
+}
+
+export interface VisitorBrowserRow {
+  browser: string
+  views: number
+}
+
+export interface VisitorRecentRow {
+  id: number
+  viewed_at: string
+  path: string
+  referrer: string | null
+  country: string | null
+  timezone: string | null
+  device: string
+  browser: string | null
+}
+
+/** Response from the admin-only public.get_visitor_stats() RPC. */
+export interface VisitorStats {
+  days: number
+  range_start: string
+  range_end: string
+  total_views: number
+  unique_visitors: number
+  views_today: number
+  unique_today: number
+  all_time_views: number
+  daily_views: VisitorDailyPoint[]
+  top_pages: VisitorPathRow[]
+  top_referrers: VisitorReferrerRow[]
+  locations: VisitorLocationRow[]
+  devices: VisitorDeviceRow[]
+  browsers: VisitorBrowserRow[]
+  recent: VisitorRecentRow[]
 }
 
 /** Single payload returned by the public.get_portfolio() RPC. */

@@ -2,7 +2,7 @@
 
 The portfolio backend lives entirely in Supabase: PostgreSQL tables, Row Level Security, `SECURITY DEFINER` RPC functions and six Storage buckets. The frontend never uses a server of its own and never sees a `service_role` key.
 
-- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000009_jade_defaults.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)). Migration 08 sets the earlier classic-editorial palette defaults (`#7a2e2a`, light) and is kept for history; migration 09 sets the current defaults (jade accent `#0f6b57`, light theme) and updates installs still using either older template accent.
+- **Migrations:** `supabase/migrations/20260101000001_foundation.sql` … `20260101000011_visitor_analytics.sql` (apply in order — see [SUPABASE_SETUP.md](../SUPABASE_SETUP.md)). Migrations 08 and 09 are earlier palette defaults kept for history; migration 10 sets the current defaults (brick accent `#b4432f`, light theme, `profiles.portrait_style`) and refreshes `get_portfolio`; migration 11 adds privacy-friendly visitor analytics (`page_views`, `page_view_salt` and three RPCs).
 - **TypeScript mirror:** `src/types/portfolio.ts` and `src/features/admin/schemas.ts`.
 - **Verification:** `tests/database/portfolio.test.ts` runs the real migrations on PGlite and asserts the behaviours documented here.
 
@@ -41,8 +41,8 @@ All content tables use `uuid` primary keys defaulting to `gen_random_uuid()` and
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
-| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#0f6b57`), `default_theme` (`light`/`dark`/`system`, default `light`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
-| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `is_published` (default false) | Hero content. Public reads require `is_published = true`. `typing_titles` are displayed as a static specialties list under the professional title. |
+| `site_settings` | `singleton` (unique), `site_name` (1–80 chars, default `'Portfolio'`), `site_logo_url`, `favicon_url`, `primary_color` (`#rrggbb`, default `#b4432f`), `default_theme` (`light`/`dark`/`system`, default `light`), `seo_title` (≤120), `seo_description` (≤320), `og_image_url`, `contact_email`, `contact_phone`, `location`, `footer_heading`, `footer_description` | One row seeded by migration 03. Publicly readable. |
+| `profiles` | `singleton` (unique), `full_name`, `professional_title`, `short_intro` (≤700), `location`, `availability_status`, `availability_label`, `typing_titles text[]`, `profile_image_url`, `portrait_style` (`photo`/`cutout`, default `photo`), `is_published` (default false) | Hero content. Public reads require `is_published = true`. `typing_titles` are displayed as a static specialties list under the professional title. `portrait_style` selects a framed standard photo or transparent cutout on the hero stage; opaque images selected as cutout fall back to the framed view in the UI. |
 | `about` | `singleton` (unique), `heading`, `bio`, `background`, `interests text[]`, `image_url`, `is_published` (default false) | One row seeded unpublished. |
 | `about_stats` | `about_id → about(id) ON DELETE CASCADE`, `label` (1–80), `value` (1–40), `display_order` | Indexed on `(about_id, display_order)`. |
 
@@ -65,12 +65,14 @@ All content tables use `uuid` primary keys defaulting to `gen_random_uuid()` and
 | `navigation_items` | `label` (1–60), `href` (1–500), `display_order`, `is_visible` | Seeded with 5 links. Public reads require `is_visible`. |
 | `section_settings` | `section_key` (unique, `^[a-z][a-z0-9_-]{1,40}$`), `label` (1–80), `is_visible`, `display_order` | Seeded with 10 sections (`about, skills, experience, projects, education, certifications, achievements, gallery, resume, contact`). Public reads require `is_visible`. |
 
-### Media, résumés and auth
+### Media, résumés, analytics and auth
 
 | Table | Columns | Constraints & notes |
 | --- | --- | --- |
 | `media` | `bucket` in (`profile`, `certifications`, `projects`, `gallery`, `resumes`, `organizations`), `path`, `url`, `file_name` (1–255), `mime_type` (≤120), `size_bytes` (≥0), `folder` (≤120), `uploaded_by → auth.users(id) ON DELETE SET NULL default auth.uid()`, `created_at` | `unique (bucket, path)`. Admin-only via RLS; no `anon` access at all. |
 | `resumes` | `file_name` (1–255), `file_path` (unique), `file_size` (≥0), `mime_type` (must equal `application/pdf`), `is_active` (default false), `uploaded_by → auth.users(id) ON DELETE SET NULL default auth.uid()` | Partial unique index `resumes_single_active_idx ON (is_active) WHERE is_active = true` allows at most one active résumé. Public reads require `is_active`. |
+| `page_views` | `id bigint generated always as identity`, `viewed_at` (default `now()`), `path` (≤300), `referrer_host` (host only), `country` (2-letter code), `timezone` (≤64), `language` (≤16), `device` (`desktop`/`tablet`/`mobile`), `browser`, `visitor_key` (salted MD5 hash) | Created by migration 11. Indexes on `(viewed_at desc)`, `(path)` and `(visitor_key, viewed_at desc)`. RLS enabled with **no** `anon`/`authenticated` privileges or policies — written only through `track_page_view()`, read only through admin-only `get_visitor_stats()`. Never stores raw IP addresses or user agents. |
+| `page_view_salt` | `id boolean PK default true check (id)`, `salt` | Private per-install salt used by `track_page_view()` to hash visitor fingerprints. RLS enabled; no API role access. |
 | `admin_users` | `user_id uuid PK → auth.users(id) ON DELETE CASCADE`, `display_name`, `created_at` | Allow-list for `public.is_admin()`. RLS enabled and **no policies or grants** for API roles — editable only from the SQL editor / service role. |
 
 ---
@@ -99,7 +101,7 @@ Client-side upload rules (`BUCKET_RULES` in `src/lib/storage.ts`) mirror the siz
 
 ## 4. Functions (RPC reference)
 
-All functions are `SECURITY DEFINER` with `search_path = ''`. Execute grants are defined in migration 07.
+All functions are `SECURITY DEFINER` with `search_path = ''`. Execute grants are defined in migration 07, with analytics grants in migration 11.
 
 | Function | Signature | Execute allowed | Behaviour |
 | --- | --- | --- | --- |
@@ -110,6 +112,9 @@ All functions are `SECURITY DEFINER` with `search_path = ''`. Execute grants are
 | `admin_reorder(p_table text, p_ids uuid[])` | `→ void` (volatile) | `authenticated`, `service_role` | Administrator only (else `42501`). Accepts a whitelisted table name and assigns `display_order = i * 10` to the supplied ids in order. Allow-list: `about_stats`, `skill_categories`, `skills`, `experiences`, `education`, `certifications`, `projects`, `project_images`, `gallery_categories`, `gallery_images`, `achievements`, `social_links`, `navigation_items`, `section_settings`. Unknown tables raise `22023`. |
 | `admin_activate_resume(p_id uuid)` | `→ void` (volatile) | `authenticated`, `service_role` | Administrator only. Atomically deactivates the currently active résumé and activates `p_id` (raises `P0002` when missing, `42501` when not admin). Preserves the single-active unique index. |
 | `get_media_usage()` | `→ table(media_id uuid, usage_count bigint)` (stable) | `authenticated`, `service_role` | Administrator only. Counts references to each `media` row's URL (or path for résumés) across profile, about, site settings, skills, experiences, education, certifications, projects, project images, gallery images, achievements and résumés. |
+| `track_page_view(p_path, p_referrer, p_timezone, p_language)` | `(text, text, text, text) → void` (volatile) | `anon`, `authenticated`, `service_role` | The only public write path for analytics. Trims the path and ignores invalid paths, `/admin%` routes, obvious bots/headless browsers, and visitors exceeding **120 views per hour**. Keeps only the referrer host (dropping self and localhost referrers), normalizes timezone/language, derives device and browser family from the request user agent, accepts a 2-letter edge country header when present, and stores a salted MD5 visitor hash for approximate unique counts. Raw IPs and user agents are discarded. |
+| `get_visitor_stats(p_days integer default 30)` | `→ jsonb` (stable) | `authenticated`, `service_role` | Administrator only (else `42501`). Clamps `p_days` to 1–365 and returns totals, unique visitors, today's counts, all-time views, a UTC daily series, top pages, referrers, approximate locations (country/timezone), devices, browsers and the latest 30 recent visits without exposing visitor hashes. |
+| `admin_clear_page_views()` | `→ bigint` (volatile) | `authenticated`, `service_role` | Administrator only (else `42501`). Deletes every row in `public.page_views` and returns the deleted count. |
 
 > **Why RPCs instead of many round trips?** The public site fetches once via `get_portfolio` and project pages via `get_project`, keeping the page fast and consistent. Admin CRUD uses direct table access protected by RLS.
 
@@ -136,7 +141,7 @@ RLS is enabled on every table. Policies are defined in `20260101000004_rls.sql`.
 | `gallery_images` | `is_visible` |
 | `social_links`, `navigation_items`, `section_settings` | `is_visible` |
 | `resumes` | `is_active` |
-| `contact_messages`, `media`, `admin_users` | no access |
+| `contact_messages`, `media`, `admin_users`, `page_views`, `page_view_salt` | no access |
 
 ### Administrators (`public.is_admin()`)
 
@@ -144,16 +149,18 @@ RLS is enabled on every table. Policies are defined in `20260101000004_rls.sql`.
 - `contact_messages`: `SELECT`, `UPDATE`, `DELETE` policies for administrators. There is deliberately **no `INSERT` policy** — inserts happen only through `submit_contact_message()`.
 - `media`: `ALL` policy for administrators; no `anon` grants.
 - `admin_users`: no policies at all; plus `REVOKE ALL` in migration 07. `is_admin()` reads it via `SECURITY DEFINER`.
+- `page_views` and `page_view_salt`: no RLS policies and no `anon`/`authenticated` table privileges. Aggregated reads and clearing happen only through `get_visitor_stats()` / `admin_clear_page_views()`, which check `public.is_admin()` internally; `track_page_view()` is the sole insert path for visitors.
 
 Because policies are permissive, an administrator's own authenticated requests satisfy both the admin policy and any public policy. Everyone else only ever sees published/visible rows.
 
-### Grants (migration 07)
+### Grants (migrations 07 and 11)
 
 - `SELECT` on publicly readable tables granted to `anon, authenticated` (combined with RLS).
 - `INSERT, UPDATE, DELETE` on admin-managed tables granted to `authenticated` (combined with `is_admin()` RLS).
 - `contact_messages`: `SELECT, UPDATE, DELETE` granted to `authenticated`; `anon` and direct inserts revoked.
 - `media`: all privileges revoked from `anon, authenticated`, then `SELECT, INSERT, UPDATE, DELETE` granted to `authenticated` (RLS restricts to admins).
 - `admin_users`: all revoked from `anon, authenticated`.
+- `page_views` and `page_view_salt`: all privileges revoked from `public, anon, authenticated`; granted only to `service_role` (migration 11). Function `EXECUTE` on `track_page_view` is granted to `anon, authenticated, service_role`; `get_visitor_stats` and `admin_clear_page_views` are revoked from `anon` and granted only to `authenticated, service_role`.
 - `service_role`: all privileges for trusted server-side tooling only.
 - Function `EXECUTE` grants per the RPC table above.
 
@@ -198,15 +205,18 @@ select count(*) from public.contact_messages where not is_read and not is_archiv
 
 -- Verify the single-active résumé invariant
 select id, file_name, is_active from public.resumes order by created_at desc;
+
+-- Clear collected visitor analytics (admin dashboard also exposes this action)
+select public.admin_clear_page_views();
 ```
 
 ---
 
 ## 9. Testing the database locally
 
-`tests/database/portfolio.test.ts` uses `@electric-sql/pglite` (`tests/helpers/pglite.ts`) to execute the nine migration files against an in-memory Postgres with small `auth`/`storage` stand-ins (including an `auth.uid()` shim that can switch roles between `anon`, `authenticated`, and `service_role`).
+`tests/database/portfolio.test.ts` uses `@electric-sql/pglite` (`tests/helpers/pglite.ts`) to execute the eleven migration files against an in-memory Postgres with small `auth`/`storage` stand-ins (including an `auth.uid()` shim that can switch roles between `anon`, `authenticated`, and `service_role`).
 
-The 13 database tests cover:
+The 14 database tests cover:
 
 - All required tables exist and structural seeds are present.
 - Unpublished/hidden content is invisible to visitors.
@@ -219,5 +229,6 @@ The 13 database tests cover:
 - Storage write policies for admins only.
 - `get_media_usage` admin-only access and counts.
 - Single-active-résumé constraint and atomic `admin_activate_resume`.
+- Visitor analytics: anonymous tracking, bot/admin/path filtering, referrer-host-only storage, hashed visitor keys, admin-only stats, no hash leakage and clearing.
 
 Run everything with `npm test`.

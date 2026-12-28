@@ -18,6 +18,7 @@ import { getErrorMessage } from '@/lib/errors'
 import { emptyToNull, linesToText, splitLines } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import type { Profile } from '@/types/portfolio'
@@ -32,6 +33,7 @@ function toFormValues(profile: Profile | null): ProfileFormValues {
     availability_label: profile?.availability_label ?? 'Available for new opportunities',
     typing_titles: linesToText(profile?.typing_titles ?? []),
     profile_image_url: profile?.profile_image_url ?? '',
+    portrait_style: profile?.portrait_style ?? 'photo',
     is_published: profile?.is_published ?? false,
   }
 }
@@ -63,6 +65,7 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
       availability_label: values.availability_label,
       typing_titles: splitLines(values.typing_titles).slice(0, 12),
       profile_image_url: emptyToNull(values.profile_image_url),
+      portrait_style: values.portrait_style,
       is_published: values.is_published,
     }
     try {
@@ -188,10 +191,43 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
                   value={field.value}
                   onChange={field.onChange}
                   error={fieldState.error?.message}
-                  hint="Square photos look best · JPG, PNG, WebP · up to 5 MB"
+                  hint="Standard photo: square JPG/PNG/WebP. Cutout: transparent-background PNG/WebP · up to 5 MB"
                 />
               )}
             />
+            <Controller
+              control={control}
+              name="portrait_style"
+              render={({ field }) => (
+                <Field
+                  label="Portrait presentation"
+                  htmlFor="profile-portrait-style"
+                  error={errors.portrait_style?.message}
+                  hint={
+                    field.value === 'cutout'
+                      ? 'Shown freestanding on the hero stage. Transparent PNG/WebP with the subject looking into the page works best.'
+                      : 'Shown in a clean editorial frame with object-cover cropping.'
+                  }
+                >
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger id="profile-portrait-style">
+                      <SelectValue placeholder="Choose a portrait style" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="photo">Standard photo — framed portrait</SelectItem>
+                      <SelectItem value="cutout">Cutout — transparent PNG on an open stage</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </Field>
+              )}
+            />
+            <div className="flex items-start gap-2.5 rounded-xl border border-border bg-muted/40 px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
+              <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
+              <span>
+                No cutout yet? Keep “Standard photo” selected — any normal photo still renders cleanly. If a cutout image
+                has an opaque background, the hero frames it gracefully instead of clipping the subject.
+              </span>
+            </div>
             <Controller
               control={control}
               name="is_published"
@@ -233,17 +269,26 @@ function ProfileForm({ profile }: { profile: Profile | null }) {
             <h2 className="text-sm font-semibold text-foreground">Live summary</h2>
           </div>
           <div className="rounded-2xl bg-surface-ink p-5 text-surface-ink-foreground">
-            {watched.profile_image_url ? (
-              <img
-                src={watched.profile_image_url}
-                alt=""
-                className="size-16 rounded-xl border border-surface-ink-foreground/15 object-cover"
-              />
-            ) : (
-              <span className="flex size-16 items-center justify-center rounded-xl border border-dashed border-surface-ink-foreground/20 bg-white/5 text-xs text-surface-ink-muted">
-                Photo
+            <div className="flex items-center gap-3">
+              {watched.profile_image_url ? (
+                <img
+                  src={watched.profile_image_url}
+                  alt=""
+                  className={
+                    watched.portrait_style === 'cutout'
+                      ? 'size-16 rounded-xl border border-surface-ink-foreground/15 bg-white/5 object-contain p-1'
+                      : 'size-16 rounded-xl border border-surface-ink-foreground/15 object-cover'
+                  }
+                />
+              ) : (
+                <span className="flex size-16 items-center justify-center rounded-xl border border-dashed border-surface-ink-foreground/20 bg-white/5 text-xs text-surface-ink-muted">
+                  Photo
+                </span>
+              )}
+              <span className="rounded-full border border-surface-ink-foreground/15 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-surface-ink-muted">
+                {watched.portrait_style === 'cutout' ? 'Cutout' : 'Standard photo'}
               </span>
-            )}
+            </div>
             <p className="mt-4 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-surface-ink-accent">
               {watched.availability_status ? watched.availability_label || 'Available' : 'Currently unavailable'}
             </p>

@@ -74,7 +74,7 @@ function ResumeCard({
           {resume.is_active ? (
             <span className="inline-flex items-center gap-1 text-[0.64rem] font-medium text-success">
               <CheckCircle2 className="size-3" aria-hidden="true" />
-              Shown on the public site
+              Shown alongside the generated CV
             </span>
           ) : null}
         </div>
@@ -127,7 +127,7 @@ function ResumeCard({
         title="Delete this résumé?"
         description={
           resume.is_active
-            ? `“${resume.file_name}” is currently live. Deleting it removes the résumé section from the public site until you activate another PDF.`
+            ? `“${resume.file_name}” is currently live as the secondary PDF. Deleting it removes that upload — visitors can still download the live generated CV.`
             : `“${resume.file_name}” and its stored PDF will be deleted permanently.`
         }
         confirmLabel="Delete résumé"
@@ -259,14 +259,28 @@ export default function ResumePage() {
     <div>
       <AdminPageHeader
         title="Résumé"
-        description="Upload PDF versions of your résumé and choose which one visitors view or download."
+        description="Visitors always get a live CV generated from your published content. Upload an optional PDF here as a secondary download."
       />
+
+      <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-start sm:gap-4 sm:p-6">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary-ink">
+          <FileText className="size-5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <h2 className="font-display text-xl font-normal tracking-tight">Live generated CV</h2>
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            The public Download CV button builds a fresh PDF in the visitor&apos;s browser from your published profile,
+            experience, education, certifications, skills, projects and achievements. Every edit you save in the
+            dashboard is reflected the next time someone downloads it — no upload needed.
+          </p>
+        </div>
+      </div>
 
       <div className="grid gap-6 xl:grid-cols-12">
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 xl:col-span-4">
-          <h2 className="font-display text-xl font-bold tracking-tight">Upload a PDF</h2>
+          <h2 className="font-display text-xl font-normal tracking-tight">Upload an optional PDF</h2>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Only the active résumé is shown publicly. Activating a new one automatically deactivates the previous file.
+            Only the active uploaded PDF is offered publicly alongside the generated CV. Activating a new one automatically deactivates the previous file.
           </p>
 
           <label
@@ -326,10 +340,10 @@ export default function ResumePage() {
 
         <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 xl:col-span-8">
           <div className="mb-5">
-            <h2 className="font-display text-xl font-bold tracking-tight">Uploaded résumés</h2>
+            <h2 className="font-display text-xl font-normal tracking-tight">Uploaded PDFs</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               {resumes.length} file{resumes.length === 1 ? '' : 's'}
-              {hasActive ? ' · one is currently live' : ' · nothing is live yet'}
+              {hasActive ? ' · one is shown alongside the generated CV' : ' · generated CV is still live without an upload'}
             </p>
           </div>
 
@@ -340,8 +354,8 @@ export default function ResumePage() {
           ) : resumes.length === 0 ? (
             <EmptyState
               icon={FileText}
-              title="No résumé uploaded yet"
-              description="Upload a PDF and it will switch on automatically as your active résumé."
+              title="No PDF uploaded yet"
+              description="The live generated CV already works. Upload a hand-formatted PDF if you want a secondary download."
             />
           ) : (
             <ul className="grid gap-3">

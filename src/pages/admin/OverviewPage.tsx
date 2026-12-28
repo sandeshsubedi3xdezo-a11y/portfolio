@@ -12,10 +12,11 @@ import {
   ListChecks,
   Mail,
   RefreshCw,
+  Users,
   Zap,
   type LucideIcon,
 } from 'lucide-react'
-import { useAdminRows, useAdminStats } from '@/features/admin/api'
+import { useAdminRows, useAdminStats, useVisitorStats } from '@/features/admin/api'
 import { AdminErrorState, AdminPageHeader } from '@/features/admin/components/AdminUI'
 import { getErrorMessage } from '@/lib/errors'
 import { useSeo } from '@/hooks/useSeo'
@@ -31,6 +32,7 @@ interface StatCard {
   hint: string
   icon: LucideIcon
   to: string
+  loading?: boolean
 }
 
 function StatTile({ card, loading }: { card: StatCard; loading: boolean }) {
@@ -124,6 +126,7 @@ function RecentMessage({ message }: { message: ContactMessage }) {
 
 export default function OverviewPage() {
   const statsQuery = useAdminStats()
+  const visitorQuery = useVisitorStats(30)
   const profilesQuery = useAdminRows<Profile>('profiles')
   const aboutQuery = useAdminRows<About>('about')
   const settingsQuery = useAdminRows<SiteSettings>('site_settings')
@@ -132,11 +135,18 @@ export default function OverviewPage() {
   useSeo({ title: 'Dashboard · Portfolio Studio', noindex: true })
 
   const stats = statsQuery.data
+  const visitorStats = visitorQuery.data
   const profile = profilesQuery.data?.[0] ?? null
   const about = aboutQuery.data?.[0] ?? null
   const settings = settingsQuery.data?.[0] ?? null
   const activeResume = (resumesQuery.data ?? []).some((resume) => resume.is_active)
-  const loading = statsQuery.isPending || profilesQuery.isPending || aboutQuery.isPending || settingsQuery.isPending || resumesQuery.isPending
+  const loading =
+    statsQuery.isPending ||
+    visitorQuery.isPending ||
+    profilesQuery.isPending ||
+    aboutQuery.isPending ||
+    settingsQuery.isPending ||
+    resumesQuery.isPending
 
   const cards: StatCard[] = [
     {
@@ -181,10 +191,21 @@ export default function OverviewPage() {
       icon: Inbox,
       to: '/admin/inbox',
     },
+    {
+      label: 'Visitors',
+      value: visitorQuery.isError ? '—' : (visitorStats?.total_views ?? 0),
+      hint: visitorStats
+        ? `${visitorStats.unique_visitors} unique · last 30 days · ${visitorStats.views_today} today`
+        : 'Public page views and approximate regions',
+      icon: Users,
+      to: '/admin/visitors',
+      loading: visitorQuery.isPending,
+    },
   ]
 
   const refreshAll = () => {
     void statsQuery.refetch()
+    void visitorQuery.refetch()
     void profilesQuery.refetch()
     void aboutQuery.refetch()
     void settingsQuery.refetch()
@@ -224,7 +245,7 @@ export default function OverviewPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => (
-          <StatTile key={card.label} card={card} loading={statsQuery.isPending} />
+          <StatTile key={card.label} card={card} loading={card.loading ?? statsQuery.isPending} />
         ))}
       </div>
 

@@ -38,7 +38,7 @@ import { MediaUploadField } from '@/features/admin/components/MediaUpload'
 import { SortableList } from '@/features/admin/components/SortableList'
 import { useSeo } from '@/hooks/useSeo'
 import { getErrorMessage } from '@/lib/errors'
-import { THEME_COLOR_PRESETS } from '@/lib/theme'
+import { DEFAULT_BRAND_COLOR, THEME_COLOR_PRESETS } from '@/lib/theme'
 import { cn, emptyToNull, isValidHexColor, readableForeground } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -77,7 +77,7 @@ function toFormValues(settings: SiteSettings | null): SettingsFormValues {
     site_name: settings?.site_name ?? 'Portfolio',
     site_logo_url: settings?.site_logo_url ?? '',
     favicon_url: settings?.favicon_url ?? '',
-    primary_color: settings?.primary_color ?? '#0f6b57',
+    primary_color: settings?.primary_color ?? DEFAULT_BRAND_COLOR,
     default_theme: settings?.default_theme ?? 'light',
     seo_title: settings?.seo_title ?? '',
     seo_description: settings?.seo_description ?? '',
@@ -221,8 +221,8 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                     <SelectValue placeholder="Choose a theme" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="light">Light — warm cream canvas, forest ink (recommended)</SelectItem>
-                    <SelectItem value="dark">Dark — deep forest canvas, soft ivory</SelectItem>
+                    <SelectItem value="light">Light — warm paper canvas, charcoal ink (recommended)</SelectItem>
+                    <SelectItem value="dark">Dark — deep umber canvas, warm ivory</SelectItem>
                     <SelectItem value="system">System — follow the device</SelectItem>
                   </SelectContent>
                 </Select>
@@ -287,14 +287,14 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
           render={({ field, fieldState }) => {
             const hex = field.value ?? ''
             const valid = isValidHexColor(hex)
-            const previewColor = valid ? hex : '#0f6b57'
+            const previewColor = valid ? hex : DEFAULT_BRAND_COLOR
             const foreground = readableForeground(previewColor)
             return (
               <Field
                 label="Primary color"
                 htmlFor="settings-primary-color"
                 error={fieldState.error?.message}
-                hint="Buttons, links and highlights"
+                hint="Default accent for buttons, links and highlights — visitors can preview other colors from the header palette"
                 required
               >
                 <div className="grid gap-3">
@@ -311,7 +311,7 @@ function SettingsForm({ settings }: { settings: SiteSettings | null }) {
                         id="settings-primary-color"
                         value={hex}
                         onChange={(event) => field.onChange(event.target.value)}
-                        placeholder="#0f6b57"
+                        placeholder={DEFAULT_BRAND_COLOR}
                         maxLength={7}
                         spellCheck={false}
                         autoComplete="off"

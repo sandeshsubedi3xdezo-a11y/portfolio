@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { applyBrandColor, clearBrandColor, normalizeAccentColor } from '@/lib/theme'
 import type { ResolvedTheme, ThemePreference } from '@/types/portfolio'
 
 const STORAGE_KEY = 'folio-theme'
+const ACCENT_STORAGE_KEY = 'folio-accent'
 
 interface ThemeContextValue {
   theme: ResolvedTheme
@@ -11,6 +13,10 @@ interface ThemeContextValue {
   toggleTheme: () => void
   /** Applies the site default only if the visitor has not chosen a theme yet. */
   applyDefaultTheme: (preference: ThemePreference) => void
+  /** Visitor-selected accent override; null means the administrator default applies. */
+  accentOverride: string | null
+  /** Choose a visitor accent color, or pass null to return to the site default. */
+  setAccentOverride: (color: string | null) => void
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
@@ -30,6 +36,15 @@ function readStoredTheme(): ResolvedTheme | null {
   }
 }
 
+function readStoredAccent(): string | null {
+  if (typeof window === 'undefined') return null
+  try {
+    return normalizeAccentColor(window.localStorage.getItem(ACCENT_STORAGE_KEY))
+  } catch {
+    return null
+  }
+}
+
 function resolveTheme(preference: ThemePreference): ResolvedTheme {
   return preference === 'system' ? systemTheme() : preference
 }
@@ -37,12 +52,20 @@ function resolveTheme(preference: ThemePreference): ResolvedTheme {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ResolvedTheme>(() => readStoredTheme() ?? 'light')
   const [hasStoredPreference, setHasStoredPreference] = useState<boolean>(() => Boolean(readStoredTheme()))
+  const [accentOverride, setAccentOverrideState] = useState<string | null>(() => readStoredAccent())
 
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
     root.style.colorScheme = theme
   }, [theme])
+
+  // Re-apply a stored visitor accent on mount (for example on admin pages,
+  // which do not mount the public appearance hook).
+  useEffect(() => {
+    if (accentOverride) applyBrandColor(accentOverride)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initial hydration only
+  }, [])
 
   const setTheme = useCallback((next: ResolvedTheme) => {
     setThemeState(next)
@@ -66,9 +89,32 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [hasStoredPreference],
   )
 
+  const setAccentOverride = useCallback((color: string | null) => {
+    const next = normalizeAccentColor(color)
+    setAccentOverrideState(next)
+    try {
+      if (next) window.localStorage.setItem(ACCENT_STORAGE_KEY, next)
+      else window.localStorage.removeItem(ACCENT_STORAGE_KEY)
+    } catch {
+      // Non-fatal: the accent still applies for the current page view.
+    }
+    // Update immediately. On public pages the appearance effect then resolves
+    // the administrator default when the override is cleared.
+    if (next) applyBrandColor(next)
+    else clearBrandColor()
+  }, [])
+
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, hasStoredPreference, setTheme, toggleTheme, applyDefaultTheme }),
-    [theme, hasStoredPreference, setTheme, toggleTheme, applyDefaultTheme],
+    () => ({
+      theme,
+      hasStoredPreference,
+      setTheme,
+      toggleTheme,
+      applyDefaultTheme,
+      accentOverride,
+      setAccentOverride,
+    }),
+    [theme, hasStoredPreference, setTheme, toggleTheme, applyDefaultTheme, accentOverride, setAccentOverride],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

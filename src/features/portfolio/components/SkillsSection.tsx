@@ -27,12 +27,12 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
   return (
     <div
       className={cn(
-        'flex h-full flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40',
+        'flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-colors duration-200 hover:border-primary/45',
         preview && !skill.is_visible && 'border-dashed opacity-70',
       )}
     >
       <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
+        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background text-primary-ink">
           {skill.icon_url ? (
             <img src={skill.icon_url} alt="" className="size-full object-cover" loading="lazy" decoding="async" />
           ) : (
@@ -52,7 +52,7 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
           )}
         </div>
         {preview && !skill.is_visible ? (
-          <span className="rounded-full border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-warning">
+          <span className="rounded-md border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-warning">
             Hidden
           </span>
         ) : null}
@@ -122,10 +122,10 @@ export function SkillsSection({
 
   const tabClass = (selected: boolean) =>
     cn(
-      'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+      'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors',
       selected
-        ? 'border-primary bg-primary text-primary-foreground shadow-glow'
-        : 'border-border/70 bg-card/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+        ? 'border-primary bg-primary text-primary-foreground'
+        : 'border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
     )
 
   return (
@@ -134,7 +134,7 @@ export function SkillsSection({
       index={index}
       label={label}
       description={t('section.skills')}
-      className="bg-muted/30"
+      className="bg-muted/25"
       bare={bare}
     >
       {groups.length > 1 ? (
@@ -174,7 +174,7 @@ export function SkillsSection({
           <div key={group.key}>
             <Reveal>
               <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">{group.name}</h3>
+                <h3 className="font-display text-[1.7rem] font-normal tracking-tight text-foreground">{group.name}</h3>
                 {group.description ? (
                   <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-right">
                     {group.description}

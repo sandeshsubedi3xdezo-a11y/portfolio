@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import type { ContactMessage, MediaItem } from '@/types/portfolio'
+import type { ContactMessage, MediaItem, VisitorStats } from '@/types/portfolio'
 import { defaultOrderFor, type OrderRule } from './ordering'
 
 export type { OrderRule }
@@ -10,6 +10,7 @@ export const adminKeys = {
   table: (table: string) => ['admin', 'table', table] as const,
   stats: ['admin', 'stats'] as const,
   mediaUsage: ['admin', 'media-usage'] as const,
+  visitors: (days: number) => ['admin', 'visitors', days] as const,
 }
 
 export function invalidatePortfolio(queryClient: QueryClient) {
@@ -229,6 +230,36 @@ export function useMediaUsage() {
       return map
     },
     staleTime: 5_000,
+  })
+}
+
+/* -------------------------------------------------------------------------- */
+/* Visitor analytics                                                          */
+/* -------------------------------------------------------------------------- */
+export function useVisitorStats(days: number) {
+  return useQuery({
+    queryKey: adminKeys.visitors(days),
+    queryFn: async (): Promise<VisitorStats> => {
+      const { data, error } = await supabase.rpc('get_visitor_stats', { p_days: days })
+      if (error) throw error
+      if (!data) throw new Error('Visitor statistics are unavailable right now.')
+      return data as VisitorStats
+    },
+    staleTime: 30_000,
+  })
+}
+
+export function useClearVisitorStats() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (): Promise<number> => {
+      const { data, error } = await supabase.rpc('admin_clear_page_views')
+      if (error) throw error
+      return Number(data ?? 0)
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['admin', 'visitors'] })
+    },
   })
 }
 

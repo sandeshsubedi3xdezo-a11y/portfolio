@@ -1,11 +1,33 @@
+import type { TranslationKey } from '@/i18n/translations'
 import { isValidHexColor, readableForeground } from './utils'
 
-/** Default brand accent used when no valid color is configured. */
-export const DEFAULT_BRAND_COLOR = '#0f6b57'
+/** Editorial brick accent used when no valid color is configured. */
+export const DEFAULT_BRAND_COLOR = '#b4432f'
+
+export interface BrandColorPreset {
+  id: 'brick' | 'cobalt' | 'forest' | 'plum' | 'amber' | 'ink'
+  name: string
+  value: string
+  labelKey: TranslationKey
+}
+
+/** Curated accent choices shared by the visitor switcher and admin settings. */
+export const BRAND_COLOR_PRESETS: readonly BrandColorPreset[] = [
+  { id: 'brick', name: 'Brick Red', value: '#b4432f', labelKey: 'accent.brick' },
+  { id: 'cobalt', name: 'Cobalt Blue', value: '#2f5688', labelKey: 'accent.cobalt' },
+  { id: 'forest', name: 'Forest Green', value: '#2f6148', labelKey: 'accent.forest' },
+  { id: 'plum', name: 'Plum', value: '#6b3f68', labelKey: 'accent.plum' },
+  { id: 'amber', name: 'Amber', value: '#96621a', labelKey: 'accent.amber' },
+  { id: 'ink', name: 'Charcoal', value: '#2b2a27', labelKey: 'accent.ink' },
+] as const
+
+/** Backwards-compatible alias used by the admin settings screen. */
+export const THEME_COLOR_PRESETS = BRAND_COLOR_PRESETS
 
 /**
- * Apply the administrator-configured brand color (and matching accessible
- * foreground) to CSS custom properties consumed by Tailwind tokens.
+ * Apply the administrator-configured (or visitor-selected) brand color and a
+ * matching accessible foreground to the CSS custom properties consumed by
+ * Tailwind tokens. Invalid values fall back to the editorial default.
  */
 export function applyBrandColor(color: string | null | undefined) {
   if (typeof document === 'undefined') return
@@ -21,13 +43,10 @@ export function clearBrandColor() {
   document.documentElement.style.removeProperty('--primary-foreground')
 }
 
-export const THEME_COLOR_PRESETS = [
-  { name: 'Jade', value: '#0f6b57' },
-  { name: 'Emerald', value: '#1c6b45' },
-  { name: 'Teal', value: '#0f5f6b' },
-  { name: 'Cobalt', value: '#1f4f8f' },
-  { name: 'Plum', value: '#6b2f6f' },
-  { name: 'Oxblood', value: '#7a2e2a' },
-  { name: 'Amber', value: '#8a5510' },
-  { name: 'Charcoal', value: '#2a2f33' },
-] as const
+/** Normalize a stored accent value, returning null for anything unsafe. */
+export function normalizeAccentColor(value: string | null | undefined): string | null {
+  if (!value) return null
+  const trimmed = value.trim()
+  if (!isValidHexColor(trimmed)) return null
+  return trimmed.toLowerCase()
+}
