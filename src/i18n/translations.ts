@@ -34,7 +34,7 @@ export const en = {
 
   // Hero
   'hero.greeting': "Hello, I'm",
-  'hero.eyebrow': 'Welcome to my portfolio',
+  'hero.eyebrow': 'Full-stack web developer',
   'hero.contact': "Let's talk",
   'hero.viewWork': 'View my work',
   'hero.resume': 'Download résumé',
@@ -47,8 +47,8 @@ export const en = {
 
   // Home preview hub
   'home.exploreEyebrow': 'Explore the portfolio',
-  'home.exploreTitle': 'Every part of my journey has its own page.',
-  'home.exploreBody': 'Jump straight into the section you care about — each one opens as a focused, dedicated page.',
+  'home.exploreTitle': 'Work, tools and background — one page each.',
+  'home.exploreBody': 'Open the section you need. Projects, experience, skills, education, the CV and contact each have their own page.',
   'home.openPage': 'Open page',
   'home.workEyebrow': 'Selected work',
   'home.workTitle': 'Work built with care and intent.',
@@ -78,7 +78,7 @@ export const en = {
   'section.index': 'Section',
 
   // Section descriptions (section titles themselves come from the database)
-  'section.about': 'A little context about who I am, how I work and what drives me.',
+  'section.about': "Where I'm based, what I build and how I approach the work.",
   'section.skills': 'The tools, technologies and human skills I bring to every project.',
   'section.experience': "Where I've worked, what I owned and the impact I delivered.",
   'section.education': 'The academic foundation behind my craft.',
@@ -87,7 +87,7 @@ export const en = {
   'section.achievements': 'Awards, community work and moments worth celebrating.',
   'section.gallery': 'Snapshots from my work, travels and everyday life.',
   'section.resume': 'A live, up-to-date CV generated directly from this portfolio.',
-  'section.contact': "Have a project, role or idea in mind? Let's make it real.",
+  'section.contact': 'Have a project or role in mind? Send the details and I will reply within a couple of days.',
   'section.fallback': 'Explore this part of my journey.',
 
   // About
@@ -262,7 +262,7 @@ export const ne: Record<TranslationKey, string> = {
   'accent.ink': 'चारकोल',
 
   'hero.greeting': 'नमस्ते, म हुँ',
-  'hero.eyebrow': 'मेरो पोर्टफोलियोमा स्वागत छ',
+  'hero.eyebrow': 'फुल-स्ट्याक वेब डेभलपर',
   'hero.contact': 'कुरा गरौँ',
   'hero.viewWork': 'मेरो काम हेर्नुहोस्',
   'hero.resume': 'रिजुमे डाउनलोड गर्नुहोस्',
@@ -274,8 +274,8 @@ export const ne: Record<TranslationKey, string> = {
   'hero.portraitAlt': 'तस्बिर —',
 
   'home.exploreEyebrow': 'पोर्टफोलियो अन्वेषण गर्नुहोस्',
-  'home.exploreTitle': 'मेरो यात्राको हरेक भागको आफ्नै पृष्ठ छ।',
-  'home.exploreBody': 'तपाईंलाई चासो लागेको विषय छनोट गर्नुहोस् — हरेक विषय छुट्टै समर्पित पृष्ठमा खुल्छ।',
+  'home.exploreTitle': 'काम, औजार र पृष्ठभूमि — हरेकको आफ्नै पृष्ठ।',
+  'home.exploreBody': 'तपाईंलाई चाहिएको खण्ड खोल्नुहोस्। परियोजना, अनुभव, सीप, शिक्षा, CV र सम्पर्क सबैको छुट्टै पृष्ठ छ।',
   'home.openPage': 'पृष्ठ खोल्नुहोस्',
   'home.workEyebrow': 'चुनिएका कामहरू',
   'home.workTitle': 'सोचविचारसहित बनाइएका कामहरू।',
@@ -303,7 +303,7 @@ export const ne: Record<TranslationKey, string> = {
   'section.exploreMore': 'अन्वेषण जारी राख्नुहोस्',
   'section.index': 'खण्ड',
 
-  'section.about': 'म को हुँ, कसरी काम गर्छु र मलाई के ले प्रेरित गर्छ — एक झलक।',
+  'section.about': 'म कहाँ आधारित छु, के बनाउँछु र कामलाई कसरी अगाडि बढाउँछु।',
   'section.skills': 'हरेक परियोजनामा मैले प्रयोग गर्ने औजार, प्रविधि र मानवीय सीपहरू।',
   'section.experience': 'मैले काम गरेका ठाउँ, मेरो जिम्मेवारी र पुर्‍याएको प्रभाव।',
   'section.education': 'मेरो सीपको पछाडिको शैक्षिक आधार।',
@@ -312,7 +312,7 @@ export const ne: Record<TranslationKey, string> = {
   'section.achievements': 'पुरस्कार, सामुदायिक काम र सम्झनलायक क्षणहरू।',
   'section.gallery': 'काम, यात्रा र दैनिक जीवनका केही तस्बिरहरू।',
   'section.resume': 'यही पोर्टफोलियोको प्रत्यक्ष डाटाबाट तयार पारिएको अद्यावधिक CV।',
-  'section.contact': 'कुनै परियोजना, भूमिका वा विचार छ? आउनुहोस्, सँगै साकार बनाऔँ।',
+  'section.contact': 'कुनै परियोजना वा भूमिका छ? विवरण पठाउनुहोस्, म केही दिनभित्र जवाफ दिन्छु।',
   'section.fallback': 'मेरो यात्राको यो भाग हेर्नुहोस्।',
 
   'about.background': 'पेशागत पृष्ठभूमि',

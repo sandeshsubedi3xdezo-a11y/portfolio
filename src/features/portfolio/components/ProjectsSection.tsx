@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ExternalLink, FolderOpen, Star } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Star } from 'lucide-react'
 import { BrandGlyph } from '@/lib/icons'
 import { useI18n } from '@/i18n/I18nProvider'
 import { cn, formatDate, isSafeHttpUrl } from '@/lib/utils'
 import { Reveal } from '@/components/shared/States'
 import type { Project } from '@/types/portfolio'
+import { ProjectMockup } from './ProjectMockup'
 import { SectionShell } from './SectionShell'
 
 interface ProjectsSectionProps {
@@ -17,12 +18,12 @@ interface ProjectsSectionProps {
   bare?: boolean
 }
 
-function ProjectCover({ project }: { project: Project }) {
+function ProjectCover({ project, className }: { project: Project; className?: string }) {
   const [failed, setFailed] = useState(false)
-  const showImage = project.cover_image_url && !failed
+  const showImage = Boolean(project.cover_image_url && !failed)
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-muted">
+    <div className={cn('relative aspect-[16/10] w-full overflow-hidden bg-muted', className)}>
       {showImage ? (
         <img
           src={project.cover_image_url!}
@@ -30,17 +31,142 @@ function ProjectCover({ project }: { project: Project }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
         />
       ) : (
-        <div className="flex size-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted to-sun/25 px-6 text-center">
-          <FolderOpen className="size-8 text-primary-ink/70" aria-hidden="true" />
-          <span className="font-display text-2xl font-bold leading-tight text-foreground/80">
-            {project.title}
-          </span>
-        </div>
+        <ProjectMockup hint={project.slug} label={project.title} />
       )}
     </div>
+  )
+}
+
+function ProjectCard({
+  project,
+  wide,
+  preview,
+  projectHref,
+}: {
+  project: Project
+  wide: boolean
+  preview: boolean
+  projectHref: (slug: string) => string
+}) {
+  const { t, locale } = useI18n()
+  const hasGithub = isSafeHttpUrl(project.github_url)
+  const hasLive = isSafeHttpUrl(project.live_url)
+
+  return (
+    <article
+      className={cn(
+        'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-foreground/25',
+        wide && 'md:col-span-2 lg:grid lg:grid-cols-12',
+        preview && !project.is_published && 'border-dashed',
+      )}
+    >
+      <ProjectCover
+        project={project}
+        className={cn(
+          'border-b border-border',
+          wide && 'lg:col-span-6 lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 lg:border-r',
+        )}
+      />
+
+      <div className={cn('flex flex-1 flex-col p-5 sm:p-6', wide && 'lg:col-span-6 lg:p-8')}>
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="inline-flex flex-wrap items-center gap-2">
+            {project.category ? (
+              <span className="rounded-md border border-primary/25 bg-primary/10 px-2 py-0.5 font-mono text-[0.6rem] font-semibold tracking-[0.08em] text-primary-ink">
+                {project.category}
+              </span>
+            ) : null}
+            {project.is_featured ? (
+              <span className="inline-flex items-center gap-1 text-foreground/70">
+                <Star className="size-3 fill-primary text-primary" aria-hidden="true" />
+                {t('projects.featured')}
+              </span>
+            ) : null}
+            {preview && !project.is_published ? (
+              <span className="rounded-md border border-warning/40 bg-warning/10 px-2 py-0.5 text-warning">Draft</span>
+            ) : null}
+          </span>
+          {project.completion_date ? (
+            <span>{formatDate(project.completion_date, locale, { year: 'numeric' })}</span>
+          ) : null}
+        </div>
+
+        <h3
+          className={cn(
+            'mt-3 font-display font-bold leading-[1.08] tracking-[-0.025em] text-foreground',
+            wide ? 'text-[clamp(1.75rem,3vw,2.25rem)]' : 'text-[1.6rem]',
+          )}
+        >
+          <Link
+            to={projectHref(project.slug)}
+            className="outline-none after:absolute after:inset-0 after:z-[1] focus-visible:after:ring-2 focus-visible:after:ring-ring/70"
+            aria-label={`${t('projects.view')}: ${project.title}`}
+          >
+            {project.title}
+          </Link>
+        </h3>
+
+        <p className={cn('mt-3 leading-[1.65] text-muted-foreground', wide ? 'max-w-[52ch] text-[0.98rem]' : 'line-clamp-3 text-[0.93rem]')}>
+          {project.short_description}
+        </p>
+
+        {project.technologies.length > 0 ? (
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {project.technologies.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[0.64rem] font-medium text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.technologies.length > 4 ? (
+              <span className="px-1 py-0.5 font-mono text-[0.64rem] font-medium text-muted-foreground">
+                +{project.technologies.length - 4}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className="mt-auto pt-6">
+          <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+              {t('projects.caseStudy')}
+              <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+            </span>
+            <div className="relative z-10 flex items-center gap-1.5">
+              {hasGithub ? (
+                <a
+                  href={project.github_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} — ${t('projects.source')}`}
+                  title={t('projects.source')}
+                  className="flex size-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
+                >
+                  <BrandGlyph name="github" className="size-4" />
+                </a>
+              ) : null}
+              {hasLive ? (
+                <a
+                  href={project.live_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} — ${t('projects.demo')}`}
+                  title={t('projects.demo')}
+                  className="flex size-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground"
+                >
+                  <ExternalLink className="size-4" aria-hidden="true" />
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -52,7 +178,7 @@ export function ProjectsSection({
   preview = false,
   bare = false,
 }: ProjectsSectionProps) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   const items = useMemo(
     () =>
       projects
@@ -76,10 +202,10 @@ export function ProjectsSection({
 
   const tabClass = (selected: boolean) =>
     cn(
-      'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+      'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors',
       selected
-        ? 'border-primary bg-primary text-primary-foreground shadow-glow'
-        : 'border-border/70 bg-card/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+        ? 'border-primary bg-primary text-primary-foreground'
+        : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground',
     )
 
   return (
@@ -92,7 +218,7 @@ export function ProjectsSection({
     >
       {categories.length > 1 ? (
         <Reveal>
-          <div className="-mt-1 mb-9 flex flex-wrap gap-2">
+          <div className="-mt-1 mb-10 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setActive('all')}
@@ -100,7 +226,7 @@ export function ProjectsSection({
               className={tabClass(current === 'all')}
             >
               {t('projects.all')}
-              <span className="font-mono text-[0.68rem] opacity-70">{items.length}</span>
+              <span className="font-mono text-[0.64rem] opacity-75">{items.length}</span>
             </button>
             {categories.map((category) => {
               const count = items.filter((p) => p.category.trim() === category).length
@@ -113,7 +239,7 @@ export function ProjectsSection({
                   className={tabClass(current === category)}
                 >
                   {category}
-                  <span className="font-mono text-[0.68rem] opacity-70">{count}</span>
+                  <span className="font-mono text-[0.64rem] opacity-75">{count}</span>
                 </button>
               )
             })}
@@ -121,110 +247,19 @@ export function ProjectsSection({
         </Reveal>
       ) : null}
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {filtered.map((project, i) => (
-          <Reveal key={project.id} delay={Math.min(i * 70, 280)} className="h-full">
-            <article
-              className={cn(
-                'group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lift',
-                preview && !project.is_published && 'border-dashed',
-              )}
+      <div className="grid gap-5 md:grid-cols-2">
+        {filtered.map((project, i) => {
+          const wide = i === 0 && filtered.length > 1
+          return (
+            <Reveal
+              key={project.id}
+              delay={Math.min(i * 70, 280)}
+              className={cn('h-full', wide ? 'md:col-span-2' : 'md:col-span-1')}
             >
-              <ProjectCover project={project} />
-
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-muted-foreground">
-                  <span className="inline-flex items-center gap-2">
-                    {project.category ? (
-                      <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-sans text-[0.66rem] font-semibold tracking-[0.08em] text-primary-ink">
-                        {project.category}
-                      </span>
-                    ) : null}
-                    {project.is_featured ? (
-                      <span className="inline-flex items-center gap-1 text-foreground/70">
-                        <Star className="size-3 fill-primary text-primary" aria-hidden="true" />
-                        {t('projects.featured')}
-                      </span>
-                    ) : null}
-                    {preview && !project.is_published ? (
-                      <span className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-warning">Draft</span>
-                    ) : null}
-                  </span>
-                  {project.completion_date ? (
-                    <span>{formatDate(project.completion_date, locale, { year: 'numeric' })}</span>
-                  ) : null}
-                </div>
-
-                <h3 className="mt-3 font-display text-[1.65rem] font-bold leading-[1.1] tracking-[-0.02em] text-foreground">
-                  <Link
-                    to={projectHref(project.slug)}
-                    className="outline-none after:absolute after:inset-0 after:z-[1] focus-visible:after:ring-2 focus-visible:after:ring-ring/70"
-                    aria-label={`${t('projects.view')}: ${project.title}`}
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-
-                <p className="mt-3 line-clamp-3 text-[0.94rem] leading-relaxed text-muted-foreground">
-                  {project.short_description}
-                </p>
-
-                {project.technologies.length > 0 ? (
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-border/70 bg-background px-2.5 py-0.5 font-mono text-[0.66rem] font-medium text-muted-foreground"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 ? (
-                      <span className="px-1 py-0.5 font-mono text-[0.66rem] font-medium text-muted-foreground">
-                        +{project.technologies.length - 4}
-                      </span>
-                    ) : null}
-                  </div>
-                ) : null}
-
-                <div className="mt-auto pt-6">
-                  <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-4">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
-                      {t('projects.caseStudy')}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </span>
-                    <div className="relative z-10 flex items-center gap-1.5">
-                      {isSafeHttpUrl(project.github_url) ? (
-                        <a
-                          href={project.github_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} — ${t('projects.source')}`}
-                          title={t('projects.source')}
-                          className="flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary hover:text-primary-ink"
-                        >
-                          <BrandGlyph name="github" className="size-4" />
-                        </a>
-                      ) : null}
-                      {isSafeHttpUrl(project.live_url) ? (
-                        <a
-                          href={project.live_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${project.title} — ${t('projects.demo')}`}
-                          title={t('projects.demo')}
-                          className="flex size-9 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary hover:text-primary-ink"
-                        >
-                          <ExternalLink className="size-4" aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+              <ProjectCard project={project} wide={wide} preview={preview} projectHref={projectHref} />
+            </Reveal>
+          )
+        })}
       </div>
     </SectionShell>
   )

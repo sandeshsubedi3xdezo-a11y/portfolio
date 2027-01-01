@@ -24,16 +24,16 @@ export function SocialLinks({ links, className, inverted = false, size = 'md' }:
             aria-label={link.label || link.platform}
             title={link.label || link.platform}
             className={cn(
-              'inline-flex items-center justify-center rounded-full border transition-all duration-200 hover:-translate-y-0.5',
+              'inline-flex items-center justify-center rounded-lg border transition-colors duration-200',
               size === 'sm' ? 'size-9' : 'size-10',
               inverted
-                ? 'border-white/20 text-surface-ink-foreground/80 hover:border-sun/60 hover:text-white'
-                : 'border-border bg-card text-muted-foreground hover:border-primary hover:text-primary-ink',
+                ? 'border-surface-ink-foreground/15 text-surface-ink-foreground/75 hover:border-surface-ink-foreground/40 hover:text-surface-ink-foreground'
+                : 'border-border bg-card text-muted-foreground hover:border-foreground/35 hover:text-foreground',
             )}
           >
             <DynamicIcon
               name={link.icon || suggestSocialIcon(link.platform)}
-              className={size === 'sm' ? 'size-4' : 'size-[1.1rem]'}
+              className={size === 'sm' ? 'size-4' : 'size-[1.05rem]'}
             />
           </a>
         </li>

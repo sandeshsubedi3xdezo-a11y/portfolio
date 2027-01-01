@@ -45,22 +45,20 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
   return (
     <SectionShell id="resume" index={index} label={label} description={t('section.resume')} bare={bare}>
       <Reveal>
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-9 lg:p-11">
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-9 lg:p-11">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="eyebrow">{t('home.resumeEyebrow')}</p>
-              <h3 className="mt-4 max-w-xl font-display text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground">
+              <h3 className="mt-4 max-w-xl font-display text-[clamp(2rem,4vw,2.9rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground">
                 {t('resume.generatedTitle')}
               </h3>
-              <p className="mt-4 max-w-xl text-[0.97rem] leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-xl text-[0.98rem] leading-[1.7] text-muted-foreground">
                 {t('resume.generatedBody')}
               </p>
 
-              <div className="mt-6">
-                <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                  {t('resume.includes')}
-                </p>
-                <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <div className="mt-7">
+                <p className="eyebrow">{t('resume.includes')}</p>
+                <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                   {INCLUDED_KEYS.map((key) => (
                     <li key={key} className="flex items-center gap-2.5 text-sm text-foreground/85">
                       <Check className="size-3.5 shrink-0 text-primary-ink" aria-hidden="true" />
@@ -70,7 +68,7 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                 </ul>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+              <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
                 <DownloadCvButton
                   data={data}
                   preview={preview}
@@ -78,7 +76,7 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                   size="lg"
                   className="h-12 px-6"
                 />
-                <p className="text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="font-mono text-[0.64rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   {t('resume.generatedNote')}
                 </p>
               </div>
@@ -89,14 +87,14 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
               <div className="relative mx-auto w-full max-w-[19rem]">
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-lg border border-border bg-muted/60 sm:block"
+                  className="absolute -bottom-3 -right-3 hidden h-full w-full rounded-lg border border-border bg-muted/50 sm:block"
                 />
-                <div className="relative aspect-[3/4] rounded-lg border border-border bg-background p-6 shadow-lift">
+                <div className="relative aspect-[3/4] rounded-lg border border-border bg-background p-6">
                   <p className="font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-foreground">
                     {profile.full_name}
                   </p>
                   {profile.professional_title ? (
-                    <p className="mt-2 text-[0.58rem] font-semibold uppercase tracking-[0.15em] text-primary-ink">
+                    <p className="mt-2 font-mono text-[0.56rem] font-semibold uppercase tracking-[0.12em] text-primary-ink">
                       {profile.professional_title}
                     </p>
                   ) : null}
@@ -104,16 +102,16 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                   <div className="mt-4 grid gap-3.5">
                     {[0, 1, 2].map((block) => (
                       <div key={block} className="grid gap-1.5">
-                        <div className="h-1.5 w-16 rounded-sm bg-primary/70" />
-                        <div className="h-1 w-full rounded-sm bg-muted-foreground/25" />
-                        <div className="h-1 w-[88%] rounded-sm bg-muted-foreground/20" />
+                        <div className="h-1.5 w-16 rounded-[1px] bg-primary/70" />
+                        <div className="h-1 w-full rounded-[1px] bg-muted-foreground/25" />
+                        <div className="h-1 w-[88%] rounded-[1px] bg-muted-foreground/20" />
                         {block === 0 ? (
-                          <div className="h-1 w-[72%] rounded-sm bg-muted-foreground/20" />
+                          <div className="h-1 w-[72%] rounded-[1px] bg-muted-foreground/20" />
                         ) : null}
                       </div>
                     ))}
                   </div>
-                  <span className="absolute bottom-5 right-5 rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  <span className="absolute bottom-5 right-5 rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[0.56rem] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
                     PDF
                   </span>
                 </div>
@@ -130,15 +128,13 @@ export function ResumeSection({ data, index, label, preview = false, bare = fals
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-primary-ink">
-                        {t('resume.uploadedTitle')}
-                      </p>
+                      <p className="eyebrow">{t('resume.uploadedTitle')}</p>
                       {preview && !resume.is_active ? <Badge variant="warning">Not active</Badge> : null}
                     </div>
                     <p className="mt-1 break-words font-display text-xl font-bold leading-tight text-foreground">
                       {resume.file_name}
                     </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 font-mono text-[0.66rem] text-muted-foreground">
                       PDF · {formatBytes(resume.file_size)}
                       {updated ? ` · ${t('resume.updated')} ${updated}` : ''}
                     </p>

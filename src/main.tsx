@@ -1,4 +1,6 @@
 import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 
 import { StrictMode } from 'react'

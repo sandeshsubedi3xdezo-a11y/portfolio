@@ -36,60 +36,54 @@ export function SiteFooter({
   const homeHref = preview ? '/admin/preview' : '/'
 
   return (
-    <footer className="relative mt-4 overflow-hidden rounded-t-[2.25rem] bg-surface-ink text-surface-ink-foreground sm:mt-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-16 size-72 rounded-full bg-sun/10 blur-3xl"
-      />
-
-      <div className="container-page relative">
-        <div className="grid gap-10 border-b border-white/10 py-14 md:grid-cols-12 md:gap-8 lg:py-16">
-          <div className="md:col-span-5">
+    <footer className="border-t border-border bg-surface-ink text-surface-ink-foreground">
+      <div className="container-page">
+        <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8 lg:py-20">
+          <div className="md:col-span-6 lg:col-span-5">
             <Link
               to={homeHref}
-              className="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
               aria-label={siteName}
             >
               <BrandMark
                 name={siteName}
                 logoUrl={settings?.site_logo_url}
                 textClassName="text-surface-ink-foreground"
-                markClassName="rounded-xl border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
+                markClassName="rounded-lg border-surface-ink-foreground/30 bg-transparent text-surface-ink-foreground"
               />
             </Link>
-            <p className="mt-5 max-w-sm font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-surface-ink-foreground sm:text-[1.7rem]">
+            <p className="mt-6 max-w-md font-display text-[clamp(1.75rem,3.2vw,2.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-surface-ink-foreground">
               {heading}
             </p>
             {description ? (
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-surface-ink-muted">{description}</p>
+              <p className="mt-4 max-w-md text-sm leading-[1.7] text-surface-ink-muted">{description}</p>
             ) : null}
             {email ? (
               <a
                 href={`mailto:${email}`}
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-surface-ink-foreground/90 transition-colors hover:border-sun/60 hover:text-white"
+                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-surface-ink-foreground/20 px-3.5 py-2 font-mono text-xs font-medium text-surface-ink-foreground transition-colors hover:border-surface-ink-foreground/50"
               >
-                <Mail className="size-4" aria-hidden="true" />
+                <Mail className="size-3.5" aria-hidden="true" />
                 {email}
               </a>
             ) : null}
           </div>
 
           {nav.length > 0 ? (
-            <div className="md:col-span-3 md:col-start-7">
-              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-sun">
+            <div className="md:col-span-3 md:col-start-7 lg:col-span-3 lg:col-start-7">
+              <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-surface-ink-muted">
                 {t('footer.explore')}
               </p>
               <ul className="mt-4 grid gap-2.5">
-                {nav.map((item) => (
-                  <li key={item.id}>
+                {nav.map((item, index) => (
+                  <li key={item.id} className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-[0.6rem] text-surface-ink-muted/70" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                     <NavTarget
                       href={item.href}
                       preview={preview}
-                      className="text-sm text-surface-ink-foreground/70 transition-colors hover:text-white"
+                      className="text-sm text-surface-ink-foreground/80 transition-colors hover:text-surface-ink-foreground"
                     >
                       {item.label}
                     </NavTarget>
@@ -100,7 +94,7 @@ export function SiteFooter({
           ) : null}
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-sun">
+            <p className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-surface-ink-muted">
               {t('footer.connect')}
             </p>
             {visibleSocials.length > 0 ? (
@@ -109,14 +103,14 @@ export function SiteFooter({
               <p className="mt-4 text-sm text-surface-ink-muted">{t('contact.socials')}</p>
             )}
             {email ? (
-              <p className="mt-4 break-all text-xs leading-relaxed text-surface-ink-muted">
+              <p className="mt-4 break-all font-mono text-[0.68rem] leading-relaxed text-surface-ink-muted">
                 {t('contact.email')} · {email}
               </p>
             ) : null}
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-6 text-xs text-surface-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-surface-ink-foreground/15 py-6 font-mono text-[0.68rem] text-surface-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteName}. {t('footer.rights')}
           </p>
@@ -124,7 +118,7 @@ export function SiteFooter({
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 uppercase tracking-[0.12em] transition-colors hover:text-surface-ink-foreground"
             >
               <ArrowUp className="size-3.5" aria-hidden="true" />
               {t('nav.backToTop')}

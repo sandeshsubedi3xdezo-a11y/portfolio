@@ -15,7 +15,7 @@ export function SheetContent({
 }: ComponentProps<typeof SheetPrimitive.Content> & { side?: 'left' | 'right' }) {
   return (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 data-[state=open]:animate-overlay-in" />
+      <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-[#0f1115]/60 data-[state=open]:animate-overlay-in" />
       <SheetPrimitive.Content
         className={cn(
           'fixed inset-y-0 z-50 flex h-full w-[88%] max-w-sm flex-col border-border bg-popover text-popover-foreground shadow-lift outline-none data-[state=open]:animate-sheet-in',

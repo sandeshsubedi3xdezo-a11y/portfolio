@@ -3,9 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -36,18 +36,18 @@
   --color-solid: var(--solid);
   --color-solid-foreground: var(--solid-foreground);
 
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.4375rem;
+  --radius-lg: 0.5625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1rem;
 
-  --shadow-soft: 0 1px 2px rgb(18 33 28 / 0.04), 0 10px 28px -22px rgb(18 33 28 / 0.25);
-  --shadow-lift: 0 30px 70px -36px rgb(18 33 28 / 0.4);
-  --shadow-glow: 0 14px 34px -16px rgb(15 107 87 / 0.45);
-  --shadow-xs: 0 1px 2px rgb(18 33 28 / 0.05);
+  --shadow-soft: 0 1px 2px rgb(24 24 27 / 0.04);
+  --shadow-lift: 0 24px 60px -34px rgb(15 17 21 / 0.32);
+  --shadow-glow: 0 1px 2px rgb(24 24 27 / 0.08);
+  --shadow-xs: 0 1px 2px rgb(24 24 27 / 0.04);
 
   --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.35s ease-out both;
@@ -56,7 +56,6 @@
   --animate-overlay-in: overlay-in 0.2s ease-out;
   --animate-content-in: content-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   --animate-sheet-in: sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  --animate-float: float 7s ease-in-out infinite;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(10px); }
@@ -70,9 +69,9 @@
     from { opacity: 0; transform: scale(0.985); }
     to { opacity: 1; transform: scale(1); }
   }
-  @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
   }
   @keyframes overlay-in {
     from { opacity: 0; }
@@ -86,81 +85,77 @@
     from { transform: translateX(100%); }
     to { transform: translateX(0); }
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
   @keyframes spin {
     to { transform: rotate(360deg); }
   }
 }
 
 /*
- * Jade & cream palette: warm paper canvas, deep green-black ink, a jade brand
- * accent and sunny yellow highlights. Dark mode mirrors the same warmth with
- * deep forest charcoal and soft ivory.
+ * Warm paper canvas (#FAF9F6) with near-white cards, ink text and a single
+ * configurable accent. Dark mode uses charcoal (#0F1115) with raised panels
+ * (#181A20) and quiet hairline borders. No pure black or white is used.
  */
 :root {
-  --background: #f7f3ea;
-  --foreground: #17211d;
-  --card: #fdfbf6;
-  --card-foreground: #17211d;
-  --popover: #fffdf9;
-  --popover-foreground: #17211d;
-  --muted: #ece6d8;
-  --muted-foreground: #55605a;
-  --accent: #e9e2d2;
-  --accent-foreground: #17211d;
-  --border: #ded6c5;
-  --input: #c9bfab;
-  --ring: color-mix(in oklab, var(--primary) 78%, transparent);
+  --background: #faf9f6;
+  --foreground: #18181b;
+  --card: #fdfdfc;
+  --card-foreground: #18181b;
+  --popover: #fdfdfc;
+  --popover-foreground: #18181b;
+  --muted: #f1f0ec;
+  --muted-foreground: #5f6368;
+  --accent: #efede8;
+  --accent-foreground: #18181b;
+  --border: #e5e7eb;
+  --input: #d4d4d8;
+  --ring: color-mix(in oklab, var(--primary) 55%, transparent);
   --primary: #0f6b57;
-  --primary-foreground: #ffffff;
-  --primary-ink: color-mix(in oklab, var(--primary), #07130f 22%);
-  --sun: #f5c84b;
-  --ink: #12211c;
-  --destructive: #b3261e;
-  --destructive-foreground: #fff8f5;
-  --success: #2f7a4f;
-  --warning: #966014;
-  --surface-ink: #12211c;
-  --surface-ink-foreground: #f7f3ea;
-  --surface-ink-muted: #a9b6ae;
-  --surface-ink-accent: #f5c84b;
-  --solid: #12211c;
-  --solid-foreground: #f7f3ea;
+  --primary-foreground: #fdfdfc;
+  --primary-ink: color-mix(in oklab, var(--primary), #07130f 20%);
+  --sun: #0f6b57;
+  --ink: #18181b;
+  --destructive: #b42318;
+  --destructive-foreground: #fdf6f5;
+  --success: #237a4b;
+  --warning: #9a5b13;
+  --surface-ink: #18181b;
+  --surface-ink-foreground: #f4f4f1;
+  --surface-ink-muted: #a1a1aa;
+  --surface-ink-accent: #f4f4f1;
+  --solid: #18181b;
+  --solid-foreground: #faf9f6;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0f1512;
-  --foreground: #f1efe6;
-  --card: #151d19;
-  --card-foreground: #f1efe6;
-  --popover: #19231e;
-  --popover-foreground: #f1efe6;
-  --muted: #1c2722;
-  --muted-foreground: #a6b3ab;
-  --accent: #223029;
-  --accent-foreground: #f1efe6;
-  --border: #2a3a33;
-  --input: #3a4d44;
-  --ring: color-mix(in oklab, var(--primary) 45%, #ffffff);
+  --background: #0f1115;
+  --foreground: #f2f2ef;
+  --card: #181a20;
+  --card-foreground: #f2f2ef;
+  --popover: #181a20;
+  --popover-foreground: #f2f2ef;
+  --muted: #1b1e25;
+  --muted-foreground: #a1a1aa;
+  --accent: #20232b;
+  --accent-foreground: #f2f2ef;
+  --border: #27272a;
+  --input: #3a3a41;
+  --ring: color-mix(in oklab, var(--primary) 55%, #fdfdfc);
   --primary: #0f6b57;
-  --primary-foreground: #ffffff;
-  --primary-ink: color-mix(in oklab, var(--primary), #ffffff 60%);
-  --sun: #f5c84b;
-  --ink: #0a100d;
+  --primary-foreground: #fdfdfc;
+  --primary-ink: color-mix(in oklab, var(--primary), #fdfdfc 58%);
+  --sun: #0f6b57;
+  --ink: #0b0d11;
   --destructive: #f07f74;
   --destructive-foreground: #1a0907;
   --success: #7fce9d;
   --warning: #e5aa5f;
-  --surface-ink: #0a110e;
-  --surface-ink-foreground: #f1efe6;
-  --surface-ink-muted: #9fada5;
-  --surface-ink-accent: #f5c84b;
-  --solid: #f1efe6;
-  --solid-foreground: #0f1512;
+  --surface-ink: #0b0d11;
+  --surface-ink-foreground: #f2f2ef;
+  --surface-ink-muted: #9ca3af;
+  --surface-ink-accent: #f2f2ef;
+  --solid: #f2f2ef;
+  --solid-foreground: #0f1115;
   color-scheme: dark;
 }
 
@@ -180,11 +175,13 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     min-height: 100vh;
+    font-size: 1rem;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--sun) 55%, transparent);
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
     color: var(--foreground);
   }
 
@@ -205,7 +202,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid color-mix(in oklab, var(--primary-ink) 70%, transparent);
+    outline: 2px solid color-mix(in oklab, var(--primary-ink) 72%, transparent);
     outline-offset: 2px;
   }
 }
@@ -213,37 +210,30 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 78rem;
+    max-width: 82rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4.5vw, 2.75rem);
+    padding-inline: clamp(1.25rem, 4.5vw, 3rem);
   }
 
   .section-pad {
-    padding-block: clamp(4rem, 8vw, 6.5rem);
+    padding-block: clamp(5rem, 8.5vw, 8rem);
   }
 
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--primary-ink);
-  }
-
-  .paper-frame {
-    border: 1px solid var(--border);
-    background: var(--card);
-    padding: 0.5rem;
-    border-radius: var(--radius-2xl);
+    color: var(--muted-foreground);
   }
 
   .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
     transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
   }
@@ -255,15 +245,21 @@
 
   .rich-text {
     color: var(--muted-foreground);
-    line-height: 1.8;
+    max-width: 65ch;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .rich-text p + p {
-    margin-top: 1.05rem;
+    margin-top: 1rem;
   }
 
   .rich-text h3 {
     color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .rich-text ul {
@@ -274,17 +270,17 @@
 
   .rich-text li {
     position: relative;
-    padding-left: 1.35rem;
+    padding-left: 1.25rem;
   }
 
   .rich-text li::before {
     content: "";
     position: absolute;
-    left: 0.15rem;
+    left: 0.05rem;
     top: 0.68em;
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 999px;
+    width: 0.34rem;
+    height: 0.34rem;
+    border-radius: 1px;
     background: var(--primary);
   }
 
@@ -298,37 +294,9 @@
     color: var(--surface-ink-foreground);
   }
 
-  .hero-wash {
-    background:
-      radial-gradient(42rem 30rem at 88% -8%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
-      radial-gradient(30rem 24rem at 4% 24%, color-mix(in oklab, var(--sun) 22%, transparent), transparent 72%);
-  }
-
-  .hero-grid-lines {
-    background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-    background-size: 4.5rem 4.5rem;
-    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 78%);
-  }
-
-  .portrait-mask {
-    border-radius: 46% 54% 43% 57% / 52% 46% 54% 48%;
-  }
-
-  .portrait-mask-alt {
-    border-radius: 52% 48% 58% 42% / 44% 56% 44% 56%;
-  }
-
   .skeleton-shimmer {
-    background: linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--muted) 70%, transparent) 25%,
-      color-mix(in oklab, var(--foreground) 9%, transparent) 37%,
-      color-mix(in oklab, var(--muted) 70%, transparent) 63%
-    );
-    background-size: 400% 100%;
-    animation: shimmer 1.6s linear infinite;
+    background-color: var(--muted);
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
   }
 }
 

@@ -67,7 +67,7 @@ export function AchievementsSection({
 
   return (
     <SectionShell id="achievements" index={index} label={label} description={t('section.achievements')} bare={bare}>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {items.map((item, i) => {
           const CategoryIcon = CATEGORY_ICONS[item.category] ?? Sparkles
           const categoryLabel = t(CATEGORY_LABEL_KEYS[item.category] ?? 'achievements.other')
@@ -75,12 +75,12 @@ export function AchievementsSection({
             <Reveal key={item.id} delay={Math.min(i * 70, 280)} className="h-full">
               <article
                 className={cn(
-                  'flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35',
+                  'flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-foreground/25',
                   preview && !item.is_published && 'border-dashed',
                 )}
               >
                 {item.image_url ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border/70 bg-muted">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted">
                     <img
                       src={item.image_url}
                       alt=""
@@ -96,34 +96,32 @@ export function AchievementsSection({
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[0.64rem] font-semibold uppercase tracking-[0.1em] text-primary-ink">
-                      <CategoryIcon className="size-3.5" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                      <CategoryIcon className="size-3.5 text-primary-ink" aria-hidden="true" />
                       {categoryLabel}
                     </span>
                     <div className="flex items-center gap-2">
                       {preview && !item.is_published ? (
-                        <span className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider text-warning">
+                        <span className="rounded-md border border-warning/40 bg-warning/10 px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-warning">
                           Draft
                         </span>
                       ) : null}
                       {item.date ? (
-                        <span className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted-foreground">
+                        <span className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-muted-foreground">
                           {formatDate(item.date, locale, { year: 'numeric', month: 'short' })}
                         </span>
                       ) : null}
                     </div>
                   </div>
 
-                  <h3 className="mt-4 font-display text-[1.5rem] font-bold leading-[1.12] tracking-[-0.015em] text-foreground">
+                  <h3 className="mt-4 font-display text-[1.45rem] font-bold leading-[1.15] tracking-[-0.02em] text-foreground">
                     {item.title}
                   </h3>
                   {item.organization ? (
                     <p className="mt-1.5 text-sm font-medium text-muted-foreground">{item.organization}</p>
                   ) : null}
 
-                  {item.description ? (
-                    <RichText text={item.description} className="mt-4 text-[0.94rem]" />
-                  ) : null}
+                  {item.description ? <RichText text={item.description} className="mt-4 text-[0.95rem]" /> : null}
 
                   {isSafeHttpUrl(item.external_url) ? (
                     <div className="mt-auto pt-5">
@@ -131,7 +129,7 @@ export function AchievementsSection({
                         href={item.external_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink transition-colors hover:text-foreground"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary-ink hover:underline"
                       >
                         {t('achievements.view')}
                         <ExternalLink className="size-3.5" aria-hidden="true" />

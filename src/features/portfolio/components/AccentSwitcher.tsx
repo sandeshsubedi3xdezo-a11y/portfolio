@@ -82,7 +82,7 @@ export function AccentMenu({ defaultColor }: AccentSwitcherProps) {
             >
               <span
                 aria-hidden="true"
-                className="size-5 rounded-full border border-black/10"
+                className="size-5 rounded-full border border-border"
                 style={{ backgroundColor: preset.value }}
               />
               <span className="flex-1 text-sm font-medium">{t(preset.labelKey)}</span>

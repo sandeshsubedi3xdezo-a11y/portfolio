@@ -70,14 +70,14 @@ function hexToRgb(hex: string): [number, number, number] {
 
 /** Pick a readable foreground (near-black or white) for an arbitrary hex color. */
 export function readableForeground(hex: string): string {
-  if (!isValidHexColor(hex)) return '#ffffff'
+  if (!isValidHexColor(hex)) return '#fdfdfc'
   const [r, g, b] = hexToRgb(hex)
   const toLinear = (c: number) => {
     const s = c / 255
     return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
   }
   const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b)
-  return luminance > 0.52 ? '#10130f' : '#ffffff'
+  return luminance > 0.52 ? '#10130f' : '#fdfdfc'
 }
 
 export function formatDate(

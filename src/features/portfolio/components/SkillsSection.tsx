@@ -27,39 +27,39 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
   return (
     <div
       className={cn(
-        'flex h-full flex-col rounded-2xl border border-border/70 bg-card p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40',
+        'flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-colors duration-200 hover:border-foreground/25',
         preview && !skill.is_visible && 'border-dashed opacity-70',
       )}
     >
       <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
+        <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background text-primary-ink">
           {skill.icon_url ? (
             <img src={skill.icon_url} alt="" className="size-full object-cover" loading="lazy" decoding="async" />
           ) : (
-            <DynamicIcon name={skill.icon} className="size-[1.15rem]" />
+            <DynamicIcon name={skill.icon} className="size-4" />
           )}
         </span>
         <div className="min-w-0 flex-1">
           <h4 className="truncate text-sm font-semibold text-foreground">{skill.name}</h4>
           {skill.proficiency !== null ? (
-            <p className="mt-0.5 font-mono text-[0.68rem] uppercase tracking-wider text-muted-foreground">
-              {skill.proficiency}%
+            <p className="mt-0.5 font-mono text-[0.64rem] uppercase tracking-[0.08em] text-muted-foreground">
+              {skill.proficiency}% proficiency
             </p>
           ) : (
-            <p className="mt-0.5 truncate font-mono text-[0.68rem] uppercase tracking-wider text-muted-foreground/70">
+            <p className="mt-0.5 truncate font-mono text-[0.64rem] uppercase tracking-[0.08em] text-muted-foreground/70">
               {skill.icon || 'skill'}
             </p>
           )}
         </div>
         {preview && !skill.is_visible ? (
-          <span className="rounded-full border border-warning/35 bg-warning/10 px-2 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wider text-warning">
+          <span className="rounded-md border border-warning/35 bg-warning/10 px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-warning">
             Hidden
           </span>
         ) : null}
       </div>
       {skill.proficiency !== null ? (
         <div
-          className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-muted"
+          className="mt-3.5 h-1 w-full overflow-hidden rounded-[1px] bg-muted"
           role="progressbar"
           aria-label={`${skill.name} proficiency`}
           aria-valuemin={0}
@@ -67,7 +67,7 @@ function SkillCard({ skill, preview }: { skill: Skill; preview: boolean }) {
           aria-valuenow={skill.proficiency}
         >
           <div
-            className="h-full rounded-full bg-primary transition-[width] duration-700"
+            className="h-full bg-primary transition-[width] duration-700"
             style={{ width: `${Math.max(3, Math.min(100, skill.proficiency))}%` }}
           />
         </div>
@@ -122,24 +122,17 @@ export function SkillsSection({
 
   const tabClass = (selected: boolean) =>
     cn(
-      'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+      'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors',
       selected
-        ? 'border-primary bg-primary text-primary-foreground shadow-glow'
-        : 'border-border/70 bg-card/70 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+        ? 'border-primary bg-primary text-primary-foreground'
+        : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground',
     )
 
   return (
-    <SectionShell
-      id="skills"
-      index={index}
-      label={label}
-      description={t('section.skills')}
-      className="bg-muted/30"
-      bare={bare}
-    >
+    <SectionShell id="skills" index={index} label={label} description={t('section.skills')} bare={bare}>
       {groups.length > 1 ? (
         <Reveal>
-          <div className="-mt-1 mb-9 flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
+          <div className="-mt-1 mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Skill categories">
             <button
               type="button"
               role="tab"
@@ -148,7 +141,7 @@ export function SkillsSection({
               className={tabClass(validActive === 'all')}
             >
               {t('skills.all')}
-              <span className="font-mono text-[0.68rem] opacity-70">
+              <span className="font-mono text-[0.64rem] opacity-75">
                 {skills.filter((s) => preview || s.is_visible).length}
               </span>
             </button>
@@ -162,21 +155,23 @@ export function SkillsSection({
                 className={tabClass(validActive === group.key)}
               >
                 {group.name}
-                <span className="font-mono text-[0.68rem] opacity-70">{group.items.length}</span>
+                <span className="font-mono text-[0.64rem] opacity-75">{group.items.length}</span>
               </button>
             ))}
           </div>
         </Reveal>
       ) : null}
 
-      <div className="space-y-12">
+      <div className="space-y-14">
         {(validActive === 'all' ? groups : activeGroups).map((group) => (
           <div key={group.key}>
             <Reveal>
-              <div className="mb-5 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">{group.name}</h3>
+              <div className="mb-6 grid gap-2 border-b border-border pb-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-foreground sm:col-span-5">
+                  {group.name}
+                </h3>
                 {group.description ? (
-                  <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-right">
+                  <p className="max-w-xl text-sm leading-[1.65] text-muted-foreground sm:col-span-7 sm:text-right">
                     {group.description}
                   </p>
                 ) : null}

@@ -40,7 +40,7 @@ function LightButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'inline-flex size-10 shrink-0 items-center justify-center border border-white/20 bg-black/50 text-white transition-colors hover:border-white/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:pointer-events-none disabled:opacity-35',
+        'inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#3a3a41] bg-[#181a20]/80 text-[#f2f2ef] transition-colors hover:border-[#71717a] hover:bg-[#27272a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f2f2ef]/60 disabled:pointer-events-none disabled:opacity-35',
         className,
       )}
     >
@@ -81,13 +81,13 @@ function LightboxStage({
           src={image.url}
           alt={alt}
           draggable={false}
-          className="max-h-full max-w-full select-none object-contain shadow-[0_30px_120px_-20px_rgba(0,0,0,0.9)] transition-transform duration-200 ease-out"
+          className="max-h-full max-w-full select-none object-contain transition-transform duration-200 ease-out"
           style={{ transform: `scale(${zoom})` }}
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 bg-black/60 p-4 sm:p-5">
-        <span className="pointer-events-auto inline-flex items-center border border-white/20 bg-black/50 px-3 py-1.5 font-mono text-xs text-white/85">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 border-b border-[#27272a] bg-[#0f1115]/85 p-4 sm:p-5">
+        <span className="pointer-events-auto inline-flex items-center rounded-md border border-[#3a3a41] bg-[#181a20] px-3 py-1.5 font-mono text-xs text-[#f2f2ef]/85">
           {t('gallery.counter', { current: index + 1, total: count })}
         </span>
         <div className="pointer-events-auto">
@@ -116,17 +116,19 @@ function LightboxStage({
         </>
       ) : null}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/75 p-4 sm:p-6">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 border-t border-[#27272a] bg-[#0f1115]/90 p-4 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="pointer-events-auto min-w-0 max-w-2xl">
             {image.title ? (
-              <p className="font-display text-xl font-bold leading-snug text-white sm:text-2xl">{image.title}</p>
+              <p className="font-display text-xl font-bold leading-snug tracking-[-0.02em] text-[#f2f2ef] sm:text-2xl">
+                {image.title}
+              </p>
             ) : null}
             {image.caption ? (
-              <p className="mt-1 text-sm leading-relaxed text-white/70">{image.caption}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#a1a1aa]">{image.caption}</p>
             ) : null}
           </div>
-          <div className="pointer-events-auto flex shrink-0 items-center gap-1 self-end border border-white/20 bg-black/50 p-1">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1 self-end rounded-lg border border-[#3a3a41] bg-[#181a20] p-1">
             <LightButton
               label={t('gallery.zoomOut')}
               onClick={() => setZoom((z) => clampZoom(z - 0.5))}
@@ -135,7 +137,7 @@ function LightboxStage({
             >
               <ZoomOut className="size-4" aria-hidden="true" />
             </LightButton>
-            <span className="min-w-11 text-center font-mono text-[0.7rem] text-white/80">{Math.round(zoom * 100)}%</span>
+            <span className="min-w-11 text-center font-mono text-[0.7rem] text-[#f2f2ef]/80">{Math.round(zoom * 100)}%</span>
             <LightButton
               label={t('gallery.zoomIn')}
               onClick={() => setZoom((z) => clampZoom(z + 0.5))}
@@ -199,7 +201,7 @@ export function Lightbox({ images, index, onClose, onIndexChange }: LightboxProp
     >
       <DialogContent
         showClose={false}
-        className="inset-0 left-0 top-0 grid h-[100dvh] max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-black/95 p-0 text-white shadow-none"
+        className="inset-0 left-0 top-0 grid h-[100dvh] max-h-none w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-[#0f1115]/98 p-0 text-[#f2f2ef] shadow-none"
       >
         <DialogTitle className="sr-only">{active?.title || active?.caption || 'Image preview'}</DialogTitle>
         <DialogDescription className="sr-only">{active?.caption || active?.title || 'Full screen image viewer'}</DialogDescription>

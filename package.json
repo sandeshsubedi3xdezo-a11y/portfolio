@@ -17,6 +17,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
     "@hookform/resolvers": "^7.0.22",
     "@radix-ui/react-alert-dialog": "^1.2.6",

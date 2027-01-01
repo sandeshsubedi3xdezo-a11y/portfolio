@@ -60,9 +60,9 @@ describe('colour helpers', () => {
   })
 
   it('picks a readable foreground for dark and light backgrounds', () => {
-    expect(readableForeground('#1f6b57')).toBe('#ffffff')
+    expect(readableForeground('#1f6b57')).toBe('#fdfdfc')
     expect(readableForeground('#facc15')).toBe('#10130f')
-    expect(readableForeground('not-a-color')).toBe('#ffffff')
+    expect(readableForeground('not-a-color')).toBe('#fdfdfc')
   })
 })
 

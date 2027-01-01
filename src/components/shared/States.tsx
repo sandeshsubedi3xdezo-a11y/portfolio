@@ -11,10 +11,10 @@ export function Spinner({ className }: { className?: string }) {
 export function FullPageLoader({ label = 'Loading…' }: { label?: string }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center" role="status" aria-live="polite">
-      <div className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card shadow-soft">
-        <span className="font-display text-lg font-bold text-primary-ink">P</span>
+      <div className="flex size-11 items-center justify-center rounded-lg border border-border bg-card">
+        <span className="font-display text-base font-bold text-primary-ink">P</span>
       </div>
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+      <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
         <Spinner />
         <span>{label}</span>
       </div>
@@ -39,14 +39,14 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        'mx-auto flex max-w-md flex-col items-center rounded-3xl border border-border/70 bg-card px-6 py-10 text-center shadow-soft',
+        'mx-auto flex max-w-md flex-col items-center rounded-xl border border-border bg-card px-6 py-10 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-destructive/25 bg-destructive/5 text-destructive">
-        <AlertTriangle className="size-5" />
+      <div className="mb-4 flex size-10 items-center justify-center rounded-lg border border-destructive/25 bg-destructive/5 text-destructive">
+        <AlertTriangle className="size-4" />
       </div>
-      <h2 className="font-display text-2xl font-bold">{title}</h2>
+      <h2 className="font-display text-xl font-bold tracking-[-0.02em]">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
       {onRetry ? (
         <Button variant="secondary" className="mt-6" onClick={onRetry}>
@@ -74,14 +74,14 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-card/60 px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card/60 px-6 py-12 text-center',
         className,
       )}
     >
-      <div className="mb-4 flex size-11 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground">
-        <Icon className="size-5" />
+      <div className="mb-4 flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
+        <Icon className="size-4" />
       </div>
-      <h3 className="text-base font-semibold text-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
       {description ? (
         <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">{description}</p>
       ) : null}
@@ -112,7 +112,7 @@ export function BrandMark({
         <img
           src={logoUrl ?? undefined}
           alt=""
-          className={cn('h-9 w-auto max-w-[9rem] object-contain', markClassName)}
+          className={cn('h-8 w-auto max-w-[9rem] object-contain', markClassName)}
           onError={() => setFailedUrl(logoUrl ?? null)}
           loading="lazy"
           decoding="async"
@@ -121,14 +121,14 @@ export function BrandMark({
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-9 shrink-0 items-center justify-center rounded-xl border border-primary bg-primary font-display text-xs font-bold tracking-wide text-primary-foreground',
+            'flex size-8 shrink-0 items-center justify-center rounded-md border border-primary bg-primary font-display text-[0.66rem] font-bold tracking-[0.02em] text-primary-foreground',
             markClassName,
           )}
         >
           {getInitials(name)}
         </span>
       )}
-      <span className={cn('truncate font-display text-[1.05rem] font-bold tracking-[-0.01em]', textClassName)}>
+      <span className={cn('truncate font-display text-[1rem] font-bold tracking-[-0.02em]', textClassName)}>
         {name}
       </span>
     </span>
@@ -159,7 +159,7 @@ const Reveal = ({
           observer.disconnect()
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
     )
     observer.observe(el)
     return () => observer.disconnect()

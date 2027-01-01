@@ -25,7 +25,7 @@ function CertificateCover({ cert }: { cert: Certification }) {
   const showImage = Boolean(cert.image_url && !isPdf && failedUrl !== cert.image_url)
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-muted">
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted">
       {showImage ? (
         <img
           src={cert.image_url!}
@@ -36,13 +36,13 @@ function CertificateCover({ cert }: { cert: Certification }) {
           className="absolute inset-0 size-full object-cover"
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted to-sun/20 px-6 text-center text-muted-foreground">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center text-muted-foreground">
           {isPdf ? (
-            <FileText className="size-9 text-primary-ink/70" aria-hidden="true" />
+            <FileText className="size-8 text-primary-ink/70" aria-hidden="true" />
           ) : (
-            <Award className="size-9 text-primary-ink/70" aria-hidden="true" />
+            <Award className="size-8 text-primary-ink/70" aria-hidden="true" />
           )}
-          <span className="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.18em]">
+          <span className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em]">
             {isPdf ? t('certifications.viewCertificate') : cert.issuing_organization}
           </span>
         </div>
@@ -80,15 +80,14 @@ export function CertificationsSection({
       index={index}
       label={label}
       description={t('section.certifications')}
-      className="bg-muted/30"
       bare={bare}
     >
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {items.map((cert, i) => (
           <Reveal key={cert.id} delay={Math.min(i * 60, 240)} className="h-full">
             <article
               className={cn(
-                'flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/35',
+                'flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-200 hover:border-foreground/25',
                 preview && !cert.is_published && 'border-dashed',
               )}
             >
@@ -97,13 +96,13 @@ export function CertificationsSection({
                 {cert.is_featured || (preview && !cert.is_published) ? (
                   <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2">
                     {cert.is_featured ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-primary-ink backdrop-blur">
-                        <Star className="size-3 fill-current" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-foreground">
+                        <Star className="size-2.5 fill-current" aria-hidden="true" />
                         {t('certifications.featured')}
                       </span>
                     ) : null}
                     {preview && !cert.is_published ? (
-                      <span className="rounded-full border border-warning/40 bg-background/95 px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-warning backdrop-blur">
+                      <span className="rounded-md border border-warning/40 bg-background px-2 py-0.5 font-mono text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-warning">
                         Draft
                       </span>
                     ) : null}
@@ -113,7 +112,7 @@ export function CertificationsSection({
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex items-start gap-3.5">
-                  <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-background text-primary-ink">
+                  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-background text-primary-ink">
                     {cert.organization_logo_url ? (
                       <img
                         src={cert.organization_logo_url}
@@ -123,11 +122,11 @@ export function CertificationsSection({
                         className="size-full object-contain p-1.5"
                       />
                     ) : (
-                      <Building2 className="size-5" aria-hidden="true" />
+                      <Building2 className="size-4" aria-hidden="true" />
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[1.3rem] font-bold leading-[1.15] tracking-[-0.012em] text-foreground">
+                    <h3 className="font-display text-[1.25rem] font-bold leading-[1.18] tracking-[-0.015em] text-foreground">
                       {cert.title}
                     </h3>
                     <p className="mt-1.5 text-sm font-medium text-primary-ink">{cert.issuing_organization}</p>
@@ -162,7 +161,7 @@ export function CertificationsSection({
                 ) : null}
 
                 <div className="mt-auto pt-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
                     <Button type="button" variant="ghost" size="sm" className="px-2" onClick={() => setSelected(cert)}>
                       <Eye className="size-4" aria-hidden="true" />
                       {t('certifications.details')}
@@ -209,7 +208,7 @@ export function CertificationsSection({
             </DialogHeader>
 
             {selected.image_url ? (
-              <div className="overflow-hidden rounded-xl border border-border/70 bg-muted/50">
+              <div className="overflow-hidden rounded-lg border border-border bg-muted/50">
                 {certPdf ? (
                   <iframe
                     src={`${selected.image_url}#toolbar=0&navpanes=0&view=FitH`}
@@ -225,15 +224,15 @@ export function CertificationsSection({
                 )}
               </div>
             ) : (
-              <div className="flex h-36 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-muted/30 text-muted-foreground">
+              <div className="flex h-36 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 text-muted-foreground">
                 <Award className="size-7" aria-hidden="true" />
-                <span className="text-xs font-medium uppercase tracking-[0.16em]">No certificate preview</span>
+                <span className="font-mono text-[0.64rem] font-medium uppercase tracking-[0.12em]">No certificate preview</span>
               </div>
             )}
 
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-border/70 bg-background px-4 py-3">
-                <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="rounded-lg border border-border bg-background px-4 py-3">
+                <dt className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   {t('certifications.issued')}
                 </dt>
                 <dd className="mt-1.5 text-sm font-semibold text-foreground">
@@ -241,8 +240,8 @@ export function CertificationsSection({
                 </dd>
               </div>
               {selected.expiration_date ? (
-                <div className="rounded-xl border border-border/70 bg-background px-4 py-3">
-                  <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-lg border border-border bg-background px-4 py-3">
+                  <dt className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                     {t('certifications.expires')}
                   </dt>
                   <dd className="mt-1.5 text-sm font-semibold text-foreground">
@@ -251,8 +250,8 @@ export function CertificationsSection({
                 </div>
               ) : null}
               {selected.credential_id ? (
-                <div className="rounded-xl border border-border/70 bg-background px-4 py-3 sm:col-span-2">
-                  <dt className="text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="rounded-lg border border-border bg-background px-4 py-3 sm:col-span-2">
+                  <dt className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                     {t('certifications.credentialId')}
                   </dt>
                   <dd className="mt-1.5 break-all font-mono text-sm text-foreground">{selected.credential_id}</dd>
@@ -260,12 +259,10 @@ export function CertificationsSection({
               ) : null}
             </dl>
 
-            {selected.description ? (
-              <RichText text={selected.description} className="text-[0.95rem]" />
-            ) : null}
+            {selected.description ? <RichText text={selected.description} className="text-[0.95rem]" /> : null}
 
             {isSafeHttpUrl(selected.credential_url) || selected.image_url ? (
-              <div className="flex flex-col-reverse gap-2 border-t border-border/70 pt-5 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-2 border-t border-border pt-5 sm:flex-row sm:justify-end">
                 {selected.image_url ? (
                   <Button asChild variant="secondary">
                     <a href={selected.image_url} target="_blank" rel="noopener noreferrer">

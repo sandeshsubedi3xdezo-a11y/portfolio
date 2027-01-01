@@ -40,7 +40,7 @@ export function SelectContent({
         position={position}
         sideOffset={6}
         className={cn(
-          'relative z-[70] max-h-[min(22rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-hidden rounded-2xl border border-border bg-popover text-popover-foreground shadow-lift data-[state=open]:animate-content-in',
+          'relative z-[70] max-h-[min(22rem,var(--radix-select-content-available-height))] min-w-[8rem] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lift data-[state=open]:animate-content-in',
           position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)]',
           className,
         )}

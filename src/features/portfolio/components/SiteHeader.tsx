@@ -24,6 +24,9 @@ interface SiteHeaderProps {
   preview?: boolean
 }
 
+const controlButton =
+  'h-9 rounded-lg border-border bg-card px-2.5 text-muted-foreground hover:border-foreground/25 hover:text-foreground'
+
 export function SiteHeader({
   settings,
   profile,
@@ -54,42 +57,36 @@ export function SiteHeader({
   const homeHref = preview ? '/admin/preview' : '/'
   const active = (href: string) => isNavigationActive(href, location.pathname, preview)
 
-  const brand = (
-    <BrandMark
-      name={siteName}
-      logoUrl={settings?.site_logo_url}
-      textClassName="max-w-[9.5rem] sm:max-w-[13rem]"
-    />
-  )
-
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-shadow duration-200',
-        scrolled
-          ? 'border-border/80 bg-background/90 shadow-[0_10px_30px_-24px_rgba(10,25,20,0.55)]'
-          : 'border-transparent bg-background/80',
+        'fixed inset-x-0 top-0 z-40 border-b backdrop-blur-xl transition-colors duration-200',
+        scrolled ? 'border-border bg-background/95' : 'border-transparent bg-background/85',
       )}
     >
-      <div className="container-page flex h-[4.5rem] items-center justify-between gap-3">
+      <div className="container-page flex h-[4.25rem] items-center justify-between gap-3">
         <Link
           to={homeHref}
-          className="shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
           aria-label={siteName}
         >
-          {brand}
+          <BrandMark
+            name={siteName}
+            logoUrl={settings?.site_logo_url}
+            textClassName="max-w-[9rem] sm:max-w-[13rem]"
+          />
         </Link>
 
         {nav.length > 0 ? (
-          <nav aria-label="Primary" className="hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-1 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
               <NavTarget
                 key={item.id}
                 href={item.href}
                 preview={preview}
                 active={active(item.href)}
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                activeClassName="bg-primary/10 text-primary-ink hover:bg-primary/10 hover:text-primary-ink"
+                className="relative px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeClassName="text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-px after:bg-primary"
               >
                 {item.label}
               </NavTarget>
@@ -105,10 +102,10 @@ export function SiteHeader({
             onClick={toggleLanguage}
             aria-label={t('nav.switchLanguage')}
             title={t('nav.switchLanguage')}
-            className="h-9 gap-1.5 border-border/80 bg-card/70 px-2.5 shadow-none"
+            className={cn(controlButton, 'gap-1.5')}
           >
             <Languages className="size-4" aria-hidden="true" />
-            <span className="font-mono text-[0.68rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
+            <span className="font-mono text-[0.66rem] font-semibold">{language === 'en' ? 'ने' : 'EN'}</span>
           </Button>
           <Button
             type="button"
@@ -117,7 +114,7 @@ export function SiteHeader({
             onClick={toggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="size-9 border-border/80 bg-card/70 shadow-none hover:rotate-12"
+            className={cn(controlButton, 'size-9 px-0')}
           >
             {theme === 'dark' ? (
               <Sun className="size-4" aria-hidden="true" />
@@ -133,7 +130,7 @@ export function SiteHeader({
             accessibleLabel={t('nav.downloadCv')}
             variant="secondary"
             size="sm"
-            className="hidden h-9 gap-1.5 border-border/80 bg-card/70 px-2.5 shadow-none sm:inline-flex"
+            className={cn(controlButton, 'hidden gap-1.5 sm:inline-flex')}
           />
           {contactHref ? (
             <NavTarget
@@ -141,11 +138,11 @@ export function SiteHeader({
               preview={preview}
               className={cn(
                 buttonVariants({ size: 'sm' }),
-                'ml-1 hidden h-10 bg-solid px-5 text-solid-foreground shadow-none hover:bg-solid/90 sm:inline-flex',
+                'ml-0.5 hidden h-9 px-4 sm:inline-flex',
               )}
             >
               {t('nav.letsTalk')}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </NavTarget>
           ) : null}
           {showMenu ? (
@@ -153,11 +150,11 @@ export function SiteHeader({
               type="button"
               variant="secondary"
               size="icon"
-              className="size-9 border-border/80 bg-card/70 shadow-none lg:hidden"
+              className={cn(controlButton, 'size-9 px-0 lg:hidden')}
               onClick={() => setMenuOpen(true)}
               aria-label={t('nav.openMenu')}
             >
-              <Menu className="size-5" aria-hidden="true" />
+              <Menu className="size-4" aria-hidden="true" />
             </Button>
           ) : null}
         </div>
@@ -166,24 +163,30 @@ export function SiteHeader({
       <Sheet open={showMenu && menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="right" className="flex flex-col gap-0 p-0">
           <div className="border-b border-border px-6 pb-5 pt-6">
-            <SheetTitle className="font-display text-xl font-bold tracking-tight">{siteName}</SheetTitle>
+            <p className="eyebrow">Navigation</p>
+            <SheetTitle className="mt-1.5 font-display text-xl font-bold tracking-[-0.025em]">{siteName}</SheetTitle>
             <SheetDescription className="mt-1 text-xs text-muted-foreground">{t('nav.menu')}</SheetDescription>
           </div>
 
           <div className="flex-1 overflow-y-auto px-6 py-4">
             {nav.length > 0 ? (
-              <nav aria-label="Mobile" className="grid gap-1">
-                {nav.map((item) => (
+              <nav aria-label="Mobile" className="grid">
+                {nav.map((item, index) => (
                   <NavTarget
                     key={item.id}
                     href={item.href}
                     preview={preview}
                     active={active(item.href)}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between rounded-2xl px-3 py-3 font-display text-xl font-bold tracking-tight text-foreground transition-colors hover:bg-accent"
-                    activeClassName="bg-primary/10 text-primary-ink"
+                    className="flex items-center justify-between border-b border-border py-3.5 text-lg font-semibold tracking-[-0.015em] text-foreground transition-colors hover:text-primary-ink"
+                    activeClassName="text-primary-ink"
                   >
-                    {item.label}
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-mono text-[0.64rem] font-medium text-muted-foreground">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      {item.label}
+                    </span>
                     <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
                   </NavTarget>
                 ))}
@@ -200,16 +203,13 @@ export function SiteHeader({
                 href={contactHref}
                 preview={preview}
                 onClick={() => setMenuOpen(false)}
-                className={cn(
-                  buttonVariants({ size: 'lg' }),
-                  'w-full bg-solid text-solid-foreground shadow-none hover:bg-solid/90',
-                )}
+                className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
               >
                 {t('nav.letsTalk')}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </NavTarget>
             ) : null}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2">
               <Button type="button" variant="secondary" size="sm" onClick={toggleLanguage} className="h-10">
                 <Languages className="size-4" aria-hidden="true" />
                 {t('nav.switchLanguage')}

@@ -118,29 +118,29 @@ export function ContactSection({
       description={t('section.contact')}
       bare={bare}
     >
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           {contactItems.length > 0 ? (
-            <ul className="overflow-hidden rounded-2xl border border-border/70 bg-card px-5 shadow-soft">
+            <ul className="rounded-xl border border-border bg-card px-5 sm:px-6">
               {contactItems.map((item) => (
-                <li key={item.label} className="border-b border-border/70 py-5 last:border-b-0">
+                <li key={item.label} className="border-b border-border py-5 last:border-b-0">
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary-ink">
+                    <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary-ink">
                       <item.icon className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      <p className="font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         {item.label}
                       </p>
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="mt-0.5 block break-all text-[0.98rem] font-semibold text-foreground transition-colors hover:text-primary-ink"
+                          className="mt-1 block break-all text-[0.98rem] font-semibold text-foreground transition-colors hover:text-primary-ink"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <p className="mt-0.5 text-[0.98rem] font-semibold text-foreground">{item.value}</p>
+                        <p className="mt-1 text-[0.98rem] font-semibold text-foreground">{item.value}</p>
                       )}
                     </div>
                   </div>
@@ -151,7 +151,7 @@ export function ContactSection({
 
           {socials.length > 0 ? (
             <div className={cn(contactItems.length > 0 && 'mt-8')}>
-              <p className="mb-3 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mb-3 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 {t('contact.socials')}
               </p>
               <SocialLinks links={socials} />
@@ -159,27 +159,20 @@ export function ContactSection({
           ) : null}
 
           {contactItems.length === 0 && socials.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground">
               {t('section.contact')}
             </div>
           ) : null}
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6 shadow-soft sm:p-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 size-56 rounded-full bg-sun/15 blur-2xl"
-            />
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
             {preview ? (
-              <div
-                className="relative flex min-h-[22rem] flex-col items-center justify-center py-8 text-center"
-                role="note"
-              >
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-warning/10 text-warning">
-                  <Eye className="size-6" aria-hidden="true" />
+              <div className="flex min-h-[22rem] flex-col items-center justify-center py-8 text-center" role="note">
+                <span className="flex size-12 items-center justify-center rounded-lg border border-warning/30 bg-warning/10 text-warning">
+                  <Eye className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-foreground">
                   {t('contact.previewTitle')}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -187,11 +180,15 @@ export function ContactSection({
                 </p>
               </div>
             ) : status === 'success' ? (
-              <div className="relative flex min-h-[22rem] flex-col items-center justify-center py-8 text-center" role="status" aria-live="polite">
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-success/10 text-success">
-                  <CheckCircle2 className="size-6" aria-hidden="true" />
+              <div
+                className="flex min-h-[22rem] flex-col items-center justify-center py-8 text-center"
+                role="status"
+                aria-live="polite"
+              >
+                <span className="flex size-12 items-center justify-center rounded-lg border border-success/30 bg-success/10 text-success">
+                  <CheckCircle2 className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-foreground">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-foreground">
                   {t('contact.successTitle')}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -203,11 +200,11 @@ export function ContactSection({
               </div>
             ) : (
               <>
-                <h3 className="relative font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
+                <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-foreground sm:text-[1.7rem]">
                   {t('contact.formTitle')}
                 </h3>
 
-                <form onSubmit={onSubmit} noValidate className="relative mt-6 grid gap-4">
+                <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="grid gap-2">
                       <Label htmlFor="contact-name">{t('contact.name')}</Label>
@@ -277,7 +274,7 @@ export function ContactSection({
                   {serverError ? (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+                      className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
                     >
                       <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
                       <span>{serverError}</span>

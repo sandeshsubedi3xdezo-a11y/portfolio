@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, LayoutDashboard, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, LayoutDashboard } from 'lucide-react'
 import { useI18n } from '@/i18n/I18nProvider'
 import { useSeo } from '@/hooks/useSeo'
 import { env } from '@/lib/env'
@@ -126,50 +126,48 @@ export default function SectionPage({ sectionKey, preview = false }: SectionPage
         data={data}
         preview={preview}
       >
-        <section className="relative overflow-hidden">
-          <div aria-hidden="true" className="hero-wash pointer-events-none absolute inset-0 -z-10" />
-          <div className="container-page flex min-h-[68vh] flex-col items-center justify-center py-24 text-center sm:py-28">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/80 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-primary-ink backdrop-blur">
-              <Sparkles className="size-3.5" aria-hidden="true" />
-              {t('section.unavailableEyebrow')}
-            </span>
-            <h1 className="mt-6 max-w-2xl font-display text-[clamp(2.3rem,5.5vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-foreground">
-              {preview ? t('section.emptyPreviewTitle') : t('section.unavailableTitle')}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-              {preview ? t('section.emptyPreviewBody') : t('section.unavailableBody')}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              {preview ? (
-                <>
-                  <Button asChild size="lg">
-                    <Link to={adminPathForSection(sectionKey)}>
-                      <LayoutDashboard className="size-4" aria-hidden="true" />
-                      Open in dashboard
-                    </Link>
-                  </Button>
-                  <Button asChild size="lg" variant="secondary">
-                    <Link to="/admin/preview">Back to home preview</Link>
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button asChild size="lg">
-                    <Link to="/">
-                      <ArrowLeft className="size-4" aria-hidden="true" />
-                      {t('section.backHome')}
-                    </Link>
-                  </Button>
-                  {otherSections[0] && isSectionPageKey(otherSections[0].section_key) ? (
-                    <Button asChild size="lg" variant="secondary">
-                      <Link to={sectionPagePath(otherSections[0].section_key) ?? '/'}>
-                        {otherSections[0].label}
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
+        <section className="relative">
+          <div className="container-page grid gap-10 py-24 sm:py-32 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-8">
+              <p className="eyebrow">{t('section.unavailableEyebrow')}</p>
+              <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-foreground">
+                {preview ? t('section.emptyPreviewTitle') : t('section.unavailableTitle')}
+              </h1>
+              <p className="mt-5 max-w-xl text-[1.02rem] leading-[1.7] text-muted-foreground">
+                {preview ? t('section.emptyPreviewBody') : t('section.unavailableBody')}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                {preview ? (
+                  <>
+                    <Button asChild size="lg">
+                      <Link to={adminPathForSection(sectionKey)}>
+                        <LayoutDashboard className="size-4" aria-hidden="true" />
+                        Open in dashboard
                       </Link>
                     </Button>
-                  ) : null}
-                </>
-              )}
+                    <Button asChild size="lg" variant="secondary">
+                      <Link to="/admin/preview">Back to home preview</Link>
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button asChild size="lg">
+                      <Link to="/">
+                        <ArrowLeft className="size-4" aria-hidden="true" />
+                        {t('section.backHome')}
+                      </Link>
+                    </Button>
+                    {otherSections[0] && isSectionPageKey(otherSections[0].section_key) ? (
+                      <Button asChild size="lg" variant="secondary">
+                        <Link to={sectionPagePath(otherSections[0].section_key) ?? '/'}>
+                          {otherSections[0].label}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </Link>
+                      </Button>
+                    ) : null}
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </section>
@@ -199,49 +197,48 @@ export default function SectionPage({ sectionKey, preview = false }: SectionPage
       data={data}
       preview={preview}
     >
-      <header className="relative overflow-hidden border-b border-border pb-12 pt-28 sm:pb-16 sm:pt-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="hero-wash absolute inset-0" />
-          <div className="hero-grid-lines absolute inset-0 opacity-50" />
-        </div>
+      <header className="border-b border-border pb-12 pt-28 sm:pb-16 sm:pt-36">
         <div className="container-page">
           <Link
             to={homeHref}
-            className="inline-flex items-center gap-2 rounded-full text-sm font-semibold text-muted-foreground transition-colors hover:text-primary-ink"
+            className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             {t('section.backHome')}
           </Link>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-primary-ink">
-              {String(index).padStart(2, '0')} · {t('section.index')}
-            </span>
-            <span className="h-1 w-10 rounded-full bg-sun" aria-hidden="true" />
-            {hiddenInPreview ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-3 py-1 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-warning">
-                Hidden section — visitors will not see this
-              </span>
-            ) : null}
+          <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="lg:col-span-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="eyebrow flex items-center gap-2">
+                  <span className="text-foreground">{String(index).padStart(2, '0')}</span>
+                  <span aria-hidden="true" className="h-px w-6 bg-border" />
+                  <span>{t('section.index')}</span>
+                </p>
+                {hiddenInPreview ? (
+                  <span className="rounded-md border border-warning/40 bg-warning/10 px-2.5 py-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-warning">
+                    Hidden — visitors will not see this
+                  </span>
+                ) : null}
+              </div>
+              <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.7rem,6vw,4.75rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-foreground">
+                {seed.label}
+              </h1>
+            </div>
+            <p className="max-w-lg text-[1.02rem] leading-[1.7] text-muted-foreground lg:col-span-4 lg:pb-2">
+              {description}
+            </p>
           </div>
-
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold leading-[1.03] tracking-[-0.04em] text-foreground">
-            {seed.label}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
         </div>
       </header>
 
       <div className={cn(hiddenInPreview && 'opacity-70 saturate-[0.7]')}>{content}</div>
 
       {otherSections.length > 0 ? (
-        <section className="border-t border-border bg-muted/20 py-12">
+        <section className="border-t border-border py-12">
           <div className="container-page">
-            <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-primary-ink">
-              <span className="h-1 w-7 rounded-full bg-sun" aria-hidden="true" />
-              {t('section.exploreMore')}
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <p className="eyebrow">{t('section.exploreMore')}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
               {otherSections.map((item) => {
                 const itemPath = isSectionPageKey(item.section_key) ? sectionPagePath(item.section_key) : null
                 if (!itemPath) return null
@@ -249,11 +246,11 @@ export default function SectionPage({ sectionKey, preview = false }: SectionPage
                   <Link
                     key={item.section_key}
                     to={preview ? previewHref(itemPath) : itemPath}
-                    className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-4 py-2.5 text-sm font-semibold text-foreground shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:text-primary-ink"
+                    className="group inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-accent"
                   >
                     {item.label}
                     <ArrowUpRight
-                      className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-ink"
+                      className="size-3.5 text-muted-foreground transition-colors group-hover:text-foreground"
                       aria-hidden="true"
                     />
                   </Link>
