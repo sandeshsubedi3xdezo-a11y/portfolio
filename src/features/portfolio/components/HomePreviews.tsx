@@ -90,14 +90,26 @@ function PreviewCard({
     >
       <article
         className={cn(
-          'group relative flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors duration-200 hover:border-foreground/25 sm:p-6',
+          'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 transition-[translate,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-primary/45 focus-within:border-primary/45 sm:p-6',
           hidden && 'border-dashed opacity-70',
         )}
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-primary transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100"
+        />
+        <Link
+          to={to}
+          aria-label={`${t('home.openPage')}: ${section.label}`}
+          className="absolute inset-0 z-[1] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+        />
+
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              <span>{String(index).padStart(2, '0')}</span>
+              <span className="transition-colors duration-300 group-hover:text-primary-ink">
+                {String(index).padStart(2, '0')}
+              </span>
               <span aria-hidden="true" className="text-muted-foreground/40">
                 /
               </span>
@@ -108,17 +120,16 @@ function PreviewCard({
                 </span>
               ) : null}
             </p>
-            <h3 className="mt-2.5 font-display text-[1.45rem] font-bold leading-tight tracking-[-0.02em] text-foreground sm:text-[1.55rem]">
+            <h3 className="mt-2.5 font-display text-[1.45rem] font-bold leading-tight tracking-[-0.02em] text-foreground transition-colors duration-300 group-hover:text-primary-ink sm:text-[1.55rem]">
               {section.label}
             </h3>
           </div>
-          <Link
-            to={to}
-            aria-label={`${t('home.openPage')}: ${section.label}`}
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-200 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          <span
+            aria-hidden="true"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-[translate,background-color,border-color,color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground"
           >
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+            <ArrowUpRight className="size-4" />
+          </span>
         </div>
 
         <div className="mt-5 flex-1">{children}</div>
@@ -127,13 +138,13 @@ function PreviewCard({
           <span className="line-clamp-1 text-xs leading-relaxed text-muted-foreground">
             {descKey ? t(descKey) : ''}
           </span>
-          <Link
-            to={to}
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline-offset-4 transition-colors hover:underline"
-          >
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground underline-offset-4 transition-colors duration-300 group-hover:text-primary-ink">
             {t('home.openPage')}
-            <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
+            <ArrowRight
+              className="size-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </article>
     </Reveal>
@@ -229,7 +240,7 @@ function ProjectTile({
     <Link
       to={projectHref(project.slug)}
       className={cn(
-        'group/tile flex flex-col overflow-hidden rounded-lg border border-border bg-background transition-colors duration-200 hover:border-foreground/30',
+        'group/tile relative z-10 flex flex-col overflow-hidden rounded-lg border border-border bg-background transition-colors duration-200 hover:border-foreground/30',
         preview && !project.is_published && 'border-dashed',
       )}
     >
@@ -557,7 +568,7 @@ function ResumePreview({ data, preview }: { data: PortfolioData; preview: boolea
           ) : null}
         </div>
       </div>
-      <div className="flex shrink-0 flex-col gap-2">
+      <div className="relative z-10 flex shrink-0 flex-col gap-2">
         <DownloadCvButton
           data={data}
           preview={preview}
