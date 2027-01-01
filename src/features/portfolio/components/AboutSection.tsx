@@ -112,11 +112,14 @@ export function AboutSection({ about, index, label, preview = false, bare = fals
             </div>
 
             {stats.length > 0 ? (
-              <dl className={cn('mt-4 grid gap-3', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+              <dl className={cn('mt-4 grid gap-3', stats.length === 3 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2')}>
                 {stats.slice(0, 4).map((stat) => (
                   <div
                     key={stat.id}
-                    className="rounded-xl border border-border bg-card px-4 py-4"
+                    className={cn(
+                      'rounded-xl border border-border bg-card px-4 py-4',
+                      stats.length === 3 && 'last:col-span-2 sm:last:col-span-1',
+                    )}
                   >
                     <dd className="font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-foreground">
                       {stat.value}

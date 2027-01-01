@@ -102,6 +102,9 @@ export const en = {
 
   // Experience & education
   'date.present': 'Present',
+  'education.institution': 'Institution',
+  'education.field': 'Field of study',
+  'education.grade': 'Grade',
   'experience.current': 'Current',
   'experience.contributions': 'Key contributions',
   'experience.stack': 'Tech stack',
@@ -324,6 +327,9 @@ export const ne: Record<TranslationKey, string> = {
   'skills.level': 'दक्षता',
 
   'date.present': 'वर्तमान',
+  'education.institution': 'संस्थान',
+  'education.field': 'अध्ययन क्षेत्र',
+  'education.grade': 'ग्रेड',
   'experience.current': 'हाल',
   'experience.contributions': 'मुख्य योगदानहरू',
   'experience.stack': 'प्रयोग गरिएका प्रविधिहरू',

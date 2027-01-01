@@ -13,7 +13,7 @@ import {
 import { useI18n } from '@/i18n/I18nProvider'
 import type { TranslationKey } from '@/i18n/translations'
 import { DynamicIcon } from '@/lib/icons'
-import { cn, formatBytes, formatDate, formatDateRange, isPdfUrl } from '@/lib/utils'
+import { cn, formatBytes, formatDate, formatDateRange, formatYearRange, isPdfUrl } from '@/lib/utils'
 import { Reveal } from '@/components/shared/States'
 import { buttonVariants } from '@/components/ui/button'
 import type { AchievementCategory, PortfolioData, Project } from '@/types/portfolio'
@@ -370,7 +370,7 @@ function EducationPreview({ data, preview }: { data: PortfolioData; preview: boo
       data.education
         .filter((item) => preview || item.is_published)
         .sort((a, b) => a.display_order - b.display_order)
-        .slice(0, 2),
+        .slice(0, 3),
     [data.education, preview],
   )
   if (items.length === 0) return null
@@ -395,7 +395,7 @@ function EducationPreview({ data, preview }: { data: PortfolioData; preview: boo
               ) : null}
             </div>
             <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-              {[item.institution_name, formatDateRange(item.start_date, item.end_date, locale, t('date.present'))]
+              {[item.institution_name, formatYearRange(item.start_date, item.end_date, locale, t('date.present'))]
                 .filter(Boolean)
                 .join(' · ')}
             </p>

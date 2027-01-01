@@ -3,6 +3,7 @@ import { DEFAULT_BRAND_COLOR } from '@/lib/theme'
 import {
   formatDate,
   formatDateRange,
+  formatYearRange,
   isValidHexColor,
   slugify,
 } from '@/lib/utils'
@@ -473,7 +474,7 @@ function drawEducation(writer: CvWriter, items: Education[]) {
   writer.sectionTitle('Education')
   items.forEach((item, index) => {
     if (index > 0) writer.y += 2.6
-    writer.entryHeader(item.degree, dateRangeText(item.start_date, item.end_date))
+    writer.entryHeader(item.degree, formatYearRange(item.start_date, item.end_date))
     const meta = [item.institution_name, item.field_of_study, item.grade ? `Grade: ${item.grade}` : '']
       .map((v) => v?.trim())
       .filter(Boolean)

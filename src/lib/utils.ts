@@ -106,6 +106,19 @@ export function formatDateRange(
   return from || to
 }
 
+/** Compact year-only ranges for education milestones ("2022 — 2026", "2019"). */
+export function formatYearRange(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  locale = 'en-US',
+  presentLabel = '',
+): string {
+  const from = formatDate(start, locale, { year: 'numeric' })
+  const to = end ? formatDate(end, locale, { year: 'numeric' }) : presentLabel
+  if (from && to && from !== to) return `${from} — ${to}`
+  return from || to
+}
+
 export function formatBytes(bytes: number | null | undefined): string {
   if (!bytes || bytes <= 0) return '0 KB'
   const units = ['B', 'KB', 'MB', 'GB']

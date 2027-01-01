@@ -5,6 +5,7 @@ import {
   formatBytes,
   formatDate,
   formatDateRange,
+  formatYearRange,
   getInitials,
   isExternalUrl,
   isImageUrl,
@@ -89,6 +90,13 @@ describe('formatting helpers', () => {
     expect(formatDateRange('2022-01-01', '2024-06-01', 'en-US', 'Present')).toBe('Jan 2022 — Jun 2024')
     expect(formatDateRange('2022-01-01', null, 'en-US', 'Present')).toBe('Jan 2022 — Present')
     expect(formatDateRange(null, null, 'en-US', 'Present')).toBe('Present')
+  })
+
+  it('formats compact year ranges for education milestones', () => {
+    expect(formatYearRange('2022-09-01', '2026-06-30')).toBe('2022 — 2026')
+    expect(formatYearRange('2019-01-01', '2019-12-31')).toBe('2019')
+    expect(formatYearRange('2022-09-01', null, 'en-US', 'Present')).toBe('2022 — Present')
+    expect(formatYearRange(null, null)).toBe('')
   })
 })
 
